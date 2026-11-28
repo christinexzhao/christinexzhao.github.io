@@ -56,6 +56,9 @@ def main():
             print("  could not read", rel)
             continue
         im = Image.open(io.BytesIO(data))
+        if getattr(im, "is_animated", False):   # animated WebP/GIF: a copy would freeze it on one frame
+            skipped += 1
+            continue
         if len(data) <= LIMIT and max(im.size) <= MAX_SIDE:
             skipped += 1
             continue
