@@ -290,9 +290,10 @@ p, li, dd, td, figcaption, blockquote { font-family: var(--font-body); letter-sp
    The pages still exist at projects.html and thought.html. Delete this rule to show them again. */
 a[data-cat="projects"], a[data-cat="thought"] { display: none !important; }
 
-/* ── Phones: a roomier footer; "Get in touch →" drops to its own line under the icons ── */
+/* ── Phones: one row; on pages with "Get in touch →" the link takes the copyright's place on the left ── */
 @media (max-width: 760px) {
-    footer.site-footer { padding: 40px 24px 44px !important; align-items: flex-start !important; white-space: nowrap; }
-    footer.site-footer .footer-icons { flex-wrap: wrap; justify-content: flex-end; row-gap: 18px; }
-    footer.site-footer .footer-contact-link { order: 2; flex-basis: 100%; justify-content: flex-end; margin-right: 0; font-size: 13px; }
+    footer.site-footer { padding-left: 24px !important; padding-right: 24px !important; white-space: nowrap; }
+    footer.site-footer.has-contact .footer-copy { display: none; }
+    footer.site-footer.has-contact .footer-icons { margin-left: auto; }   /* icons stay on the right */
+    footer.site-footer.has-contact .footer-contact-link { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); margin: 0; font-size: 13px; }
 }

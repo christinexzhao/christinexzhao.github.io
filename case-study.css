@@ -435,3 +435,11 @@ body > footer.site-footer .footer-icons a:hover { color: #fff; }
   .cs-next-pair .cs-next-link { text-align: left; margin-top: 28px; }
 }
 .cs-next-pair a { min-width: 0; }
+
+/* phones: "Alternatives considered" reads as a list, each direction in bold with its reason
+   indented under a thin rule (the two column labels only make sense side by side) */
+@media (max-width: 760px) {
+  .cs-prose .cs-rows li.cs-rows-head { display: none; }
+  .cs-prose .cs-rows li { gap: 8px; padding: 16px 0; }
+  .cs-prose .cs-rows .cs-measure-primary { padding-left: 12px; border-left: 2px solid var(--cs-line); color: var(--cs-muted); }
+}

@@ -17,6 +17,16 @@
     link.href = href;
     link.textContent = "Get in touch →";
     icons.prepend(link);
+    // wrap "Christine Zhao © 2026" so phones can swap it for the link (theme.css)
+    footer.classList.add("has-contact");
+    [...footer.childNodes].forEach((n) => {
+      if (n.nodeType === 3 && n.textContent.trim()) {
+        const copy = document.createElement("span");
+        copy.className = "footer-copy";
+        copy.textContent = n.textContent.trim();
+        n.replaceWith(copy);
+      }
+    });
   });
 })();
 

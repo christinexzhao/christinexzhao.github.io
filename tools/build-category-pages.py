@@ -450,7 +450,6 @@ def build(key, page, title):
   <!-- revealed at the end of the page: the four categories, same as the home page list -->
   <div class="back-panel cat-panel" data-cat="{key}">
     <div class="back-main">
-      <p class="back-label">Explore</p>
       <nav class="cat-list" aria-label="Explore my work">
 {cat_list()}      </nav>
       <p class="back-hint">Keep scrolling to go back home ↓</p>

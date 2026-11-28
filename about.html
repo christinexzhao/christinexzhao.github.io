@@ -338,9 +338,10 @@
         }
         .hello.is-landed .hello-title { opacity: 1; transform: none; }
         /* letters near the cursor flash a palette color, like "Christine Zhao" on the home page */
-        .hello-title .w { display: inline-block; white-space: nowrap; }
-        .hello-title .ch { transition: color 0.25s ease; }
-        .hello-title .ch.is-hit { transition: none; }
+        /* …and the Before Sunrise quote */
+        .hello-title .w, .magic .w { display: inline-block; white-space: nowrap; }
+        .hello-title .ch, .magic .ch { transition: color 0.25s ease; }
+        .hello-title .ch.is-hit, .magic .ch.is-hit { transition: none; }
         .hello-title > [aria-hidden="true"] { -webkit-user-select: none; user-select: none; }
         .hello-cue {
             position: absolute; left: 50%; bottom: clamp(16px, 2.2vw, 28px); z-index: 1;
@@ -449,7 +450,7 @@
                 </div>
                 <div class="chapter" data-chapter="3">
                     <h3>What I aspire to do</h3>
-                    <p>I hail from the d. School, where we take the human in human-centered design seriously. My North Star is a quote from my favorite movie, <em>Before Sunrise: “If there’s any kind of magic in this world, it must be in the attempt of understanding someone...”</em></p>
+                    <p>I hail from the d. School, where we take the human in human-centered design seriously. My North Star is a quote from my favorite movie, <em>Before Sunrise: <span class="magic" id="magicQuote">“If there’s any kind of magic in this world, it must be in the attempt of understanding someone...”</span></em></p>
                     <p>My background in psychology and neuroscience brought me here, to the intersection of user research and product design.</p>
                     <p>My aspirations are simple, yet not so simple at all: to understand what drives people to behave the way that they do, and to translate these insights into products that make our lives richer, more connected, and more joyful.</p>
                     <p>In my future, I hope to pursue a creative career in <span class="cycle"><span class="cycle-opt">New York City</span> / <span class="cycle-opt">San Francisco</span> / <span class="cycle-opt">Chicago</span></span>, and never. stop. being. curious.</p>
@@ -523,49 +524,53 @@
       requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("is-landed")));
     })();
 
-    /* ── "Hi, I'm Christine.": letters near the cursor flash a palette color (same as the home page name) ──
-       A colored letter holds while the cursor is nearby, then fades back to black 2s after it moves away.
-       Neighbors never share a color. */
+    /* ── Letters near the cursor (or a finger) flash a palette color, same as the home page name:
+       "Hi, I'm Christine." and the Before Sunrise quote. A colored letter holds while the cursor is nearby,
+       then fades back 2s after it moves away. Neighbors never share a color. ── */
     (function () {
       const PALETTE = ["#7FFF00", "#FF1493", "#0000FF", "#FF5A36"];
-      const HOLD = 2000;        // ms a letter stays colored after the cursor leaves
-      const RADIUS_EM = 0.75;   // reach around the cursor, as a fraction of the font size
-      const title = document.getElementById("helloTitle");
-      if (!title) return;
+      const HOLD = 2000;   // ms a letter stays colored after the cursor leaves
+      const groups = [];
 
       // split into letter spans, word by word so lines still break between words; screen readers get the plain text
-      const text = title.textContent.trim();
-      title.textContent = "";
-      const sr = document.createElement("span");
-      sr.className = "sr-only";
-      sr.textContent = text;
-      const vis = document.createElement("span");
-      vis.setAttribute("aria-hidden", "true");
-      const chars = [];
-      text.split(" ").forEach((word, k) => {
-        if (k) vis.append(" ");
-        const w = document.createElement("span");
-        w.className = "w";
-        [...word].forEach((letter) => {
-          const el = document.createElement("span");
-          el.className = "ch";
-          el.textContent = letter;
-          w.appendChild(el);
-          chars.push({ el, color: null, timer: 0 });
+      function colorize(el, radiusEm) {
+        if (!el) return;
+        const text = el.textContent.trim();
+        el.textContent = "";
+        const sr = document.createElement("span");
+        sr.className = "sr-only";
+        sr.textContent = text;
+        const vis = document.createElement("span");
+        vis.setAttribute("aria-hidden", "true");
+        const chars = [];
+        text.split(" ").forEach((word, k) => {
+          if (k) vis.append(" ");
+          const w = document.createElement("span");
+          w.className = "w";
+          [...word].forEach((letter) => {
+            const c = document.createElement("span");
+            c.className = "ch";
+            c.textContent = letter;
+            w.appendChild(c);
+            chars.push({ el: c, color: null, timer: 0 });
+          });
+          vis.appendChild(w);
         });
-        vis.appendChild(w);
-      });
-      title.append(sr, vis);
+        el.append(sr, vis);
+        groups.push({ el, chars, radiusEm });
+      }
+      colorize(document.getElementById("helloTitle"), 0.75);
+      colorize(document.getElementById("magicQuote"), 1.6);   // body-size text needs a wider reach
 
-      const pickColor = (i) => {
+      const pickColor = (chars, i) => {
         const avoid = new Set([chars[i].color, chars[i - 1]?.color, chars[i + 1]?.color]);
         const options = PALETTE.filter((c) => !avoid.has(c));
         return options[Math.floor(Math.random() * options.length)];
       };
       const release = (c) => { c.el.classList.remove("is-hit"); c.el.style.color = ""; c.color = null; };
-      const touch = (i) => {
+      const touch = (chars, i) => {
         const c = chars[i];
-        if (!c.color) { c.color = pickColor(i); c.el.classList.add("is-hit"); c.el.style.color = c.color; }
+        if (!c.color) { c.color = pickColor(chars, i); c.el.classList.add("is-hit"); c.el.style.color = c.color; }
         clearTimeout(c.timer);   // cursor still near: keep holding
         c.timer = setTimeout(() => release(c), HOLD);
       };
@@ -573,12 +578,14 @@
       let x = 0, y = 0, frame = 0;
       const check = () => {
         frame = 0;
-        const box = title.getBoundingClientRect();
-        const radius = parseFloat(getComputedStyle(title).fontSize) * RADIUS_EM;
-        if (x < box.left - radius || x > box.right + radius || y < box.top - radius || y > box.bottom + radius) return;
-        chars.forEach((c, i) => {
-          const r = c.el.getBoundingClientRect();
-          if (Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < radius) touch(i);
+        groups.forEach(({ el, chars, radiusEm }) => {
+          const box = el.getBoundingClientRect();
+          const radius = parseFloat(getComputedStyle(el).fontSize) * radiusEm;
+          if (x < box.left - radius || x > box.right + radius || y < box.top - radius || y > box.bottom + radius) return;
+          chars.forEach((c, i) => {
+            const r = c.el.getBoundingClientRect();
+            if (Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < radius) touch(chars, i);
+          });
         });
       };
       const move = (cx, cy) => { x = cx; y = cy; if (!frame) frame = requestAnimationFrame(check); };

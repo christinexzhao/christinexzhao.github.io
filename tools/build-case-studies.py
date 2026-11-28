@@ -274,7 +274,7 @@ PROJECTS = [
                                   "Make Beli a starting point for restaurant discovery rather than a tool for validating "
                                   "discoveries made elsewhere. By centralizing discovery and saving, Beli creates more "
                                   "opportunities for engagement that starts before documenting and saving dining experiences."],
-                            img="images/beli/beli-swiping-animation-alpha.webm"),
+                            img="images/beli/beli-swiping-animation.mp4"),   # flattened onto the page color: plays on every phone
                        dict(name="Custom shared lists", by="me", insight=2,
                             body=["**Feature design inspired by Spotify playlists**",
                                   "Create collaborative restaurant lists around a destination, trip, or shared interest. Friends "
@@ -688,15 +688,19 @@ def video_tag(src, alt):
     mov = re.sub(r"\.webm$", ".mov", rel)
     still = "images/web/" + re.sub(r"(-alpha)?\.webm$", "-still.png", rel[len("images/"):])
     q = lambda x: x.replace(" ", "%20")
-    srcs = (f'<source src="{q(mov)}" type=\'video/mp4; codecs="hvc1"\'>' if os.path.exists(os.path.join(ROOT, mov)) else "")
-    srcs += f'<source src="{q(rel)}" type="video/webm">'
+    if rel.endswith(".mp4"):    # an ordinary H.264 clip (no transparency) plays everywhere
+        still = "images/web/" + re.sub(r"\.mp4$", "-still.png", rel[len("images/"):])
+        srcs = f'<source src="{q(rel)}" type="video/mp4">'
+    else:
+        srcs = (f'<source src="{q(mov)}" type=\'video/mp4; codecs="hvc1"\'>' if os.path.exists(os.path.join(ROOT, mov)) else "")
+        srcs += f'<source src="{q(rel)}" type="video/webm">'
     poster = f' poster="{q(still)}"' if os.path.exists(os.path.join(ROOT, still)) else ""
     return (f'<video class="cs-loop" muted loop playsinline preload="none"{poster} aria-label="{html.escape(alt)}">'
             f'{srcs}</video>')
 
 
 def media(src, alt, todo):
-    if src and src.lower().endswith(".webm"):
+    if src and src.lower().endswith((".webm", ".mp4")):
         return video_tag(src, alt)
     return img_tag(src, alt) if src else f'<div class="cs-media-placeholder">{inline(todo)}</div>'
 
