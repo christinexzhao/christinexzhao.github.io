@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""Build the four category pages (Selected Work, Projects, Thought, Play) from one template.
+
+Every page has the same structure:
+  * a full-color page (the category's color) with a big title,
+  * one card per item, a rail on the left that tracks which card is on screen,
+  * at the end, the four-category list is revealed underneath; one more scroll
+    returns to the home page's list with that category filled in.
+
+Edit the CONTENT below, then run from the site folder:
+    python3 tools/build-category-pages.py
+Text in [PLACEHOLDER ...] is waiting for real content.
+"""
+import html
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# category key -> (page file, title, tag shown in the category list)
+CATEGORIES = [
+    ("work", "selected-work.html", "Selected Work", "product management"),
+    ("projects", "projects.html", "Projects", "product & brand design"),
+    ("thought", "thought.html", "Thought", "ux research & product thinking"),
+    ("play", "play.html", "Play", "art & personal work"),
+]
+
+# Each card: id, name, tag (shown next to the name), desc, href (None = not clickable yet),
+# img (None = image placeholder), soon (text shown on hover when there's no link yet).
+# Thought uses a simple text list instead of cards (name, desc, href; no href = "Coming soon").
+# Play uses a photo grid; each tile's grid position is named after its id (see .play-grid areas).
+CONTENT = {
+    # Selected Work: cards come from tools/build-case-studies.py (one source for names, subtitles, tags, metrics)
+    "work": "from-case-studies",
+    "projects": [
+        dict(id="accord", name="Accord", tag="PM consensus tool · [PLACEHOLDER: year]", href=None, img=None,
+             desc="Tested assumptions with a fake-door page and simulated PM personas; ranked (Borda) voting "
+                  "beat one-vote-per-person."),
+        dict(id="vouch", name="Vouch (Log)", tag="Brand strategist · 2026", href="logapp.html",
+             img="images/log/logmocknew.png",
+             desc="Brand strategy for Log/Vouch. [PLACEHOLDER: one-line summary of the work and a result]"),
+        dict(id="sourmilk", name="Sourmilk", tag="Growth & SEO/GEO · 2026", href="sourmilk.html",
+             img="images/sourmilk/grocerystore.JPG",
+             desc="Growth and SEO/GEO for Sourmilk. [PLACEHOLDER: one result]"),
+        dict(id="sonia", name="Sonia", tag="Growth · [PLACEHOLDER: year]", href=None, img=None,
+             desc="Growth for an AI mental health startup. [PLACEHOLDER: one result]"),
+        dict(id="iemote", name="iEmote", tag="[PLACEHOLDER: one-line summary]", href="iemote.html", img=None,
+             desc="[PLACEHOLDER: short description]"),
+    ],
+    "thought": [
+        dict(id="apps", name="Apps I'm Loving & Why", tag="Essay", href=None, img=None, soon="Article coming soon",
+             desc="[PLACEHOLDER: one-sentence summary]"),
+        dict(id="ai-design", name="AI & Design", tag="Essay", href=None, img=None, soon="Article coming soon",
+             desc="[PLACEHOLDER: one-sentence summary]"),
+        dict(id="spotify", name="Product Thinking: Spotify", tag="Teardown", href=None, img=None,
+             soon="Article coming soon", desc="[PLACEHOLDER: one-sentence summary]"),
+    ],
+    # Play: cards come from tools/build-play-pages.py (each item has its own page)
+    "play": "from-play-pages",
+}
+
+def case_study_cards(category="work"):
+    """Cards built from the case-study content so the two never disagree (Selected Work, plus Sync on Projects)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cs", os.path.join(ROOT, "tools", "build-case-studies.py"))
+    cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
+    cards = []
+    for i, p in enumerate(cs.PROJECTS):
+        if p.get("category", "work") != category or p.get("hidden"):
+            continue
+        cards.append(dict(id=p["id"], name=p["name"], tag=p.get("subtitle") or p["title"], href=p["page"],
+                          img=cs.web_src(p["card_img"]) if p.get("card_img") else None, desc=None, disciplines=p["disciplines"],
+                          metrics=p.get("card_metrics", [])))
+    return cards
+
+
+ARROW = ('<svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,'
+         '8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>')
+
+
+def play_cards():
+    """Play grid tiles, built from the Play pages so names, tags and intros never disagree."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pl", os.path.join(ROOT, "tools", "build-play-pages.py"))
+    pl = importlib.util.module_from_spec(spec); spec.loader.exec_module(pl)
+    return [dict(id=p["id"], name=p["name"], tag=p["tag"], href=p["page"], img=p["img"],
+                 media_text=p.get("media_text"), desc=pl.desc(p)) for p in pl.PLAY]
+
+
+def footer_markup():
+    s = open(os.path.join(ROOT, "work.html")).read()
+    return re.search(r'<footer class="site-footer">.*?</footer>', s, re.S).group(0)
+
+
+def cat_list():
+    rows = ""
+    for key, page, title, tag in CATEGORIES:
+        rows += (f'        <a class="cat-item" data-cat="{key}" href="{page}">\n'
+                 f'          <span class="cat-name">{html.escape(title)}</span>\n'
+                 f'        </a>\n')
+    return rows
+
+
+def card(c):
+    live = bool(c.get("href"))
+    e = html.escape
+    if c.get("img"):
+        media = f'<img src="{c["img"]}" alt="{e(c["name"])}" loading="lazy">'
+    elif c.get("media_text"):
+        media = f'<span class="case-media-text">{e(c["media_text"])}</span>'
+    else:
+        media = '<span class="case-media-placeholder">[PLACEHOLDER: hero image]</span>'
+    link = f'<a class="case-link" href="{c["href"]}" aria-label="Open {e(c["name"])}"></a>' if live else ""
+    soon = "" if live else f'<span class="case-soon">{e(c.get("soon", "Case study coming soon"))}</span>'
+    arrow = f'<span class="case-arrow">{ARROW}</span>' if live else ""
+    desc = f'<p class="case-desc">{e(c["desc"])}</p>' if c.get("desc") else ""
+    metrics = ('<dl class="case-metrics">' + "".join(f"<div><dt>{e(n)}</dt><dd>{e(l)}</dd></div>" for n, l in c["metrics"])
+               + "</dl>") if c.get("metrics") else ""
+    disc = (f'<p class="case-disc">{" · ".join(e(d) for d in c["disciplines"])}</p>') if c.get("disciplines") else ""
+    return f'''
+        <section class="case" id="case-{c["id"]}" aria-label="{e(c["name"])}">
+          <article class="case-card {"is-live" if live else "is-soon"}{" is-featured" if c.get("featured") else ""}">
+            <span class="case-bg" aria-hidden="true"></span>
+            {link}
+            <div class="case-head">
+              <h3 class="case-title">{e(c["name"])}</h3>
+              <span class="case-tagline"><span class="case-tag">{e(c["tag"])}</span>{soon}</span>
+              {arrow}
+            </div>
+            <div class="case-media">{media}</div>
+            {desc}{metrics}{disc}
+          </article>
+        </section>
+'''
+
+
+CSS = """
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --white:#FAFAF8; --ink:#1A1A1A; --grotesk:'Host Grotesk', system-ui, sans-serif; }
+    body { background: var(--white); color: var(--ink); font-family: var(--grotesk); }
+    /* the page's text color, fixed here so links with their own data-cat don't change it */
+    body { --page-on: var(--on-cat); }
+    @view-transition { navigation: auto; }
+
+    /* on the colored page, the menu and name use the category's text color */
+    .site-header { position: fixed; top: 0; right: 0; padding: 20px 32px; z-index: 300; }
+    .site-header h1 { font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .page-wrapper .corner-link { color: var(--page-on); }
+    .page-wrapper .top-nav a { color: var(--page-on); }
+    .page-wrapper .top-nav a:hover, .page-wrapper .top-nav a:focus-visible { color: var(--page-on); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .page-wrapper .top-nav a.active { text-decoration-color: var(--page-on); }
+    .page-wrapper .top-nav a:focus-visible { outline-color: var(--page-on); }
+
+    /* structure borrowed from the project pages: content scrolls over a fixed back panel */
+    .page-wrapper { position: relative; z-index: 2; background: var(--cat); color: var(--on-cat); }
+    .reveal-spacer { position: relative; z-index: 2; height: 100vh; height: 100svh; pointer-events: none; }
+    .back-panel { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--white); color: var(--ink); }
+    .back-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 96px clamp(24px, 7vw, 160px) 40px; }
+    .back-label { font-size: 14px; letter-spacing: 0.06em; opacity: 0.7; }
+    .back-hint { margin-top: 28px; font-size: 13px; letter-spacing: 0.04em; opacity: 0.7; }
+    .back-panel .site-footer { position: relative; display: flex; align-items: center; justify-content: space-between; padding-left: 60px; padding-right: 60px; color: rgba(255,255,255,0.55); font-size: 12px; letter-spacing: 0.08em; }
+    .back-panel .footer-icons a { color: rgba(255,255,255,0.55); display: flex; }
+
+    /* ── showcase: title, one card per screen, rail on the left ── */
+    .showcase { position: relative; font-family: var(--grotesk); }
+    .showcase-head { min-height: 70vh; display: flex; align-items: flex-end; padding: 0 clamp(24px, 7vw, 160px) clamp(24px, 4vw, 48px); }
+    .showcase-title { font-size: clamp(44px, 7vw, 120px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.9; }
+
+    .rail { position: fixed; top: 50%; left: clamp(20px, 2.6vw, 40px); z-index: 20; transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+    .rail.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s ease, visibility 0s; }
+    .rail-list { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 16px; }
+    .rail-link { font-size: 14px; line-height: 1.25; max-width: 13em; color: color-mix(in srgb, var(--on-cat) 60%, transparent); text-decoration: none; transition: color 0.15s ease; }
+    .rail-link:hover, .rail-link[aria-current="true"] { color: var(--on-cat); }
+    .rail-link:focus-visible { outline: 2px solid var(--on-cat); outline-offset: 3px; }
+    .rail-dot { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--on-cat); transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+
+    .case { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 96px clamp(24px, 7vw, 160px); }
+    .case-card { position: relative; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
+    .case-bg { position: absolute; inset: -24px; border-radius: 14px; background: color-mix(in srgb, var(--on-cat) 12%, transparent); opacity: 0; transition: opacity 0.3s ease; }
+    .case-card.is-live:hover .case-bg, .case-card.is-live:has(.case-link:focus-visible) .case-bg { opacity: 1; }
+    .case-link { position: absolute; inset: -24px; z-index: 2; border-radius: 14px; }
+    .case-link:focus-visible { outline: 2.5px solid var(--on-cat); outline-offset: 2px; }
+    .case-head { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; padding-right: 44px; }
+    .case-title { font-size: clamp(22px, 2vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .case-tagline { position: relative; display: grid; font-size: clamp(15px, 1.2vw, 18px); opacity: 0.8; }
+    .case-tag, .case-soon { grid-area: 1 / 1; transition: opacity 0.35s ease, filter 0.35s ease; }
+    .case-soon { opacity: 0; filter: blur(6px); }
+    .case-card.is-soon:hover .case-tag { opacity: 0; filter: blur(6px); }
+    .case-card.is-soon:hover .case-soon { opacity: 1; filter: none; }
+    .case-arrow { position: absolute; right: 0; top: -2px; opacity: 0; transform: translate(-4px, 4px); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .case-card.is-live:hover .case-arrow, .case-card.is-live:has(.case-link:focus-visible) .case-arrow { opacity: 1; transform: none; }
+    .case-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--on-cat) 10%, transparent); }
+    .case-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .case-media-placeholder, .case-media-text { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; border-radius: 6px; }
+    .case-media-placeholder { border: 1.5px dashed color-mix(in srgb, var(--on-cat) 45%, transparent); font-size: 15px; opacity: 0.85; }
+    .case-media-text { font-size: clamp(24px, 3vw, 44px); font-weight: 700; letter-spacing: -0.03em; }
+    .case-desc { position: relative; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; max-width: 36em; opacity: 0.9; }
+
+    .case-metrics { position: relative; display: flex; flex-wrap: wrap; gap: 14px 40px; }
+    .case-metrics dt { font-size: clamp(28px, 3vw, 44px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    .case-metrics dd { margin: 6px 0 0; font-size: 14px; opacity: 0.85; }
+    .case-disc { position: relative; font-size: 14px; letter-spacing: 0.02em; opacity: 0.75; }
+    /* ── Thought: a simple text list (no photos, no rail) ── */
+    .writing { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 40px clamp(32px, 5vw, 96px); align-items: start; align-content: start; padding: clamp(120px, 14vh, 180px) clamp(24px, 7vw, 160px) 120px; }
+    .writing-title { font-size: clamp(40px, 4.6vw, 76px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; }
+    .writing-list { list-style: none; border-top: 1px solid color-mix(in srgb, var(--on-cat) 28%, transparent); }
+    .writing-row { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; align-items: center; gap: 12px clamp(20px, 3vw, 48px); padding: clamp(20px, 2.4vw, 30px) clamp(12px, 1.4vw, 20px); border-bottom: 1px solid color-mix(in srgb, var(--on-cat) 28%, transparent); color: inherit; text-decoration: none; transition: background-color 0.25s ease; }
+    a.writing-row:hover, a.writing-row:focus-visible { background: color-mix(in srgb, var(--on-cat) 9%, transparent); }
+    a.writing-row:focus-visible { outline: 2.5px solid var(--on-cat); outline-offset: 2px; }
+    .writing-name { font-size: clamp(20px, 1.9vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    .writing-desc { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; opacity: 0.8; }
+    .writing-end { font-size: 13px; letter-spacing: 0.04em; opacity: 0.75; white-space: nowrap; justify-self: end; }
+    .writing-end svg { display: block; transition: transform 0.25s ease; }
+    a.writing-row:hover .writing-end svg { transform: translateX(4px); }
+    .writing-all { display: inline-block; margin-top: 40px; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color 0.2s ease; }
+    .writing-all:hover, .writing-all:focus-visible { border-bottom-color: currentColor; }
+    .writing-all:focus-visible { outline: 2.5px solid var(--on-cat); outline-offset: 4px; }
+    @media (max-width: 900px) {
+      .writing { grid-template-columns: 1fr; }
+      .writing-row { grid-template-columns: 1fr auto; }
+      .writing-desc { grid-column: 1 / -1; grid-row: 2; }
+    }
+
+    /* ── Play: photo grid; each tile opens that item's own page ── */
+    .play { padding: clamp(120px, 14vh, 180px) clamp(24px, 7vw, 160px) 120px; }
+    .play-title { font-size: clamp(44px, 7vw, 120px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.9; margin-bottom: clamp(28px, 4vw, 56px); }
+    .play-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: clamp(200px, 22vw, 340px);
+      gap: clamp(10px, 1.2vw, 18px);
+      grid-template-areas:
+        "film film pottery"
+        "film film scrapbooking"
+        "print-publications miscellaneous miscellaneous";
+    }
+    .tile { position: relative; overflow: hidden; border-radius: 8px; display: block; color: #fff; text-decoration: none; background: var(--ink); }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .tile:hover img, .tile:focus-visible img { transform: scale(1.05); }
+    .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0) 55%); pointer-events: none; }
+    .tile-label { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: clamp(14px, 1.6vw, 22px); display: flex; flex-direction: column; gap: 2px; }
+    .tile-name { font-size: clamp(18px, 1.7vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .tile-tag { font-size: 14px; opacity: 0.85; }
+    .tile-arrow { position: absolute; top: clamp(12px, 1.4vw, 18px); right: clamp(12px, 1.4vw, 18px); z-index: 1; opacity: 0; transform: translate(-4px, 4px); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tile:hover .tile-arrow, .tile:focus-visible .tile-arrow { opacity: 1; transform: none; }
+    .tile:focus-visible { outline: 3px solid var(--on-cat); outline-offset: 3px; }
+    /* tile without a photo (Print Publications): type on black */
+    .tile--text { color: var(--cat); }
+    .tile--text::after { display: none; }
+    .tile-text { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: clamp(20px, 2.2vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .tile--text:hover .tile-text { transform: scale(1.04); }
+    .tile-text-tag { display: block; margin-top: 10px; font-size: 14px; font-weight: 400; letter-spacing: 0; opacity: 0.9; }
+    @media (max-width: 760px) {
+      .play-grid { grid-template-columns: 1fr; grid-template-areas: none; grid-auto-rows: auto; }
+      .play-grid .tile { grid-area: auto !important; aspect-ratio: 4 / 3; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tile img, .tile-text, .tile-arrow { transition: none; } }
+
+    @media (max-width: 900px) { .rail { display: none; } }
+    @media (max-width: 760px) {
+      .back-panel .site-footer { padding-left: 16px; padding-right: 16px; }
+      .showcase-head { min-height: 50vh; padding: 0 24px 24px; }
+      .case { padding: 72px 24px; min-height: auto; }
+      .case-bg, .case-link { inset: -12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rail, .rail-dot, .case-bg, .case-arrow, .case-tag, .case-soon { transition: none; }
+    }
+"""
+
+SCRIPT = """
+    /* side rail: shows while the cards are on screen; the dot follows the one nearest the middle */
+    (function () {
+      const showcase = document.querySelector(".showcase");
+      if (!showcase) return;   // Thought has no cards / rail
+      const rail = showcase.querySelector(".rail");
+      const links = [...rail.querySelectorAll(".rail-link")];
+      const dot = rail.querySelector(".rail-dot");
+      const cases = [...showcase.querySelectorAll(".case")];
+      let frame = 0, current = -1;
+      function update() {
+        frame = 0;
+        const vh = window.innerHeight;
+        const r = showcase.getBoundingClientRect();
+        rail.classList.toggle("is-on", cases[0].getBoundingClientRect().top < vh * 0.6 && r.bottom > vh * 0.4);
+        let best = 0, bestDist = Infinity;
+        cases.forEach((c, i) => {
+          const b = c.getBoundingClientRect();
+          const d = Math.abs(b.top + b.height / 2 - vh / 2);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        if (best !== current) {
+          current = best;
+          links.forEach((l, i) => l.setAttribute("aria-current", String(i === best)));
+          const l = links[best];
+          dot.style.transform = `translateY(${l.offsetTop + l.offsetHeight / 2 - 4}px)`;
+        }
+      }
+      const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      update();
+    })();
+
+    /* back panel: hovering a category fills it with that color (same as the home page) */
+    (function () {
+      const panel = document.querySelector(".back-panel");
+      const home = panel.dataset.cat;
+      panel.querySelectorAll(".cat-item").forEach((item) => {
+        const on = () => { panel.dataset.cat = item.dataset.cat; panel.classList.add("is-hovering"); };
+        const off = () => { panel.classList.remove("is-hovering"); panel.dataset.cat = home; };
+        item.addEventListener("mouseenter", on);
+        item.addEventListener("focus", on);
+        item.addEventListener("mouseleave", off);
+        item.addEventListener("blur", off);
+      });
+    })();
+
+    /* at the very bottom, one more scroll returns to the home page's category list */
+    (function () {
+      const HOME = "index.html?from=" + document.body.dataset.page + "#explore";
+      const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+      let gone = false;
+      const go = () => { if (!gone) { gone = true; window.location.href = HOME; } };
+      window.addEventListener("wheel", (e) => { if (atBottom() && e.deltaY > 0) go(); }, { passive: true });
+      let touchY = null;
+      window.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+      window.addEventListener("touchend", (e) => {
+        if (touchY !== null && atBottom() && touchY - e.changedTouches[0].clientY > 40) go();
+        touchY = null;
+      }, { passive: true });
+      window.addEventListener("keydown", (e) => {
+        if (atBottom() && ["ArrowDown", "PageDown", " ", "End"].includes(e.key)) go();
+      });
+    })();
+"""
+
+
+ARROW_RIGHT = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
+
+
+def writing_section(title, items):
+    e = html.escape
+    rows = ""
+    for c in items:
+        inner = (f'<span class="writing-name">{e(c["name"])}</span>'
+                 f'<span class="writing-desc">{e(c["desc"])}</span>')
+        if c.get("href"):
+            rows += f'          <li><a class="writing-row" href="{c["href"]}">{inner}<span class="writing-end">{ARROW_RIGHT}</span></a></li>\n'
+        else:
+            rows += f'          <li><div class="writing-row">{inner}<span class="writing-end">{e(c.get("soon", "Coming soon"))}</span></div></li>\n'
+    return f"""    <section class="writing showcase-plain">
+      <h2 class="writing-title">{e(title)}</h2>
+      <div>
+        <ol class="writing-list">
+{rows}        </ol>
+        <a class="writing-all" href="thought/index.html">All writing →</a>
+      </div>
+    </section>
+"""
+
+
+def play_grid(title, items):
+    e = html.escape
+    tiles = ""
+    for c in items:
+        arrow = f'<span class="tile-arrow">{ARROW}</span>'
+        label = (f'<span class="tile-label"><span class="tile-name">{e(c["name"])}</span>'
+                 f'<span class="tile-tag">{e(c["tag"])}</span></span>')
+        if c.get("img"):
+            inner = f'<img src="{c["img"]}" alt="" loading="lazy">{label}{arrow}'
+            cls = "tile"
+        else:
+            # no photo: the name in large type, the tagline underneath
+            inner = (f'<span class="tile-text"><span>{e(c["name"])}'
+                     f'<span class="tile-text-tag">{e(c["tag"])}</span></span></span>{arrow}')
+            cls = "tile tile--text"
+        tiles += (f'        <a class="{cls}" href="{c["href"]}" style="grid-area: {c["id"]}" '
+                  f'aria-label="{e(c["name"])}: {e(c["desc"])}">{inner}</a>\n')
+    return f"""    <section class="play">
+      <h2 class="play-title">{e(title)}</h2>
+      <div class="play-grid">
+{tiles}      </div>
+    </section>
+"""
+
+
+def cards_for(key):
+    if CONTENT[key] == "from-case-studies":
+        cards = case_study_cards()
+    elif CONTENT[key] == "from-play-pages":
+        cards = play_cards()
+    else:
+        cards = CONTENT[key]
+    if key == "projects":
+        cards = case_study_cards("projects") + cards   # case studies that live on Projects (Sync) come first
+    return [dict(c, img=web_img(c["img"])) if c.get("img") else c for c in cards]
+
+
+def web_img(src):
+    """light copy from tools/make-web-images.py when there is one"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cs", os.path.join(ROOT, "tools", "build-case-studies.py"))
+    cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
+    return cs.web_src(src)
+
+
+def build(key, page, title):
+    cards = cards_for(key)
+    rail = "".join(f'          <a class="rail-link" href="#case-{c["id"]}">{html.escape(c["name"])}</a>\n' for c in cards)
+    nav = "".join(
+        f'      <a data-cat="{k}" href="{p}"{" class=\"active\" aria-current=\"page\"" if k == key else ""}>{t.split()[-1]}</a>\n'
+        for k, p, t, _ in CATEGORIES)
+    if key == "thought":
+        main = writing_section(title, cards)
+    elif key == "play":
+        main = play_grid(title, cards)
+    else:
+        main = f"""    <div class="showcase" id="showcase">
+      <header class="showcase-head">
+        <h2 class="showcase-title">{html.escape(title)}</h2>
+      </header>
+      <nav class="rail" aria-label="{html.escape(title)}">
+        <div class="rail-list">
+{rail}          <span class="rail-dot" aria-hidden="true"></span>
+        </div>
+      </nav>
+{"".join(card(c) for c in cards)}    </div>
+"""
+    out = f"""<!DOCTYPE html>
+<!-- generated by tools/build-category-pages.py — edit the content there, then re-run it -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christine Z — {html.escape(title)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5fade43f">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=5fade43f">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5fade43f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
+  <link rel="stylesheet" href="theme.css">
+  <style>{CSS}  </style>
+</head>
+<body data-cat="{key}" data-page="{key}">
+
+  <!-- revealed at the end of the page: the four categories, same as the home page list -->
+  <div class="back-panel cat-panel" data-cat="{key}">
+    <div class="back-main">
+      <p class="back-label">Explore</p>
+      <nav class="cat-list" aria-label="Explore my work">
+{cat_list()}      </nav>
+      <p class="back-hint">Keep scrolling to go back home ↓</p>
+    </div>
+    {footer_markup()}
+  </div>
+
+  <div class="page-wrapper">
+    <nav class="top-nav" aria-label="main">
+{nav}    </nav>
+    <a class="corner-link" href="index.html">Home</a>
+
+{main}  </div>
+  <div class="reveal-spacer"></div>
+
+  <script>{SCRIPT}  </script>
+  <script src="corner-link.js"></script>
+  <script src="footer.js"></script>
+</body>
+</html>
+"""
+    open(os.path.join(ROOT, page), "w").write(out)
+    print(f"wrote {page} ({len(cards)} cards)")
+
+
+# ── project pages: what's revealed at their end, and where one more scroll takes you ──
+# page -> (category it belongs to, its card id on that category page)
+PROJECT_PAGES = {
+    "oncallcafe.html": ("work", "oncall"),
+    "beliapp.html": ("work", "beli"),
+    "logapp.html": ("projects", "vouch"),
+    "sourmilk.html": ("projects", "sourmilk"),
+}
+
+
+def _element_span(s, start):
+    """(start, end) of the <div> that opens at `start`, matching nested divs."""
+    depth = 0
+    for m in re.finditer(r"<div\b|</div>", s[start:]):
+        depth += 1 if m.group(0) != "</div>" else -1
+        if depth == 0:
+            return start, start + m.end()
+    raise ValueError("unbalanced div")
+
+
+def patch_project_page(page, key, case_id):
+    path = os.path.join(ROOT, page)
+    s = open(path).read()
+    cat_page, cat_title = next((p, t) for k, p, t, _ in CATEGORIES if k == key)
+
+    # back panel takes the category's color and lists that category's items
+    s = re.sub(r'<div class="back-panel"(?: data-cat="\w+")?>', f'<div class="back-panel" data-cat="{key}">', s, count=1)
+    rows = ""
+    for c in cards_for(key):
+        href = c.get("href") or f"{cat_page}#case-{c['id']}"
+        if c.get("href") == page:
+            href = f"{cat_page}#case-{c['id']}"
+        current = " is-current" if c["id"] == case_id else ""
+        rows += (f'                <a href="{href}" class="bp-item{current}">\n'
+                 f'                    <span class="bp-name">{html.escape(c["name"])}</span>\n'
+                 f'                    <div class="bp-tags"><span class="bp-tag">{html.escape(c["tag"])}</span></div>\n'
+                 f'                </a>\n')
+    i = s.index('<div class="bp-list">')
+    a, b = _element_span(s, i)
+    s = s[:a] + '<div class="bp-list">\n' + rows + '            </div>' + s[b:]
+    label = f'<p class="bp-label">{html.escape(cat_title)}</p>'
+    s = re.sub(r'<p class="bp-label">[^<]*</p>\s*', "", s)
+    s = s.replace('<div class="bp-list">', label + '\n            <div class="bp-list">', 1)
+
+    # one more scroll at the bottom → that category page, at this project's card
+    s = re.sub(r"goTo\('[^']*\?from=[^']*'\)|goTo\('[^']*#case-[^']*'\)", f"goTo('{cat_page}#case-{case_id}')", s)
+    open(path, "w").write(s)
+    print(f"patched {page} → {cat_page}#case-{case_id}")
+
+
+if __name__ == "__main__":
+    for key, page, title, _ in CATEGORIES:
+        build(key, page, title)
+    for page, (key, case_id) in PROJECT_PAGES.items():
+        patch_project_page(page, key, case_id)

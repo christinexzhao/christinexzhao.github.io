@@ -1,412 +1,1603 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christine Z — About Me</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;1,400&family=Archivo+Black&family=EB+Garamond:ital,wght@0,400;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christine Zhao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-        :root {
-            --cream:      #F5EFC7;
-            --white:      #FAFAF8;
-            --navy:       #1E2840;
-            --black:      #1A1A1A;
-            --gray:       #666;
-            --sans:       'Nanum Myeongjo', Georgia, serif;
-            --black-font: 'Archivo Black', system-ui, sans-serif;
-            --serif:      'EB Garamond', Georgia, serif;
-        }
+      :root {
+        --cream: #f5efc7;
+        --white: #fafaf8;
+        --navy: #1e2840;
+        --black: #1a1a1a;
+        --gray: #666;
+        --sans: "Nanum Myeongjo", Georgia, serif;
+        --black-font: "Host Grotesk", system-ui, sans-serif;
+        --serif: "Nanum Myeongjo", Georgia, serif;
+      }
 
-        body {
-            background: var(--white);
-            color: var(--black);
-            font-family: var(--sans);
-            text-transform: lowercase;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+      body {
+        background: var(--white);
+        color: var(--black);
+        font-family: var(--sans);
+        text-transform: lowercase;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
 
-        main.content { flex: 1; }
+      main.content {
+        flex: 1;
+      }
 
-        /* ── HEADER ── */
-        .site-header {
-            position: fixed;
-            top: 0;
-            right: 0;
-            padding: 20px 32px;
-            z-index: 100;
-        }
+      /* ── HEADER ── */
+      .site-header {
+        position: fixed;
+        top: 0;
+        right: 0;
+        padding: 20px 32px;
+        z-index: 100;
+      }
 
-        .site-header h1 {
-            font-family: var(--black-font);
-            font-size: 18px;
-            font-weight: 400;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            line-height: 1;
-        }
+      .site-header h1 {
+        font-family: var(--black-font);
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
 
-        /* ── HAMBURGER ── */
-        .nav-toggle {
-            position: fixed;
-            top: 20px;
-            left: 28px;
-            z-index: 200;
-            background: none;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            padding: 4px;
-        }
+      /* ── HAMBURGER ── */
+      .nav-toggle {
+        position: fixed;
+        top: 20px;
+        left: 28px;
+        z-index: 200;
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 4px;
+      }
 
-        .nav-toggle span {
-            display: block;
-            width: 24px;
-            height: 1.5px;
-            background: var(--black);
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
+      .nav-toggle span {
+        display: block;
+        width: 24px;
+        height: 1.5px;
+        background: var(--black);
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
 
-        .nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .nav-toggle.open span:nth-child(2) { opacity: 0; }
-        .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .nav-toggle.open span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+      .nav-toggle.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-toggle.open span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
 
-        /* ── NAV MENU ── */
-        .nav-menu {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 260px;
-            height: 100vh;
-            background: var(--white);
-            border-right: 1px solid rgba(0,0,0,0.1);
-            z-index: 150;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 60px 40px;
-            transform: translateX(-100%);
-            transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+      /* ── NAV MENU ── */
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        height: 100vh;
+        background: var(--white);
+        border-right: 1px solid rgba(0, 0, 0, 0.1);
+        z-index: 150;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 40px;
+        transform: translateX(-100%);
+        transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      }
 
-        .nav-menu.open { transform: translateX(0); }
+      .nav-menu.open {
+        transform: translateX(0);
+      }
 
-        .nav-menu a {
-            font-family: var(--black-font);
-            font-size: 20px;
-            font-weight: 400;
-            letter-spacing: 0.02em;
-            text-transform: lowercase;
-            color: var(--black);
-            text-decoration: none;
-            margin-bottom: 28px;
-            opacity: 0.4;
-            transition: opacity 0.2s ease;
-        }
+      .nav-menu a {
+        font-family: var(--black-font);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: lowercase;
+        color: var(--black);
+        text-decoration: none;
+        margin-bottom: 28px;
+        opacity: 0.4;
+        transition: opacity 0.2s ease;
+      }
 
-        .nav-menu a:hover { opacity: 1; }
-        .nav-menu a:last-child { position: absolute; bottom: 60px; }
-        .nav-menu a.active { opacity: 1; }
+      .nav-menu a:hover {
+        opacity: 1;
+      }
+      .nav-menu a:last-child {
+        position: absolute;
+        bottom: 60px;
+      }
+      .nav-menu a.active {
+        opacity: 1;
+      }
 
-        .nav-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 140;
-            display: none;
-        }
-        .nav-overlay.visible { display: block; }
+      .nav-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 140;
+        display: none;
+      }
+      .nav-overlay.visible {
+        display: block;
+      }
 
-        /* ── MAIN CONTENT ── */
-        .content {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+      /* ── MAIN CONTENT ── */
+      .content {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-        .content-inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            width: 100%;
-        }
+      .content-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+      }
 
-        /* ── PHOTO STACK ── */
-        .photo-stack-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex-shrink: 0;
-        }
+      /* ── PHOTO STACK ── */
+      .photo-stack-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+      }
 
-        .binder-clip {
-            width: 90px;
-            position: relative;
-            z-index: 10;
-            margin-bottom: -24px;
-        }
+      .binder-clip {
+        width: 90px;
+        position: relative;
+        z-index: 10;
+        margin-bottom: -24px;
+      }
 
-        .photo-stack {
-            position: relative;
-            width: 230px;
-            height: 300px;
-        }
+      .photo-stack {
+        position: relative;
+        width: 230px;
+        height: 300px;
+      }
 
-        .photo-stack img {
-            position: absolute;
-            width: 210px;
-            height: 270px;
-            object-fit: cover;
-            left: 50%;
-            top: 0;
-            transform-origin: top center;
-            box-shadow: 2px 6px 20px rgba(0,0,0,0.18);
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
+      .photo-stack img {
+        position: absolute;
+        width: 210px;
+        height: 270px;
+        object-fit: cover;
+        left: 50%;
+        top: 0;
+        transform-origin: top center;
+        box-shadow: 2px 6px 20px rgba(0, 0, 0, 0.18);
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
 
-        /* back — baby */
-        .photo-stack img:nth-child(1) {
-            transform: translateX(-50%) rotate(-11deg);
-            opacity: 0.45;
-            z-index: 1;
-        }
+      /* back — baby */
+      .photo-stack img:nth-child(1) {
+        transform: translateX(-50%) rotate(-11deg);
+        opacity: 0.45;
+        z-index: 1;
+      }
 
-        /* front — photobooth */
-        .photo-stack img:nth-child(2) {
-            transform: translateX(-50%) rotate(6deg);
-            opacity: 1;
-            z-index: 2;
-        }
+      /* front — photobooth */
+      .photo-stack img:nth-child(2) {
+        transform: translateX(-50%) rotate(6deg);
+        opacity: 1;
+        z-index: 2;
+      }
 
-        /* hover: baby comes forward fully opaque, photobooth recedes behind */
-        .photo-stack:hover img:nth-child(1) {
-            transform: translateX(-50%) rotate(-11deg);
-            opacity: 1;
-            z-index: 3;
-        }
+      /* hover: baby comes forward fully opaque, photobooth recedes behind */
+      .photo-stack:hover img:nth-child(1) {
+        transform: translateX(-50%) rotate(-11deg);
+        opacity: 1;
+        z-index: 3;
+      }
 
-        .photo-stack:hover img:nth-child(2) {
-            opacity: 0.35;
-            z-index: 2;
-        }
+      .photo-stack:hover img:nth-child(2) {
+        opacity: 0.35;
+        z-index: 2;
+      }
 
-        .stack-tagline {
-            margin-top: 28px;
-            font-family: var(--serif);
-            font-size: 13px;
-            color: var(--gray);
-            letter-spacing: 0.01em;
-            text-align: center;
-        }
+      .stack-tagline {
+        margin-top: 28px;
+        font-family: var(--serif);
+        font-size: 13px;
+        color: var(--gray);
+        letter-spacing: 0.01em;
+        text-align: center;
+      }
 
-        /* ── BODY SECTIONS ── */
-        .section {
-            margin-bottom: 48px;
-        }
+      /* ── BODY SECTIONS ── */
+      .section {
+        margin-bottom: 48px;
+      }
 
-        .section p {
-            font-size: 14.5px;
-            line-height: 1.85;
-            color: var(--black);
-            margin-bottom: 16px;
-        }
+      .section p {
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: var(--black);
+        margin-bottom: 16px;
+      }
 
-        .about-link {
-            display: inline-block;
-            margin-top: 28px;
-            font-family: var(--serif);
-            font-size: 13px;
-            color: var(--gray);
-            text-decoration: none;
-            letter-spacing: 0.01em;
-            text-align: center;
-            border-bottom: 1px solid rgba(0,0,0,0.2);
-            transition: color 0.2s ease, border-color 0.2s ease;
-        }
-        .about-link:hover { color: var(--black); border-color: var(--black); }
+      .about-link {
+        display: inline-block;
+        margin-top: 28px;
+        font-family: var(--serif);
+        font-size: 13px;
+        color: var(--gray);
+        text-decoration: none;
+        letter-spacing: 0.01em;
+        text-align: center;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .about-link:hover {
+        color: var(--black);
+        border-color: var(--black);
+      }
 
-        strong {
-            font-family: var(--black-font);
-            font-weight: 400;
-        }
+      strong {
+        font-family: var(--black-font);
+        font-weight: 600;
+      }
 
-        /* ── RESUME SUMMARY ── */
-        .resume-summary {
-            text-align: left;
-            width: 100%;
-            max-width: 400px;
-        }
-        .resume-tagline {
-            font-size: 15.5px;
-            line-height: 1.75;
-            color: var(--black);
-            opacity: 0.85;
-            margin-bottom: 28px;
-        }
-        .resume-rows {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .resume-row {
-            display: grid;
-            grid-template-columns: 48px 140px 1fr;
-            align-items: baseline;
-            gap: 0 16px;
-            text-align: left;
-        }
-        .resume-year {
-            font-size: 13px;
-            color: var(--black);
-            opacity: 0.35;
-            letter-spacing: 0.04em;
-        }
-        .resume-org {
-            font-family: var(--black-font);
-            font-size: 15px;
-            font-weight: 400;
-        }
-        .resume-role {
-            font-size: 14.5px;
-            color: var(--black);
-            opacity: 0.45;
-        }
+      /* ── RESUME SUMMARY ── */
+      .resume-summary {
+        text-align: left;
+        width: 100%;
+        max-width: 400px;
+      }
+      .resume-tagline {
+        font-size: 15.5px;
+        line-height: 1.75;
+        color: var(--black);
+        opacity: 0.85;
+        margin-bottom: 28px;
+      }
+      .resume-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .resume-row {
+        display: grid;
+        grid-template-columns: 48px 140px 1fr;
+        align-items: baseline;
+        gap: 0 16px;
+        text-align: left;
+      }
+      .resume-year {
+        font-size: 13px;
+        color: var(--black);
+        opacity: 0.35;
+        letter-spacing: 0.04em;
+      }
+      .resume-org {
+        font-family: var(--black-font);
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .resume-role {
+        font-size: 14.5px;
+        color: var(--black);
+        opacity: 0.45;
+      }
 
-        .resume-org a {
-            color: inherit;
-            text-decoration: none;
-            position: relative;
-        }
-        .resume-org a::after {
-            content: ' →';
-            opacity: 0;
-            font-family: var(--sans);
-            font-size: 12px;
-            transition: opacity 0.2s ease;
-        }
-        .resume-org a:hover::after { opacity: 0.5; }
-        .resume-org a:hover { opacity: 0.65; }
+      .resume-org a {
+        color: inherit;
+        text-decoration: none;
+        position: relative;
+      }
+      .resume-org a::after {
+        content: " →";
+        opacity: 0;
+        font-family: var(--sans);
+        font-size: 12px;
+        transition: opacity 0.2s ease;
+      }
+      .resume-org a:hover::after {
+        opacity: 0.5;
+      }
+      .resume-org a:hover {
+        opacity: 0.65;
+      }
 
-        /* ── FOOTER ── */
-        .site-footer {
-            background: var(--navy);
-            color: rgba(255,255,255,0.55);
-            font-size: 12px;
-            font-family: var(--sans);
-            letter-spacing: 0.08em;
-            text-transform: lowercase;
-            padding: 20px 60px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-    
-        .footer-icons { display: flex; gap: 16px; align-items: center; }
-        .footer-icons a { color: rgba(255,255,255,0.55); transition: color 0.2s ease; display: flex; }
-        @view-transition { navigation: auto; }
-        .footer-icons a:hover { color: rgba(255,255,255,1); }
+      /* ── FOOTER ── */
+      .site-footer {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 12px;
+        font-family: var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: lowercase;
+        padding: 20px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .footer-icons {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .footer-icons a {
+        color: rgba(255, 255, 255, 0.55);
+        transition: color 0.2s ease;
+        display: flex;
+      }
+      @view-transition {
+        navigation: auto;
+      }
+      .footer-icons a:hover {
+        color: rgba(255, 255, 255, 1);
+      }
     </style>
+    <style>
+      /* keep navy footer pinned to the bottom of the window on short pages */
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      body > .site-footer {
+        margin-top: auto;
+        flex-shrink: 0;
+      }
+    </style>
+    <style>
+      /* small description line under each menu item */
+      .nav-menu a .nav-sub {
+        display: block;
+        font-family: "Host Grotesk", system-ui, sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
+        margin-top: 4px;
+      }
+    </style>
+    <style>
+      /* ── HERO ─────────────────────────────────────────────── */
+      @property --accent {
+        syntax: "<color>";
+        inherits: true;
+        initial-value: #1a1a1a;
+      }
+      :root {
+        --grotesk: "Host Grotesk", system-ui, sans-serif;
+        --hand:
+          "Nanum Pen Script", "Comic Sans MS", cursive; /* placeholder until handwriting font is chosen */
+        --ink: #1a1a1a;
+        --muted: #5e5e5e;
+        /* one accent per verb (all ≥ 5.8:1 on the page background and with white text) */
+        --c-research: #1e6b45;
+        --c-design: #b3332b;
+        --c-prioritize: #2848a6;
+        --c-brand: #7b3d98;
+        --accent: var(--c-research);
+        transition: --accent 0.6s ease;
+      }
+
+      .landing,
+      .hero {
+        width: 100%;
+        font-family: var(--grotesk);
+        color: var(--ink);
+        text-transform: none; /* the rest of the site is lowercase; the hero is mixed case */
+      }
+      /* first screen: only the name, centered */
+      .landing {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 72px clamp(24px, 7vw, 160px);
+      }
+      /* below the fold: sentence + chips */
+      .hero {
+        padding: clamp(64px, 10vw, 140px) clamp(24px, 7vw, 160px) 72px;
+      }
+
+      /* name lockup: Christine [photo] Zhao */
+      .lockup {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.14em;
+        font-family: var(--grotesk);
+        font-weight: 700;
+        font-size: clamp(48px, 9vw, 170px);
+        letter-spacing: -0.05em;
+        line-height: 0.8;
+        white-space: nowrap;
+      }
+      .lockup .first,
+      .lockup .last {
+        flex: 0 0 auto;
+        padding-bottom: 0.04em;
+      }
+      .lockup-photo {
+        position: relative;
+        flex: 0 1 2.5em; /* frame width (was filling all the space) */
+        min-width: 1.2em;
+        height: 1.15em;
+        overflow: hidden;
+        background: #ddd;
+      }
+      .lockup-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 38%;
+        filter: grayscale(1) contrast(1.05);
+        display: block;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+      .lockup-photo img.is-on {
+        opacity: 1;
+      }
+
+      /* letter hover colors (letters are split into .ch spans by the script at the bottom) */
+      .lockup .ch {
+        transition: color 0.25s ease;
+      }
+      .lockup .ch.is-hit {
+        transition: none;
+      }
+
+      /* Mad Libs sentence */
+      .madlib {
+        margin-top: clamp(48px, 7vw, 96px);
+        font-size: clamp(26px, 3.6vw, 52px);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+        max-width: 22em;
+      }
+      .blank {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        margin-bottom: max(1.1em, 26px); /* room for the handwritten label */
+        color: var(--accent);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 0.06em;
+        text-underline-offset: 0.18em;
+        vertical-align: top;
+      }
+      .blank::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 0.1em;
+        top: 100%;
+        margin-top: 0.12em;
+        font-family: var(--hand);
+        font-size: max(0.62em, 19px);
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .word {
+        display: inline-block;
+      }
+      .word.pop {
+        animation: pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+      }
+      @keyframes pop {
+        0% {
+          opacity: 0;
+          transform: translateY(0.25em) scale(0.92);
+        }
+        100% {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* chips + pause */
+      .madlib-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip,
+      .pause {
+        font-family: var(--grotesk);
+        font-size: 15px;
+        line-height: 1;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1.5px solid var(--ink);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .chip:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--chip, var(--ink));
+        border-color: var(--chip, var(--ink));
+        color: #fff;
+      }
+      .chip[data-verb="research"] {
+        --chip: var(--c-research);
+      }
+      .chip[data-verb="design"] {
+        --chip: var(--c-design);
+      }
+      .chip[data-verb="prioritize"] {
+        --chip: var(--c-prioritize);
+      }
+      .chip[data-verb="brand"] {
+        --chip: var(--c-brand);
+      }
+      .pause {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-color: transparent;
+        color: var(--muted);
+        margin-left: 4px;
+      }
+      .pause:hover {
+        color: var(--ink);
+      }
+      .pause svg {
+        width: 12px;
+        height: 12px;
+      }
+      .chip:focus-visible,
+      .pause:focus-visible,
+      .nav-toggle:focus-visible,
+      .nav-menu a:focus-visible,
+      .resume-org a:focus-visible,
+      .footer-icons a:focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* phone: first name on its own line, photo + last name below */
+      @media (max-width: 700px) {
+        .landing {
+          padding: 72px 24px;
+        }
+        .hero {
+          padding: 64px 24px 56px;
+        }
+        .lockup {
+          flex-wrap: wrap;
+          font-size: clamp(48px, 21vw, 140px);
+          row-gap: 0.12em;
+        }
+        .lockup {
+          justify-content: flex-start;
+        }
+        .lockup .first {
+          flex-basis: 100%;
+        }
+        .lockup-photo {
+          flex: 1 1 0;
+        }
+        .site-footer {
+          padding: 20px 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .word.pop {
+          animation: none;
+        }
+        .lockup-photo img {
+          transition: none;
+        }
+        :root {
+          transition: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <style>
+      /* ── photo link ── */
+      a.lockup-photo { display: block; cursor: pointer; }
+      a.lockup-photo:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+      /* ── explore panel: calm page, color only in small places (colors come from theme.css) ── */
+      .explore {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding: clamp(72px, 9vw, 128px) clamp(24px, 7vw, 160px);
+        background-color: var(--white);
+        color: var(--ink);
+        font-family: var(--grotesk);
+        text-transform: none;
+      }
+      .explore-inner { width: 100%; }
+      .explore .madlib { margin-top: 0; }
+
+      /* the two blanks wear a highlighter in the current category color */
+      .explore .blank {
+        background-color: var(--cat);
+        color: var(--on-cat);
+        text-decoration: none;
+        padding: 0.02em 0.16em 0.06em;
+        margin-left: -0.04em;
+        margin-right: -0.04em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        transition: opacity 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+      }
+      .explore .blank.is-swapping { opacity: 0; }
+      .explore .blank::after { color: var(--muted); left: 0.16em; margin-top: 0.22em; }
+
+      .explore .pause { margin: 4px 0 0 -14px; }
+      .explore .pause:focus-visible,
+
+      /* menu button stays visible over any panel color */
+      .nav-toggle {
+        background: var(--white);
+        border-radius: 999px;
+        padding: 9px 8px;
+        top: 14px;
+        left: 20px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      }
+
+      @media (max-width: 700px) {
+        .explore { padding: 72px 24px; align-items: flex-start; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .explore .blank { transition: none; }
+      }
+
+      /* ── landing: name optically centered, blurb centered near the bottom of the screen ── */
+      .landing {
+        align-items: stretch;
+        padding-top: clamp(28px, 4vw, 56px);
+        padding-bottom: clamp(28px, 4vw, 56px);   /* same as the top, so nothing pushes the name down */
+      }
+      .landing-inner {
+        width: fit-content;
+        max-width: 100%;
+        display: grid;
+        /* slightly less space above than below: puts the name a touch above the true middle,
+           which reads as centered (true center looks low) */
+        grid-template-rows: 0.86fr auto 1fr;
+      }
+      .landing-inner .lockup { grid-row: 2; }
+      .landing-inner .intro {
+        grid-row: 3;
+        align-self: end;
+        justify-self: center;
+        margin-top: 32px;
+        text-align: center;
+      }
+      .landing-inner .intro p { margin-left: auto; margin-right: auto; text-wrap: balance; }
+
+
+      /* ── intro blurb: "Designing / Researching / Branding" cycles in its category color ── */
+      .rotator { display: inline-block; vertical-align: bottom; }
+      .rotator-window {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: bottom;
+        height: 1.45em;                 /* one line of the blurb */
+        transition: width 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .rotator-word {
+        display: inline-block;
+        font-weight: 600;
+        color: var(--cat);
+        white-space: nowrap;
+        transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
+      }
+      .rotator-word.is-leaving { position: absolute; left: 0; top: 0; transform: translateY(-100%); opacity: 0; }
+      .rotator-word.is-entering { transform: translateY(100%); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .rotator-window, .rotator-word { transition: none; }
+      }
+      /* blurb phrases turn their category color when the cursor is near (same feel as the name):
+         instant on, hold 2s after the cursor leaves, fade back over 0.25s */
+      .intro .hl {
+        white-space: nowrap; /* keep each phrase on one line */
+        transition: color 0.25s ease;
+      }
+      .intro .hl .ch { transition: color 0.25s ease; }
+      /* letter-split copies are visual only: copy/paste picks up the plain hidden text instead */
+      .intro .hl > [aria-hidden="true"],
+      .lockup .first > [aria-hidden="true"],
+      .lockup .last > [aria-hidden="true"] { -webkit-user-select: none; user-select: none; }
+      .intro .hl .ch.is-hit { transition: none; }
+      .landing-inner .lockup { width: auto; justify-content: flex-start; }
+      /* give the photo a real width so sizing the name to its content doesn't shrink it */
+      .landing-inner .lockup-photo { width: 2.5em; }
+      .intro {
+        display: grid;
+        grid-template-columns: 1fr;   /* stacked */
+        gap: 0.7em;
+        margin-top: clamp(28px, 3.5vw, 52px);
+        max-width: 64em;
+        font-family: var(--grotesk);
+        font-size: clamp(16px, 1.3vw, 21px);
+        line-height: 1.45;
+        letter-spacing: -0.005em;
+        color: var(--ink);
+      }
+      .intro p { max-width: 32em; }
+      .intro a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 3px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .intro a:hover { background: var(--ink); color: #fff; text-decoration-color: transparent; }
+      .intro a:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+      @media (max-width: 700px) {
+        .landing-inner { width: 100%; }
+        .intro { grid-template-columns: 1fr; gap: 14px; }
+      }
+
+
+      /* resume list after the colored panel */
+      .content { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
+
+      /* ── contact: simple form at the end of the home page ── */
+      .contact {
+        padding: clamp(80px, 9vw, 140px) clamp(24px, 7vw, 160px);
+        font-family: var(--grotesk);
+        text-transform: none;
+        color: var(--ink);
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+      }
+      .contact-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+      }
+      .contact-title {
+        font-size: clamp(36px, 4.4vw, 68px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 0.95;
+      }
+      .contact-intro p {
+        margin-top: 16px;
+        font-size: clamp(16px, 1.3vw, 20px);
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .contact-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 24px;
+      }
+      .contact-field--wide, .contact-actions { grid-column: 1 / -1; }
+      .contact-field label {
+        display: block;
+        font-family: var(--grotesk);
+        font-size: 15px;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+      .contact-field input,
+      .contact-field textarea {
+        width: 100%;
+        font-family: var(--grotesk);
+        font-size: 16px;
+        color: var(--ink);
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+        border-radius: 0;
+        padding: 8px 0 10px;
+        resize: vertical;
+        outline: none;
+        transition: border-color 0.2s ease;
+      }
+      .contact-field input:focus,
+      .contact-field textarea:focus { border-color: var(--ink); }
+      .contact-field input:focus-visible,
+      .contact-field textarea:focus-visible { box-shadow: 0 1px 0 var(--ink); }
+      .contact-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap; }
+      .contact-status { font-size: 15px; color: var(--muted); margin-right: auto; }
+      .contact-submit {
+        font-family: var(--grotesk);
+        font-size: 16px;
+        padding: 11px 28px;
+        border-radius: 999px;
+        border: none;
+        background: var(--ink);
+        color: #fff;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .contact-submit:hover { background: var(--c-work); }
+      .contact-submit:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+      .contact-submit:disabled { opacity: 0.5; cursor: default; }
+      @media (max-width: 760px) {
+        .contact { padding: 72px 24px; }
+        .contact-inner, .contact-box { grid-template-columns: 1fr; }
+      }
+    
+    
+      /* subtle scroll hint (a down caret) at the bottom of the first screen; fades once you scroll */
+      .landing { position: relative; padding-bottom: clamp(64px, 7vw, 96px) !important; }
+      .scroll-cue {
+        position: absolute;
+        left: 50%;
+        bottom: clamp(16px, 2.2vw, 28px);
+        transform: translateX(-50%);
+        display: flex;
+        padding: 6px;
+        color: var(--ink);
+        opacity: 0.45;
+        transition: opacity 0.4s ease;
+        animation: cue-bob 2.2s ease-in-out infinite;
+      }
+      .scroll-cue:hover { opacity: 0.9; }
+      .scroll-cue:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; opacity: 0.9; }
+      .scroll-cue.is-hidden { opacity: 0; pointer-events: none; }
+      @keyframes cue-bob {
+        0%, 100% { transform: translate(-50%, 0); }
+        50% { transform: translate(-50%, 6px); }
+      }
+      @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+    </style>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5fade43f">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=5fade43f">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5fade43f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
 </head>
-<body>
-
-    <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="menu">
-        <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
-
-    <nav class="nav-menu" id="navMenu">
-        <a href="scrollprojects.html">selected projects</a>
-        <a href="printpublications.html">print publications</a>
-        <a href="personal.html">personal</a>
-        <a href="about.html">about me</a>
+  <body>
+    <a class="corner-link" href="about.html">About</a>
+<nav class="top-nav" aria-label="main">
+      <a data-cat="work" href="selected-work.html">Work</a>
+      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="thought" href="thought.html">Thought</a>
+      <a data-cat="play" href="play.html">Play</a>
     </nav>
 
-    <header class="site-header">
-        <h1>Christine Z</h1>
-    </header>
+    <main class="content-home">
+      <section class="landing">
+        <div class="landing-inner">
+        <h1 class="lockup" id="hero-name">
+          <span class="first">Christine</span>
+          <a class="lockup-photo" id="lockupPhoto" href="about.html" aria-label="about me"
+            ><img class="is-on" src="images/baby.jpg" alt="" /><img
+              alt=""
+          /></a>
+          <span class="last">Zhao</span>
+        </h1>
 
-    <main class="content">
-        <div class="content-inner">
-
-        <!-- Stacked photos with binder clip -->
-        <div class="photo-stack-section">
-            <img src="images/yellow%20clip.png" alt="" class="binder-clip">
-
-            <div class="photo-stack">
-                <img src="images/baby.jpg" alt="">
-                <img src="images/photobooth.jpeg" alt="Christine">
-            </div>
-
-            <a href="about.html" class="about-link">about me →</a>
+        <div class="intro">
+          <p>Pursuing a B.S. in Product Design at Stanford University. <span class="rotator" id="rotator"><span class="sr-only">Designing, researching, branding, and building</span><span class="rotator-window" aria-hidden="true"><span class="rotator-word" data-cat="work">Designing</span></span></span> for <span class="hl" data-cat="work">human connection</span>.</p>
+          <p>Fascinated by products and places that help people <span class="hl" data-cat="projects">find community</span>, <span class="hl" data-cat="thought">develop taste</span>, and <span class="hl" data-cat="play">experience joy</span>.</p>
         </div>
-
-        <div style="height: 18px;"></div>
-
-        <div class="resume-summary">
-<div class="resume-rows">
-                <div class="resume-row">
-                    <span class="resume-year">2024</span>
-                    <span class="resume-org"><a href="oncallcafe.html">on call café</a></span>
-                    <span class="resume-role">creative captain</span>
-                </div>
-                <div class="resume-row">
-                    <span class="resume-year">2025</span>
-                    <span class="resume-org"><a href="beliapp.html">beli app</a></span>
-                    <span class="resume-role">product consultant</span>
-                </div>
-                <div class="resume-row">
-                    <span class="resume-year">2026</span>
-                    <span class="resume-org"><a href="logapp.html">log app</a></span>
-                    <span class="resume-role">brand strategist</span>
-                </div>
-                <div class="resume-row">
-                    <span class="resume-year">2026</span>
-                    <span class="resume-org"><a href="sourmilk.html">sourmilk</a></span>
-                    <span class="resume-role">growth & seo</span>
-                </div>
-            </div>
         </div>
+        <a class="scroll-cue" id="scrollCue" href="#explore" aria-label="Scroll down to explore my work">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </section>
 
-        </div><!-- end content-inner -->
+      <!-- below the name: the four categories; hovering one fills the section with its color -->
+      <section class="explore cat-panel" id="explore" data-cat="work" aria-label="Explore my work">
+        <div class="explore-inner">
+
+          <nav class="cat-list" aria-label="Explore my work">
+            <a class="cat-item" data-cat="work" href="selected-work.html">
+              <span class="cat-name">Selected Work</span>
+            </a>
+            <a class="cat-item" data-cat="projects" href="projects.html">
+              <span class="cat-name">Projects</span>
+            </a>
+            <a class="cat-item" data-cat="thought" href="thought.html">
+              <span class="cat-name">Thought</span>
+            </a>
+            <a class="cat-item" data-cat="play" href="play.html">
+              <span class="cat-name">Play</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+
+
+      <!-- contact: simple form, sends through the same Formspree form -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner">
+          <div class="contact-intro">
+            <h2 class="contact-title" id="contact-title">Get in touch</h2>
+            <p>Have a project in mind, or just want to say hi?</p>
+          </div>
+          <form class="contact-box" id="inquiryForm" novalidate>
+            <div class="contact-field">
+              <label for="c-name">Name</label>
+              <input type="text" id="c-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="contact-field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="contact-field contact-field--wide">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" rows="5" required></textarea>
+            </div>
+            <div class="contact-actions">
+              <p class="contact-status" id="formStatus" role="status" aria-live="polite"></p>
+              <button type="submit" class="contact-submit" id="formSubmit">Send</button>
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-        Christine Zhao © 2026
-        <div class="footer-icons">
-            <a href="mailto:chrzhao@stanford.edu" title="email" target="_blank">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/christine-zhao/" title="linkedin" target="_blank">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://docs.google.com/document/d/e/2PACX-1vTQKU-YS7dxEbHs5rHO5EJvOMKOC45Jk4Fn0W0msWTnugqCCU1Mi_VJdQi4lpZCD8KsX2klMEfvL2FV/pub" title="resume" target="_blank">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
-            </a>
-        </div>
+      Christine Zhao © 2026
+      <div class="footer-icons">
+        <a href="mailto:chrzhao@stanford.edu" title="email" target="_blank">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m2 7 10 7 10-7" />
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/christine-zhao/"
+          title="linkedin"
+          target="_blank"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+            />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a
+          href="https://docs.google.com/document/d/e/2PACX-1vTQKU-YS7dxEbHs5rHO5EJvOMKOC45Jk4Fn0W0msWTnugqCCU1Mi_VJdQi4lpZCD8KsX2klMEfvL2FV/pub"
+          title="resume"
+          target="_blank"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+            />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <line x1="10" y1="9" x2="8" y2="9" />
+          </svg>
+        </a>
+      </div>
     </footer>
 
     <script>
-        function toggleNav() {
-            const open = document.getElementById('navMenu').classList.toggle('open');
-            document.getElementById('navToggle').classList.toggle('open', open);
-            document.getElementById('navOverlay').classList.toggle('visible', open);
-        }
-        function closeNav() {
-            document.getElementById('navMenu').classList.remove('open');
-            document.getElementById('navToggle').classList.remove('open');
-            document.getElementById('navOverlay').classList.remove('visible');
-        }
+      function toggleNav() {
+        const open = document
+          .getElementById("navMenu")
+          .classList.toggle("open");
+        document.getElementById("navToggle").classList.toggle("open", open);
+        document.getElementById("navOverlay").classList.toggle("visible", open);
+      }
+      function closeNav() {
+        document.getElementById("navMenu").classList.remove("open");
+        document.getElementById("navToggle").classList.remove("open");
+        document.getElementById("navOverlay").classList.remove("visible");
+      }
     </script>
-</body>
+    <script>
+      /* ── Category list: hovering a category fills the section with its color ──
+         Coming back from a category page (index.html?from=work#explore) lands here
+         with that category already filled, like work.html does for its projects. */
+      (function () {
+        const panel = document.getElementById("explore");
+        if (!panel) return;
+        const rows = [...panel.querySelectorAll(".cat-item")];
+        let activeRow = null;
+        const fill = (cat) => { panel.dataset.cat = cat; panel.classList.add("is-hovering"); };
+        const clearActive = () => { if (activeRow) { activeRow.classList.remove("active"); activeRow = null; } };
+        rows.forEach((r) => {
+          const on = () => { clearActive(); fill(r.dataset.cat); };
+          const off = () => { if (!activeRow) panel.classList.remove("is-hovering"); };
+          r.addEventListener("mouseenter", on);
+          r.addEventListener("focus", on);
+          r.addEventListener("mouseleave", off);
+          r.addEventListener("blur", off);
+        });
+        const from = new URLSearchParams(location.search).get("from");
+        const fromRow = rows.find((r) => r.dataset.cat === from);
+        if (fromRow) {
+          panel.style.transition = "none";
+          fill(from);
+          activeRow = fromRow;
+          fromRow.classList.add("active");
+          panel.scrollIntoView({ block: "start" });
+          requestAnimationFrame(() => requestAnimationFrame(() => (panel.style.transition = "")));
+        }
+      })();
+    </script>
+    <script>
+      /* ── Blurb phrases: letters behave like the name (random palette color per letter,
+         neighbors differ, hold 2s after the cursor leaves, fade back over 0.25s) ── */
+      (function () {
+        const PALETTE = ["#7FFF00", "#FF1493", "#0000FF", "#FF5A36"]; // same as the name
+        const HOLD = 2000;
+        const RADIUS = 1.4; // reach around the cursor, in the blurb's font size
+        const intro = document.querySelector(".intro");
+        if (!intro) return;
+
+        // split each phrase into letter spans; screen readers get the plain phrase
+        const groups = [];
+        intro.querySelectorAll(".hl").forEach((hl) => {
+          const text = hl.textContent;
+          hl.textContent = "";
+          const sr = document.createElement("span");
+          sr.className = "sr-only";
+          sr.textContent = text;
+          const vis = document.createElement("span");
+          vis.setAttribute("aria-hidden", "true");
+          const chars = [];
+          [...text].forEach((letter) => {
+            if (letter === " ") return vis.append(" ");
+            const el = document.createElement("span");
+            el.className = "ch";
+            el.textContent = letter;
+            vis.appendChild(el);
+            chars.push({ el, color: null, timer: 0 });
+          });
+          hl.append(sr, vis);
+          groups.push(chars);
+        });
+
+        function pick(chars, i) {
+          const avoid = new Set([chars[i].color, chars[i - 1]?.color, chars[i + 1]?.color]);
+          const options = PALETTE.filter((c) => !avoid.has(c));
+          return options[Math.floor(Math.random() * options.length)];
+        }
+        function release(c) {
+          c.el.classList.remove("is-hit");
+          c.el.style.color = "";
+          c.color = null;
+        }
+        function touch(chars, i) {
+          const c = chars[i];
+          if (!c.color) {
+            c.color = pick(chars, i);
+            c.el.classList.add("is-hit");
+            c.el.style.color = c.color;
+          }
+          clearTimeout(c.timer);
+          c.timer = setTimeout(() => release(c), HOLD);
+        }
+
+        let x = 0, y = 0, frame = 0;
+        function check() {
+          frame = 0;
+          const radius = parseFloat(getComputedStyle(intro).fontSize) * RADIUS;
+          const box = intro.getBoundingClientRect();
+          if (x < box.left - radius || x > box.right + radius || y < box.top - radius || y > box.bottom + radius) return;
+          groups.forEach((chars) =>
+            chars.forEach((c, i) => {
+              const r = c.el.getBoundingClientRect();
+              if (Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < radius) touch(chars, i);
+            }),
+          );
+        }
+        function move(cx, cy) {
+          x = cx;
+          y = cy;
+          if (!frame) frame = requestAnimationFrame(check);
+        }
+        document.addEventListener("pointermove", (e) => move(e.clientX, e.clientY), { passive: true });
+        document.addEventListener("touchmove", (e) => {
+          const t = e.touches[0];
+          if (t) move(t.clientX, t.clientY);
+        }, { passive: true });
+        // keyboard: focusing "Read more" colors every phrase
+        intro.addEventListener("focusin", () => groups.forEach((chars) => chars.forEach((_, i) => touch(chars, i))));
+      })();
+    </script>
+    <script>
+      /* ── Name letters: letters near the cursor flash a palette color ──
+         A colored letter holds while the cursor is nearby, then fades back to
+         black 2s after the cursor moves away. Neighbors never share a color. */
+      (function () {
+        const PALETTE = [
+          "#7FFF00", // chartreuse
+          "#FF1493", // deep pink
+          "#0000FF", // pure blue
+          "#FF5A36", // red-orange
+        ];
+        /* earlier 4th colors: "#EF6351" coral, "#FFD000" sunflower */
+        /* softer 4-color version: "#F2387F" hot pink, "#5FD3B0" aquamarine, "#1F4FD1" cobalt, "#F5D867" baby yellow */
+        /* full 9-color version, to switch back:
+          "#1F4FD1", // cobalt
+          "#8CC4F2", // baby blue
+          "#14A6A0", // turquoise
+          "#5FD3B0", // aquamarine
+          "#F5D867", // baby yellow
+          "#F5A3C7", // baby pink
+          "#F2387F", // hot pink
+          "#D21F3C", // crimson
+          "#7A1D33", // maroon
+        */
+        const HOLD = 2000; // ms a letter stays colored after the cursor leaves
+        const RADIUS_EM = 0.75; // reach around the cursor, as a fraction of the font size
+
+        const lockup = document.querySelector(".lockup");
+        if (!lockup) return;
+
+        // split "Christine" and "Zhao" into letter spans; screen readers get the plain word
+        const chars = [];
+        lockup.querySelectorAll(".first, .last").forEach((part) => {
+          const word = part.textContent.trim();
+          part.textContent = "";
+          const sr = document.createElement("span");
+          sr.className = "sr-only";
+          sr.textContent = word;
+          const vis = document.createElement("span");
+          vis.setAttribute("aria-hidden", "true");
+          [...word].forEach((letter) => {
+            const el = document.createElement("span");
+            el.className = "ch";
+            el.textContent = letter;
+            vis.appendChild(el);
+            chars.push({ el, color: null, timer: 0 });
+          });
+          part.append(sr, vis);
+        });
+
+        function pickColor(i) {
+          const avoid = new Set([chars[i].color, chars[i - 1]?.color, chars[i + 1]?.color]);
+          const options = PALETTE.filter((c) => !avoid.has(c));
+          return options[Math.floor(Math.random() * options.length)];
+        }
+        function release(c) {
+          c.el.classList.remove("is-hit");
+          c.el.style.color = "";
+          c.color = null;
+        }
+        function touch(i) {
+          const c = chars[i];
+          if (!c.color) {
+            c.color = pickColor(i);
+            c.el.classList.add("is-hit");
+            c.el.style.color = c.color;
+          }
+          clearTimeout(c.timer); // cursor still near: keep holding
+          c.timer = setTimeout(() => release(c), HOLD);
+        }
+
+        let x = 0, y = 0, frame = 0;
+        function check() {
+          frame = 0;
+          const box = lockup.getBoundingClientRect();
+          const radius = parseFloat(getComputedStyle(lockup).fontSize) * RADIUS_EM;
+          if (x < box.left - radius || x > box.right + radius || y < box.top - radius || y > box.bottom + radius) return;
+          chars.forEach((c, i) => {
+            const r = c.el.getBoundingClientRect();
+            const dist = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
+            if (dist < radius) touch(i);
+          });
+        }
+        function move(cx, cy) {
+          x = cx;
+          y = cy;
+          if (!frame) frame = requestAnimationFrame(check);
+        }
+
+        document.addEventListener("pointermove", (e) => move(e.clientX, e.clientY), { passive: true });
+        document.addEventListener("pointerdown", (e) => move(e.clientX, e.clientY), { passive: true });
+        document.addEventListener("touchmove", (e) => {
+          const t = e.touches[0];
+          if (t) move(t.clientX, t.clientY);
+        }, { passive: true });
+      })();
+    </script>
+    <script>
+      /* ── intro blurb word: Designing (blue) → Researching (pink) → Branding (coral) → Building (chartreuse) ──
+         Pauses while the blurb is hovered or focused; doesn't move for reduced-motion users. */
+      (function () {
+        const WORDS = [
+          ["Designing", "work"],
+          ["Researching", "projects"],
+          ["Branding", "thought"],
+          ["Building", "play"],
+        ];
+        const STEP = 2400;
+        const box = document.getElementById("rotator");
+        if (!box) return;
+        const win = box.querySelector(".rotator-window");
+        const blurb = box.closest(".intro");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        let i = 0, paused = false;
+        const widthOf = (el) => el.getBoundingClientRect().width;
+        const fit = () => (win.style.width = widthOf(win.querySelector(".rotator-word:not(.is-leaving)")) + "px");
+        fit();
+        if (document.fonts) document.fonts.ready.then(fit); // re-measure once Host Grotesk has loaded
+
+        function next() {
+          if (paused) return;
+          i = (i + 1) % WORDS.length;
+          const [text, cat] = WORDS[i];
+          const old = win.querySelector(".rotator-word:not(.is-leaving)");
+          const word = document.createElement("span");
+          word.className = "rotator-word is-entering";
+          word.dataset.cat = cat;
+          word.textContent = text;
+          if (WORDS[i][2]) word.style.color = WORDS[i][2];
+          old.classList.add("is-leaving");
+          win.appendChild(word);
+          win.style.width = widthOf(word) + "px";
+          requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove("is-entering")));
+          setTimeout(() => old.remove(), 500);
+        }
+        let timer = setInterval(next, STEP);
+        const pause = () => (paused = true);
+        const resume = () => (paused = false);
+        blurb.addEventListener("mouseenter", pause);
+        blurb.addEventListener("mouseleave", resume);
+        blurb.addEventListener("focusin", pause);
+        blurb.addEventListener("focusout", resume);
+      })();
+    </script>
+    <script>
+      /* scroll hint: hide once the visitor has started scrolling; clicking it scrolls smoothly */
+      (function () {
+        const cue = document.getElementById("scrollCue");
+        if (!cue) return;
+        const update = () => cue.classList.toggle("is-hidden", window.scrollY > 40);
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+        cue.addEventListener("click", (e) => {
+          const target = document.getElementById("explore");
+          if (!target) return;
+          e.preventDefault();
+          if (window.glideTo) return window.glideTo(target.offsetTop);
+          const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+        });
+      })();
+    </script>
+    <script>
+      /* ── gliding scroll between the intro, the category list and the contact form: one scroll = one section.
+         Past the contact form (the footer) the page scrolls normally. ── */
+      (function () {
+        const explore = document.getElementById("explore");
+        if (!explore) return;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const DURATION = 1100;
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // ease-in-out cubic
+        let gliding = false, quietUntil = 0;
+
+        window.glideTo = function (y) {
+          if (reduce) { window.scrollTo(0, y); return; }
+          const start = window.scrollY, dist = y - start, t0 = performance.now();
+          gliding = true;
+          document.documentElement.style.scrollBehavior = "auto";
+          const step = (now) => {
+            const t = Math.min(1, (now - t0) / DURATION);
+            window.scrollTo(0, start + dist * ease(t));
+            if (t < 1) requestAnimationFrame(step);
+            else { gliding = false; quietUntil = performance.now() + 450; }   // swallow the trackpad's leftover momentum
+          };
+          requestAnimationFrame(step);
+        };
+
+        // stops: the intro, the category list, the contact form (clamped so the last one is reachable)
+        const contact = document.getElementById("contact");
+        const stops = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          return [0, explore.offsetTop, contact ? contact.offsetTop : null]
+            .filter((v) => v !== null).map((v) => Math.min(v, max));
+        };
+        // a section that fits on one screen glides straight on; a taller one (e.g. on phones)
+        // scrolls normally until its end is reached, then the next scroll glides on
+        const down = () => {
+          const S = stops(), y = window.scrollY, vh = window.innerHeight;
+          const next = S.find((v) => v > y + 2);
+          if (next === undefined) return false;
+          const cur = [...S].reverse().find((v) => v <= y + 2) ?? 0;
+          if (next - cur <= vh + 2 || y + vh >= next - 2) { window.glideTo(next); return true; }
+          return false;
+        };
+        const up = () => {
+          const S = stops(), y = window.scrollY, vh = window.innerHeight;
+          const cur = [...S].reverse().find((v) => v <= y + 2);
+          if (cur === undefined) return false;
+          if (y - cur < 4) {                                   // at the top of a section: glide to the one above
+            const i = S.indexOf(cur);
+            if (i <= 0) return false;
+            window.glideTo(Math.max(S[i - 1], cur - vh));      // a tall section above: land on its last screen
+            return true;
+          }
+          const next = S.find((v) => v > y + 2);
+          if (next !== undefined && next - cur <= vh + 2) { window.glideTo(cur); return true; }
+          return false;                                        // inside a tall section or past the last stop: scroll normally
+        };
+        const inGlideZone = () => { const S = stops(); return window.scrollY < S[S.length - 1] - 2 || S.some((v) => Math.abs(window.scrollY - v) < 4); };
+
+        window.addEventListener("wheel", (e) => {
+          if (e.ctrlKey) return;                                       // pinch-zoom
+          if (gliding || performance.now() < quietUntil) {
+            if (inGlideZone() || gliding) e.preventDefault();
+            return;
+          }
+          if (Math.abs(e.deltaY) < 4) return;
+          if ((e.deltaY > 0 ? down() : up())) e.preventDefault();
+        }, { passive: false });
+
+        // touch: a swipe on the intro glides down; a swipe down at the top of the list glides back up
+        let y0 = null;
+        window.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+        window.addEventListener("touchmove", (e) => {
+          if (y0 === null) return;
+          const dy = y0 - e.touches[0].clientY;
+          if (gliding) { e.preventDefault(); return; }
+          if (Math.abs(dy) > 24) {
+            if (dy > 0 ? down() : up()) { e.preventDefault(); y0 = null; }
+          }
+        }, { passive: false });
+        window.addEventListener("touchend", () => (y0 = null), { passive: true });
+
+        // keyboard: ↓ / PageDown / Space and ↑ / PageUp, unless typing in the contact form
+        window.addEventListener("keydown", (e) => {
+          if (e.target.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.altKey || e.ctrlKey) return;
+          if (gliding) { if (/^(ArrowDown|ArrowUp|PageDown|PageUp| )$/.test(e.key)) e.preventDefault(); return; }
+          const isDown = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
+          const isUp = e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey);
+          if ((isDown && down()) || (isUp && up())) e.preventDefault();
+        });
+      })();
+    </script>
+    <script src="about-photos.js"></script>
+    <script>
+      /* ── Lockup photo: on hover, rotate through every image in images/about me/ ──
+       The file list is never hardcoded:
+         1. about-photos.json is filled in by GitHub Pages (Jekyll) on every push
+            with whatever files are in the folder.
+         2. On a local server it reads the folder listing instead.
+         3. Opened straight from disk (file://), browsers block both, so it uses
+            about-photos.js (rebuild with: python3 tools/update-about-photos.py).
+       Add or remove photos in the folder and push; nothing else needs to change. */
+      (function () {
+        const box = document.getElementById("lockupPhoto");
+        const [imgA, imgB] = box.querySelectorAll("img");
+        const DEFAULT = imgA.getAttribute("src");
+        const FOLDER = "images/about me/";
+        const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif)$/i; // HEIC etc. don't display in most browsers
+        const STEP = 1100; // ms per photo while hovering
+
+        let photos = null,
+          loading = null,
+          idx = -1,
+          timer = null,
+          front = imgA,
+          back = imgB,
+          hovering = false;
+
+        const clean = (list) =>
+          [...new Set(list.map((p) => p.replace(/^\//, "")))].filter((p) =>
+            IMAGE_EXT.test(p),
+          );
+
+        async function loadList() {
+          if (location.protocol.startsWith("http")) {
+            // 1. list built by GitHub Pages
+            try {
+              const r = await fetch("about-photos.json", { cache: "no-cache" });
+              const list = clean(await r.json()); // locally this is the raw template → throws
+              if (list.length) return list;
+            } catch (e) {}
+            // 2. local dev server folder listing (python http.server, VS Code Live Server, …)
+            try {
+              const r = await fetch(encodeURI(FOLDER));
+              if (r.ok) {
+                const doc = new DOMParser().parseFromString(
+                  await r.text(),
+                  "text/html",
+                );
+                const list = clean(
+                  [...doc.querySelectorAll("a[href]")]
+                    .map(
+                      (a) =>
+                        decodeURIComponent(a.getAttribute("href"))
+                          .split("/")
+                          .filter(Boolean)
+                          .pop() || "",
+                    )
+                    .sort()
+                    .map((name) => FOLDER + name),
+                );
+                if (list.length) return list;
+              }
+            } catch (e) {}
+          }
+          // 3. fallback list file
+          return clean(window.ABOUT_PHOTOS || []);
+        }
+        function getList() {
+          return loading || (loading = loadList().then((l) => (photos = l)));
+        }
+
+        function swapTo(src) {
+          return new Promise((res) => {
+            const pre = new Image();
+            pre.onload = pre.onerror = () => {
+              if (!hovering && src !== DEFAULT) return res();
+              back.src = pre.src;
+              back.classList.add("is-on");
+              front.classList.remove("is-on");
+              [front, back] = [back, front];
+              res();
+            };
+            pre.src = encodeURI(src);
+          });
+        }
+        async function next() {
+          if (!photos || !photos.length) return;
+          idx = (idx + 1) % photos.length;
+          await swapTo(photos[idx]);
+        }
+        async function startRotate() {
+          hovering = true;
+          await getList();
+          if (!hovering || !photos.length) return;
+          clearTimeout(timer);
+          const loop = async () => {
+            await next();
+            if (hovering) timer = setTimeout(loop, STEP);
+          };
+          loop();
+        }
+        function stopRotate() {
+          hovering = false;
+          clearTimeout(timer);
+          swapTo(DEFAULT);
+        }
+
+        box.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse") startRotate();
+        });
+        box.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "mouse") stopRotate();
+        });
+      })();
+    </script>
+    <script>
+      /* ── Contact form: sends via Formspree ── */
+      (function () {
+        const form = document.getElementById("inquiryForm");
+        if (!form) return;
+        const btn = document.getElementById("formSubmit");
+        const status = document.getElementById("formStatus");
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "Sending…";
+          try {
+            const res = await fetch("https://formspree.io/f/mojzegwe", {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: new FormData(form),
+            });
+            if (!res.ok) throw new Error();
+            status.textContent = "Message sent — talk soon!";
+            form.reset();
+            btn.textContent = "Sent";
+          } catch {
+            status.textContent = "Something went wrong — try emailing directly.";
+            btn.disabled = false;
+            btn.textContent = "Send";
+          }
+        });
+      })();
+    </script>
+    <script src="corner-link.js"></script>
+  <script src="footer.js"></script>
+  </body>
 </html>

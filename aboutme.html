@@ -6,7 +6,7 @@
     <title>Christine Z — About</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;1,400&family=Archivo+Black&family=EB+Garamond:ital,wght@0,400;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -16,9 +16,9 @@
             --navy:       #1E2840;
             --black:      #1A1A1A;
             --gray:       #666;
-            --sans:       'Archivo', system-ui, sans-serif;
-            --black-font: 'Archivo Black', system-ui, sans-serif;
-            --serif:      'EB Garamond', Georgia, serif;
+            --sans:       'Host Grotesk', system-ui, sans-serif;
+            --black-font: 'Host Grotesk', system-ui, sans-serif;
+            --serif:      'Nanum Myeongjo', Georgia, serif;
         }
 
         html, body {
@@ -42,7 +42,7 @@
         .site-header h1 {
             font-family: var(--black-font);
             font-size: 18px;
-            font-weight: 400;
+            font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             line-height: 1;
@@ -102,7 +102,7 @@
         .nav-menu a {
             font-family: var(--black-font);
             font-size: 20px;
-            font-weight: 400;
+            font-weight: 600;
             letter-spacing: 0.02em;
             text-transform: lowercase;
             color: var(--black);
@@ -254,25 +254,26 @@
 
         @view-transition { navigation: auto; }
     </style>
+    <style>
+        /* small description line under each menu item */
+        .nav-menu a .nav-sub { display:block; font-family:'Host Grotesk',system-ui,sans-serif; font-size:11px; letter-spacing:0.04em; line-height:1.4; margin-top:4px; }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5fade43f">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=5fade43f">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5fade43f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
 </head>
 <body>
 
-    <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="menu">
-        <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
-
-    <nav class="nav-menu" id="navMenu">
-        <a href="index.html">selected projects</a>
-        <a href="printpublications.html">print publications</a>
-        <a href="personal.html">personal</a>
-        <a href="aboutme.html" class="active">about me</a>
+<nav class="top-nav" aria-label="main">
+      <a data-cat="work" href="selected-work.html">Work</a>
+      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="thought" href="thought.html">Thought</a>
+      <a data-cat="play" href="play.html">Play</a>
     </nav>
 
-    <header class="site-header">
-        <a href="index.html"><h1>Christine Z</h1></a>
-    </header>
+    <a class="corner-link" href="index.html">Home</a>
 
     <div class="nav-dots" id="navDots"></div>
 
@@ -464,5 +465,6 @@
 
         slides.forEach(s => observer.observe(s));
     </script>
+  <script src="corner-link.js"></script>
 </body>
 </html>

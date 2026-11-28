@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- The old accordion page. Each Play item now has its own page (tools/build-play-pages.py);
+     this forwards old links like play-gallery.html#pottery to pottery.html. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Christine Z — Play</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var pages = { film: "film.html", pottery: "pottery.html", scrapbooking: "scrapbooking.html",
+                    "print-publications": "print-publications.html", miscellaneous: "miscellaneous.html" };
+      location.replace(pages[location.hash.slice(1)] || "play.html");
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=play.html"></noscript>
+</head>
+<body><p><a href="play.html">Go to Play</a></p></body>
+</html>

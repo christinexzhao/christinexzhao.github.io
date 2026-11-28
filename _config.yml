@@ -1,0 +1,3 @@
+# keep working notes off the live site
+exclude:
+  - PORTFOLIO_TODOS.md

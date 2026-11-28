@@ -6,7 +6,7 @@
     <title>Christine Z — About</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;1,400&family=Archivo+Black&family=EB+Garamond:ital,wght@0,400;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -16,9 +16,9 @@
             --navy:       #1E2840;
             --black:      #1A1A1A;
             --gray:       #666;
-            --sans:       'Archivo', system-ui, sans-serif;
-            --black-font: 'Archivo Black', system-ui, sans-serif;
-            --serif:      'EB Garamond', Georgia, serif;
+            --sans:       'Host Grotesk', system-ui, sans-serif;
+            --black-font: 'Host Grotesk', system-ui, sans-serif;
+            --serif:      'Nanum Myeongjo', Georgia, serif;
         }
 
         body {
@@ -40,7 +40,7 @@
         .site-header h1 {
             font-family: var(--black-font);
             font-size: 18px;
-            font-weight: 400;
+            font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             line-height: 1;
@@ -98,7 +98,7 @@
         .nav-menu a {
             font-family: var(--black-font);
             font-size: 20px;
-            font-weight: 400;
+            font-weight: 600;
             letter-spacing: 0.02em;
             text-transform: lowercase;
             color: var(--black);
@@ -120,112 +120,28 @@
         }
         .nav-overlay.visible { display: block; }
 
-        /* ── PHOTO STACK ── */
-        .photo-stack-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 120px 40px 72px;
-        }
+        /* ── EXPERIENCE (moved from the home page) ── */
+        .resume-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+        .resume-row { display: grid; grid-template-columns: 52px 170px 1fr; align-items: baseline; gap: 0 16px; }
+        .resume-year { font-size: 14px; opacity: 0.4; letter-spacing: 0.04em; }
+        .resume-org { font-family: var(--black-font); font-size: 17px; font-weight: 600; }
+        .resume-org a { color: inherit; text-decoration: none; }
+        .resume-org a::after { content: ' →'; opacity: 0; font-size: 12px; transition: opacity 0.2s ease; }
+        .resume-org a:hover { opacity: 0.65; }
+        .resume-org a:hover::after { opacity: 0.5; }
+        .resume-org a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+        .resume-role { font-size: 16px; opacity: 0.5; }
+        @media (max-width: 600px) { .resume-row { grid-template-columns: 44px 1fr; } .resume-role { grid-column: 2; } }
 
-        .photo-stack-wrapper {
-            position: relative;
-            width: 380px;
-            height: 300px;
-            cursor: pointer;
-            transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-                        height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .photo-stack-wrapper.spread {
-            width: min(1060px, 95vw);
-            height: 640px;
-        }
-
-        .photo-item {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 260px;
-            height: 195px;
-            transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) rotate(var(--sr));
-            transition: transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
-        }
-
-        .photo-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            box-shadow: 2px 4px 16px rgba(0,0,0,0.22);
-        }
-
-        /* stagger the spread animation per photo */
-        .photo-item:nth-child(1)  { transition-delay: 0ms; }
-        .photo-item:nth-child(2)  { transition-delay: 22ms; }
-        .photo-item:nth-child(3)  { transition-delay: 44ms; }
-        .photo-item:nth-child(4)  { transition-delay: 66ms; }
-        .photo-item:nth-child(5)  { transition-delay: 88ms; }
-        .photo-item:nth-child(6)  { transition-delay: 110ms; }
-        .photo-item:nth-child(7)  { transition-delay: 132ms; }
-        .photo-item:nth-child(8)  { transition-delay: 154ms; }
-        .photo-item:nth-child(9)  { transition-delay: 176ms; }
-        .photo-item:nth-child(10) { transition-delay: 198ms; }
-        .photo-item:nth-child(11) { transition-delay: 220ms; }
-        .photo-item:nth-child(12) { transition-delay: 242ms; }
-        .photo-item:nth-child(13) { transition-delay: 264ms; }
-        .photo-item:nth-child(14) { transition-delay: 286ms; }
-
-        .photo-stack-wrapper.spread .photo-item {
-            transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) rotate(var(--er));
-        }
-
-        .stack-hint {
-            position: absolute;
-            bottom: -28px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 11px;
-            letter-spacing: 0.08em;
-            color: var(--gray);
-            white-space: nowrap;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .photo-stack-wrapper.spread .stack-hint {
-            opacity: 0;
-        }
-
-        /* ── ABOUT LAYOUT ── */
+        /* ── ABOUT LAYOUT: one centered column ── */
         .about-layout {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            max-width: 960px;
+            max-width: 680px;
             margin: 0 auto;
-            padding: 0 80px 100px;
-            gap: 0 60px;
-            align-items: start;
+            padding: 0 24px 100px;
         }
 
-        .sidebar {
-            position: sticky;
-            top: 40px;
-        }
 
-        .sidebar-label {
-            font-family: var(--serif);
-            font-size: 24px;
-            letter-spacing: 0.01em;
-            opacity: 0.7;
-            line-height: 1.5;
-            display: block;
-            border-top: 1px solid rgba(0,0,0,0.1);
-            padding-top: 16px;
-            transition: opacity 0.4s ease;
-        }
 
-        .sidebar-label.hidden { opacity: 0; }
 
         .contact-link {
             color: var(--black);
@@ -279,8 +195,7 @@
             cursor: pointer;
             padding: 0 0 2px;
             transition: opacity 0.2s ease;
-            color: var(--black);
-        }
+            color: var(--black); font-weight: 600; }
 
         .form-submit:hover { opacity: 0.5; }
         .form-submit:disabled { opacity: 0.3; cursor: default; }
@@ -296,8 +211,8 @@
 
         .chapter h3 {
             font-family: var(--black-font);
-            font-size: 22px;
-            font-weight: 400;
+            font-size: 26px;
+            font-weight: 600;
             margin-bottom: 20px;
             line-height: 1.2;
         }
@@ -313,7 +228,7 @@
         }
 
         .chapter p {
-            font-size: 15px;
+            font-size: 17px;
             line-height: 1.85;
             color: var(--black);
             margin-bottom: 14px;
@@ -321,9 +236,28 @@
         }
 
 
+        /* slash lists ("A / B / C") cycle one option at a time, like the home page rotator */
+        .cycle-window {
+            position: relative; display: inline-block; overflow: hidden; max-width: 100%;
+            vertical-align: bottom; height: 1.85em;
+            transition: width 0.45s cubic-bezier(0.32, 0.72, 0, 1), height 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .cycle-word {
+            display: inline-block; font-weight: 600; color: var(--cat);
+            white-space: nowrap; transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
+        }
+        .cycle-word.is-wrapping { white-space: normal; }
+        .cycle-word.is-leaving { position: absolute; left: 0; top: 0; transform: translateY(-100%); opacity: 0; }
+        .cycle-word.is-entering { transform: translateY(100%); opacity: 0; }
+        @media (prefers-reduced-motion: reduce) { .cycle-window, .cycle-word { transition: none; } }
+
+        .about-layout .content-col { text-transform: none; }
+        .chapter .u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .chapter em { font-style: italic; }
+
         strong {
             font-family: var(--black-font);
-            font-weight: 400;
+            font-weight: 600;
         }
 
         /* ── FOOTER ── */
@@ -345,257 +279,235 @@
         .footer-icons a:hover { color: rgba(255,255,255,1); }
         @view-transition { navigation: auto; }
 
-        /* ── LIGHTBOX ── */
-        .photo-stack-wrapper.spread .photo-item {
-            cursor: zoom-in;
+    </style>
+    <style>
+        /* keep navy footer pinned to the bottom of the window on short pages */
+        body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+        body > .site-footer { margin-top:auto; flex-shrink:0; }
+    </style>
+    <style>
+        /* small description line under each menu item */
+        .nav-menu a .nav-sub { display:block; font-family:'Host Grotesk',system-ui,sans-serif; font-size:11px; letter-spacing:0.04em; line-height:1.4; margin-top:4px; }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5fade43f">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=5fade43f">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5fade43f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
+    <style>
+        /* ── HELLO intro ── */
+        /* a thick white frame around the photos; the top edge holds the menu and Home */
+        .hello {
+            height: 100vh;
+            height: 100svh;
+            padding: 68px;                       /* same thickness on all four sides */
+            background: var(--white, #FAFAF8);   /* same off-white as the page, so the frame has no seam */
+            margin-bottom: clamp(48px, 7vw, 96px);
         }
-
-        .photo-stack-wrapper.spread .photo-item img {
-            transition: box-shadow 0.2s ease, transform 0.2s ease;
-        }
-
-        .photo-stack-wrapper.spread .photo-item:hover img {
-            transform: scale(1.05);
-            box-shadow: 4px 8px 28px rgba(0,0,0,0.32);
-        }
-
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(12, 12, 12, 0.93);
-            z-index: 500;
+        .hello-frame {
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+            background: #111;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+        .hello-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hello-img:not([src]) { visibility: hidden; }
+        /* a soft darkening behind the title so it reads on any photo */
+        .hello-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.35), rgba(0,0,0,0.1) 70%);
             opacity: 0;
+            transition: opacity 0.8s ease;
             pointer-events: none;
-            transition: opacity 0.3s ease;
         }
-
-        .lightbox.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .lightbox-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            max-width: 92vw;
-        }
-
-        .lightbox-content img {
-            max-width: 88vw;
-            max-height: 82vh;
-            object-fit: contain;
-            display: block;
-            transition: opacity 0.2s ease;
-        }
-
-        .lightbox-caption {
-            color: rgba(255,255,255,0.55);
-            font-family: var(--serif);
-            font-style: italic;
-            font-size: 14px;
-            margin-top: 18px;
+        .hello.is-landed .hello-frame::after { opacity: 1; }
+        .hello-title {
+            position: relative;
+            z-index: 1;
+            margin: 0 clamp(24px, 7vw, 160px);
             text-align: center;
-            letter-spacing: 0.02em;
-            min-height: 20px;
+            font-family: 'Host Grotesk', system-ui, sans-serif;
+            font-weight: 700;
+            font-size: clamp(48px, 9vw, 170px);   /* same as "Christine Zhao" on the home page */
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+            text-transform: none;
+            color: #fff;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .lightbox-close {
-            position: absolute;
-            top: 24px;
-            right: 32px;
-            background: none;
-            border: none;
-            color: rgba(255,255,255,0.5);
-            font-size: 28px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 4px;
-            transition: color 0.2s;
-            font-weight: 300;
+        .hello.is-landed .hello-title { opacity: 1; transform: none; }
+        .hello-cue {
+            position: absolute; left: 50%; bottom: clamp(16px, 2.2vw, 28px); z-index: 1;
+            transform: translateX(-50%); display: flex; padding: 6px; color: #fff;
+            opacity: 0; transition: opacity 0.6s ease 0.6s;
         }
-
-        .lightbox-close:hover { color: white; }
-
-        .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: rgba(255,255,255,0.4);
-            font-size: 24px;
-            cursor: pointer;
-            padding: 16px;
-            transition: color 0.2s;
-            font-family: var(--sans);
-            letter-spacing: -0.02em;
+        .hello.is-landed .hello-cue { opacity: 0.75; animation: hello-bob 2.2s ease-in-out 1.2s infinite; }
+        .hello-cue:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+        @keyframes hello-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+        /* ── once the flash lands, the frame becomes a gallery: arrows, click sides, swipe, ←/→ keys ── */
+        .hello-img { transition: opacity 0.25s ease; }
+        .hello-img.is-fading { opacity: 0; }
+        .hello.is-browsing .hello-title, .hello.is-browsing .hello-cue { opacity: 0; pointer-events: none; }
+        .hello.is-browsing .hello-frame::after { opacity: 0; }
+        .hello-nav {
+            position: absolute; top: 0; bottom: 0; z-index: 2; width: 22%;
+            display: flex; align-items: center; padding: 0 clamp(12px, 2vw, 28px);
+            background: none; border: 0; color: #fff; cursor: pointer;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
         }
+        .hello-nav.prev { left: 0; justify-content: flex-start; cursor: w-resize; }
+        .hello-nav.next { right: 0; justify-content: flex-end; cursor: e-resize; }
+        .hello-nav span {
+            display: flex; align-items: center; justify-content: center;
+            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.45));   /* keeps the caret visible on bright photos */
+            transition: transform 0.2s ease;
+        }
+        .hello-nav.prev:hover span { transform: translateX(-3px); }
+        .hello-nav.next:hover span { transform: translateX(3px); }
+        .hello-nav:focus-visible { outline: none; }
+        .hello-nav:focus-visible span { outline: 2px solid #fff; outline-offset: 2px; }
+        .hello.is-landed .hello-nav { opacity: 0.85; pointer-events: auto; }
+        .hello-meta {
+            position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+            display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+            padding: 40px clamp(16px, 2.4vw, 32px) clamp(14px, 2vw, 22px);
+            background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0));
+            color: #fff; font-size: 14px; text-transform: none;
+            opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+        }
+        .hello.is-browsing .hello-meta { opacity: 1; }
+        .hello-caption { font-family: 'Nanum Myeongjo', Georgia, serif; }
+        .hello-count { font-variant-numeric: tabular-nums; opacity: 0.75; white-space: nowrap; }
+        @media (max-width: 700px) { .hello-nav { width: 30%; } }
+        @media (prefers-reduced-motion: reduce) { .hello-img, .hello-nav, .hello-meta { transition: none; } }
+        /* ── then/now photo: NYC me cross-fades into baby me ── */
+        .then-now { position: relative; margin: 24px 0 0; overflow: hidden; aspect-ratio: 1240 / 827; background: #111; }
+        .then-now img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .tn-then { opacity: 0; transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .then-now.is-then .tn-then { opacity: 1; }
+        .then-now:focus-visible { outline: 2px solid var(--black, #1A1A1A); outline-offset: 4px; }
+        @media (prefers-reduced-motion: reduce) { .tn-then { transition-duration: 0.4s; } }
 
-        .lightbox-nav:hover { color: white; }
-        .lightbox-nav.prev { left: 16px; }
-        .lightbox-nav.next { right: 16px; }
-
-        .lightbox-counter {
-            position: absolute;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255,255,255,0.3);
-            font-size: 11px;
-            letter-spacing: 0.1em;
+        /* the menu and Home sit on the white frame, so they keep their normal dark text + hover colors */
+        @media (max-width: 760px) {
+            .hello { padding: 92px; }   /* phones: Home and the menu stack on two lines, so the frame is thicker all around */
+        }
+        @media (max-width: 700px) {
+            .about-layout { padding: 0 20px 80px; }
+        }
+        @media (max-width: 700px) {
+            .hello-title { font-size: clamp(36px, 11vw, 80px); line-height: 0.92; margin: 0 16px; }   /* two lines, fits inside the framed photo */
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hello-frame::after, .hello-title, .hello-cue { transition: none; }
+            .hello.is-landed .hello-cue { animation: none; }
         }
     </style>
 </head>
-<body>
+<body class="has-hello">
 
-    <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="menu">
-        <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
-
-    <nav class="nav-menu" id="navMenu">
-        <a href="index.html">selected projects</a>
-        <a href="printpublications.html">print publications</a>
-        <a href="personal.html">personal</a>
-        <a href="about.html" class="active">about me</a>
+<nav class="top-nav" aria-label="main">
+      <a data-cat="work" href="selected-work.html">Work</a>
+      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="thought" href="thought.html">Thought</a>
+      <a data-cat="play" href="play.html">Play</a>
     </nav>
 
-    <header class="site-header">
-        <a href="index.html"><h1>Christine Z</h1></a>
-    </header>
+    <a class="corner-link" href="index.html">Home</a>
 
     <main>
 
-        <!-- ── PHOTO STACK ── -->
-        <div class="photo-stack-section">
-            <div class="photo-stack-wrapper" id="photoStack">
-
-                <!--
-                    --sx/sy/sr = stack position (small offsets from center)
-                    --ex/ey/er = spread position (scattered across container)
-                    z-index goes from high (top of deck) to low
-                -->
-
-                <!-- row 1 (top): 4 photos -->
-                <div class="photo-item" data-caption="role model in oakland" style="--sx:0px;--sy:0px;--sr:-2deg;--ex:-255px;--ey:-190px;--er:-8deg;z-index:14">
-                    <img src="images/about%20me/me.JPG" alt="">
-                </div>
-                <div class="photo-item" data-caption="my chosen family" style="--sx:5px;--sy:-7px;--sr:4deg;--ex:-85px;--ey:-193px;--er:6deg;z-index:13">
-                    <img src="images/about%20me/babes.jpg" alt="">
-                </div>
-                <div class="photo-item" data-caption="exothermic" style="--sx:-8px;--sy:5px;--sr:-5deg;--ex:85px;--ey:-188px;--er:-11deg;z-index:12">
-                    <img src="images/about%20me/fireworks.JPG" alt="">
-                </div>
-                <div class="photo-item" data-caption="new york city, where i want to be" style="--sx:10px;--sy:-4px;--sr:7deg;--ex:255px;--ey:-172px;--er:8deg;z-index:11">
-                    <img src="images/about%20me/nyc.JPG" alt="">
-                </div>
-                <!-- row 2 (upper-mid): 3 photos, staggered inward -->
-                <div class="photo-item" data-caption="mt. tam, my happy place" style="--sx:-6px;--sy:8px;--sr:-3deg;--ex:-190px;--ey:-63px;--er:13deg;z-index:10">
-                    <img src="images/about%20me/friends.JPG" alt="">
-                </div>
-                <div class="photo-item" data-caption="my final concert with sfsyo, performing chloe et daphnis" style="--sx:7px;--sy:-9px;--sr:2deg;--ex:0px;--ey:-65px;--er:-4deg;z-index:9">
-                    <img src="images/about%20me/flute.jpg" alt="">
-                </div>
-                <div class="photo-item" data-caption="my dog tahoe, aka the love of my life" style="--sx:-10px;--sy:3px;--sr:-6deg;--ex:190px;--ey:-60px;--er:9deg;z-index:8">
-                    <img src="images/about%20me/dog.JPG" alt="">
-                </div>
-                <!-- row 3 (lower-mid): 4 photos -->
-                <div class="photo-item" data-caption="how i love norcal" style="--sx:9px;--sy:7px;--sr:5deg;--ex:-255px;--ey:63px;--er:-7deg;z-index:7">
-                    <img src="images/about%20me/garden.JPG" alt="">
-                </div>
-                <div class="photo-item" data-caption="spring table, 2025" style="--sx:-4px;--sy:-8px;--sr:-4deg;--ex:-85px;--ey:68px;--er:10deg;z-index:6">
-                    <img src="images/about%20me/food.JPG" alt="">
-                </div>
-                <div class="photo-item" data-caption="my best friend and i at ouside lands" style="--sx:13px;--sy:-6px;--sr:3deg;--ex:85px;--ey:60px;--er:-13deg;z-index:5">
-                    <img src="images/about%20me/concert.JPG" alt="">
-                </div>
-                <div class="photo-item" data-caption="my first source of inspiration, my room" style="--sx:-11px;--sy:6px;--sr:-7deg;--ex:255px;--ey:72px;--er:5deg;z-index:4">
-                    <img src="images/about%20me/collage.JPG" alt="">
-                </div>
-                <!-- row 4 (bottom): 3 photos, staggered inward -->
-                <div class="photo-item" data-caption="study of psychology and consciousness" style="--sx:6px;--sy:-5px;--sr:8deg;--ex:-190px;--ey:188px;--er:-6deg;z-index:3">
-                    <img src="images/about%20me/consciousness.jpg" alt="">
-                </div>
-                <div class="photo-item" data-caption="always taking pictures" style="--sx:-7px;--sy:9px;--sr:-2deg;--ex:0px;--ey:190px;--er:8deg;z-index:2">
-                    <img src="images/about%20me/photo.PNG" alt="">
-                </div>
-                <div class="photo-item" data-caption="my window at stanford university" style="--sx:12px;--sy:4px;--sr:5deg;--ex:190px;--ey:185px;--er:-4deg;z-index:1">
-                    <img src="images/about%20me/room.jpeg" alt="">
-                </div>
-
-            </div>
-        </div>
+        <!-- ── HELLO: photos from images/about me/ flash by, slow down, land on the last one ── -->
+        <section class="hello" id="hello" aria-label="Hi, I'm Christine.">
+          <div class="hello-frame">
+            <img class="hello-img" id="helloImg" alt="">
+            <h1 class="hello-title" id="helloTitle">Hi, I'm Christine.</h1>
+            <button class="hello-nav prev" id="helloPrev" type="button" aria-label="Previous photo"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></span></button>
+            <button class="hello-nav next" id="helloNext" type="button" aria-label="Next photo"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            <div class="hello-meta"><span class="hello-caption" id="helloCaption"></span><span class="hello-count" id="helloCount" aria-live="polite"></span></div>
+            <a class="hello-cue" href="#about-content" aria-label="Scroll down to read more">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+          </div>
+        </section>
+        <div id="about-content"></div>
 
         <!-- ── ABOUT TEXT ── -->
         <div class="about-layout">
 
-            <div class="sidebar">
-                <span class="sidebar-label">about me</span>
-            </div>
-
             <div class="content-col">
                 <div class="chapter" data-chapter="1">
-                    <h3>who i am</h3>
-                    <p>Hi, my name is Christine! Some friends call me CZ, many know me as @xtinezhao. I grew up in many places, but I call sunny Northern California my home.</p>
-                    <p>Currently, I'm a student at Stanford University, pursuing an engineering degree in Product Design (B.S.).</p>
-                    <img src="images/about%20me/mesunset.jpg" alt="" style="width:100%;display:block;margin-top:24px;">
+                    <p>My friends call me CZ (or know me as @xtinezhao). I grew up in many places, but I call sunny Northern California home.</p>
+                    <!-- hover (or tap / focus): NYC me cross-fades into baby me -->
+                    <figure class="then-now" id="thenNow" tabindex="0" role="img" aria-label="Me in New York. Hover, tap, or press Enter to see me as a baby.">
+                        <img class="tn-now" src="images/about%20me/MeNYC.jpg" alt="">
+                        <img class="tn-then" src="images/baby-web.jpg" alt="" aria-hidden="true">
+                    </figure>
                 </div>
                 <div class="chapter" data-chapter="2">
-                    <h3>what i care about</h3>
-                    <p>Art has always been a part of my life. Through music (going 16+ years strong), photography, pottery... and now through design of digital and physical spaces!</p>
-                    <p>I'm a firm believer that design can and should be used for good in this world. My background in psychology has greatly informed my interest in designing for mental health and community. In this increasingly digital age, I believe that in-person experiences are the key to alleviating loneliness.</p>
-                    <p>Looking into the creation of third-spaces, CPGs, and UI/UX design to solve these problems. In my near future, I hope to pursue a creative career in New York City, and never. stop. learning.</p>
-                    <img src="images/about%20me/collage.JPG" alt="" style="width:100%;display:block;margin-top:24px;">
+                    <h3>What I’m thinking about</h3>
+                    <p>I think a lot about what constitutes a life well-lived, and I always arrive at the same conclusion: it’s the people that make <span class="u">life worth living.</span> What gives our lives meaning, if not for our relationships?</p>
+                    <p>Technology has fundamentally transformed our relationships. Just look at how we <span class="cycle" data-pair="tech"><span class="cycle-opt">consult <span class="u">ChatGPT</span></span> / <span class="cycle-opt">talk to <span class="u">Sonia</span></span> / <span class="cycle-opt">text <span class="u">Instinct</span></span></span>. But there’s something missing. It’s <span class="cycle" data-pair="tech"><span class="cycle-opt">intellectual challenge from rigorous debate.</span> / <span class="cycle-opt">a tight squeeze from a friend.</span> / <span class="cycle-opt">feeling a part of something greater than oneself, belonging.</span></span> We are social creatures, after all.</p>
+                    <p>I’m optimistic. I believe that connection is needed more than ever. To be perfectly clear, I am not anti-technology or anti-AI. I see an opportunity to leverage these tools to enhance our lives outside of it. I’m particularly drawn to designing for: <strong>taste, emotion, identity, and belonging.</strong></p>
                 </div>
                 <div class="chapter" data-chapter="3">
-                    <h3>currently</h3>
-                    <p><strong>reading:</strong> before the coffee gets cold by toshikazu kawaguchi</p>
-                    <p><strong>listening to:</strong> fred again</p>
-                    <p><strong>watching:</strong> survivor season 50</p>
+                    <h3>What I aspire to do</h3>
+                    <p>I hail from the d. School, where we take the human in human-centered design seriously. My North Star is a quote from my favorite movie, <em>Before Sunrise: “If there’s any kind of magic in this world, it must be in the attempt of understanding someone...”</em></p>
+                    <p>My background in psychology and neuroscience brought me here, to the intersection of user research and product design.</p>
+                    <p>My aspirations are simple, yet not so simple at all: to understand what drives people to behave the way that they do, and to translate these insights into products that make our lives richer, more connected, and more joyful.</p>
+                    <p>In my future, I hope to pursue a creative career in <span class="cycle"><span class="cycle-opt">New York City</span> / <span class="cycle-opt">San Francisco</span> / <span class="cycle-opt">Chicago</span></span>, and never. stop. being. curious.</p>
+                </div>
+                <div class="chapter" data-chapter="4">
+                    <h3>Where I get inspiration from</h3>
+                    <p>Experiencing and creating art is my favorite thing in the world. I draw inspiration from music, places, and people.</p>
+                    <p><strong>Currently reading:</strong> My Year of Rest and Relaxation</p>
+                    <p><strong>Currently listening to:</strong> Daughter From Hell (Deluxe)</p>
+                    <p><strong>Currently watching:</strong> Survivor Season 51</p>
+                    <img src="images/about%20me/collage.JPG" alt="" style="width:100%;display:block;margin-top:24px;">
+                </div>
+                <div class="chapter" data-chapter="5">
+                    <h3>Experience</h3>
+                    <div class="resume-rows">
+                        <div class="resume-row">
+                            <span class="resume-year">2026</span>
+                            <span class="resume-org">Sonia Health</span>
+                            <span class="resume-role">Product Growth</span>
+                        </div>
+                        <div class="resume-row">
+                            <span class="resume-year">2026</span>
+                            <span class="resume-org"><a href="sourmilk.html">Sourmilk</a></span>
+                            <span class="resume-role">Growth &amp; SEO</span>
+                        </div>
+                        <div class="resume-row">
+                            <span class="resume-year">2026</span>
+                            <span class="resume-org"><a href="logapp.html">Vouch (Log)</a></span>
+                            <span class="resume-role">Branding &amp; Marketing</span>
+                        </div>
+                        <div class="resume-row">
+                            <span class="resume-year">2025</span>
+                            <span class="resume-org"><a href="beliapp.html">Beli</a></span>
+                            <span class="resume-role">Product Consultant</span>
+                        </div>
+                        <div class="resume-row">
+                            <span class="resume-year">2024</span>
+                            <span class="resume-org"><a href="oncallcafe.html">On Call Café</a></span>
+                            <span class="resume-role">Creative Captain</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="chapter full-width" data-chapter="4">
-                <h3>get in touch</h3>
-                <p>have a project in mind, or just want to say hi?</p>
-                <form class="inquiry-form" id="inquiryForm">
-                    <div class="form-field">
-                        <label for="inquiry-name">name</label>
-                        <input type="text" id="inquiry-name" name="name" required>
-                    </div>
-                    <div class="form-field">
-                        <label for="inquiry-email">email</label>
-                        <input type="email" id="inquiry-email" name="email" required>
-                    </div>
-                    <div class="form-field">
-                        <label for="inquiry-message">message</label>
-                        <textarea id="inquiry-message" name="message" rows="4" required></textarea>
-                    </div>
-                    <button type="submit" class="form-submit" id="formSubmit">send</button>
-                    <p class="form-status" id="formStatus"></p>
-                </form>
-            </div>
 
         </div>
 
     </main>
-
-    <!-- ── LIGHTBOX ── -->
-    <div id="lightbox" class="lightbox">
-        <button class="lightbox-close" id="lightboxClose">&#x2715;</button>
-        <button class="lightbox-nav prev" id="lightboxPrev">&#x2190;</button>
-        <div class="lightbox-content">
-            <img id="lightboxImg" src="" alt="">
-            <p class="lightbox-caption" id="lightboxCaption"></p>
-        </div>
-        <button class="lightbox-nav next" id="lightboxNext">&#x2192;</button>
-        <span class="lightbox-counter" id="lightboxCounter"></span>
-    </div>
 
     <footer class="site-footer">
         Christine Zhao © 2026
@@ -612,138 +524,228 @@
         </div>
     </footer>
 
-    <script>
-        function toggleNav() {
-            const open = document.getElementById('navMenu').classList.toggle('open');
-            document.getElementById('navToggle').classList.toggle('open', open);
-            document.getElementById('navOverlay').classList.toggle('visible', open);
+  <script src="about-photos.js"></script>
+  <script src="about-photos-loader.js"></script>
+  <script>
+    (function () {
+      const hero = document.getElementById("hello");
+      const img = document.getElementById("helloImg");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const FIRST = 55, LAST = 520;        // ms per photo at the start (fast) and the end (slow)
+      let photos = [];
+      const land = () => { hero.classList.add("is-landed"); startGallery(); };
+
+      const loaded = new Map();
+      // each photo resolves to the URL that actually loaded: the light flash copy, or the original
+      const url = { };
+      const tryLoad = (u) => new Promise((r) => {
+        const p = new Image();
+        p.onload = () => r(true);
+        p.onerror = () => r(false);
+        p.src = encodeURI(u);
+      });
+      const preload = (src) => {
+        if (!loaded.has(src)) {
+          loaded.set(src, (async () => {
+            const copy = window.aboutFlashCopy(src);
+            if (copy !== src && await tryLoad(copy)) { url[src] = copy; return true; }
+            if (await tryLoad(src)) { url[src] = src; return true; }
+            return false;
+          })());
         }
-        function closeNav() {
-            document.getElementById('navMenu').classList.remove('open');
-            document.getElementById('navToggle').classList.remove('open');
-            document.getElementById('navOverlay').classList.remove('visible');
+        return loaded.get(src);
+      };
+      const isReady = { };
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+
+      /* ── gallery: browse every photo in the folder from the landed frame ──
+         captions are optional; a photo without one just shows its number */
+      const CAPTIONS = {
+        "me.JPG": "role model in oakland",
+        "babes.jpg": "my chosen family",
+        "fireworks.JPG": "exothermic",
+        "nyc.JPG": "new york city, where i want to be",
+        "friends.JPG": "mt. tam, my happy place",
+        "flute.jpg": "my final concert with sfsyo, performing chloe et daphnis",
+        "dog.JPG": "my dog tahoe, aka the love of my life",
+        "garden.JPG": "how i love norcal",
+        "food.JPG": "spring table, 2025",
+        "concert.JPG": "my best friend and i at ouside lands",
+        "collage.JPG": "my first source of inspiration, my room",
+        "consciousness.jpg": "study of psychology and consciousness",
+        "photo.PNG": "always taking pictures",
+        "room.jpeg": "my window at stanford university"
+      };
+      function startGallery() {
+        if (photos.length < 2) return;
+        const prevBtn = document.getElementById("helloPrev");
+        const nextBtn = document.getElementById("helloNext");
+        const cap = document.getElementById("helloCaption");
+        const count = document.getElementById("helloCount");
+        let i = photos.length - 1;                          // the flash lands on the last photo
+        // after a while without browsing, "Hi, I'm Christine." comes back over whatever photo is showing
+        const IDLE = 5000;
+        let idleTimer;
+        const rest = () => { clearTimeout(idleTimer); idleTimer = setTimeout(() => hero.classList.remove("is-browsing"), IDLE); };
+        const name = (src) => decodeURIComponent(src.split("/").pop());
+        const show = async (k) => {
+          i = (k + photos.length) % photos.length;
+          const src = photos[i];
+          hero.classList.add("is-browsing");
+          rest();
+          cap.textContent = CAPTIONS[name(src)] || "";
+          count.textContent = (i + 1) + " / " + photos.length;
+          img.alt = CAPTIONS[name(src)] || "";
+          const want = i;
+          if (!reduce) img.classList.add("is-fading");
+          await Promise.all([preload(src), reduce ? 0 : sleep(180)]);
+          if (want !== i) return;                           // clicked again while this one loaded
+          img.src = encodeURI(url[src] || src);
+          img.classList.remove("is-fading");
+          preload(photos[(i + 1) % photos.length]);         // warm up the neighbors
+          preload(photos[(i - 1 + photos.length) % photos.length]);
+        };
+        prevBtn.addEventListener("click", () => show(i - 1));
+        nextBtn.addEventListener("click", () => show(i + 1));
+        // ←/→ while the frame is on screen (and nothing else is being typed in)
+        let inView = true;
+        new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: 0.4 }).observe(hero);
+        document.addEventListener("keydown", (e) => {
+          if (!inView || e.target.closest("input, textarea, select")) return;
+          if (e.key === "ArrowLeft") show(i - 1);
+          if (e.key === "ArrowRight") show(i + 1);
+        });
+        // swipe on phones
+        let x0 = null;
+        hero.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+        hero.addEventListener("touchend", (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+          x0 = null;
+        });
+      }
+
+      loadAboutPhotos().then(async (list) => {
+        photos = list;
+        if (!list.length) return land();
+        const last = list[list.length - 1];
+        list.forEach((src) => preload(src).then((ok) => (isReady[src] = ok)));
+        if (reduce || list.length === 1) {
+          await preload(last);
+          img.src = encodeURI(url[last] || last);
+          return land();
         }
-
-        /* ── PHOTO STACK ── */
-        /* ── INQUIRY FORM ── */
-        document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn    = document.getElementById('formSubmit');
-            const status = document.getElementById('formStatus');
-            btn.disabled = true;
-            btn.textContent = 'sending…';
-            try {
-                const res = await fetch('https://formspree.io/f/mojzegwe', {
-                    method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: new FormData(e.target)
-                });
-                if (res.ok) {
-                    status.textContent = 'message sent — talk soon!';
-                    e.target.reset();
-                    btn.textContent = 'sent';
-                } else {
-                    throw new Error();
-                }
-            } catch {
-                status.textContent = 'something went wrong — try emailing directly.';
-                btn.disabled = false;
-                btn.textContent = 'send';
-            }
-        });
-
-        /* ── SIDEBAR HIDE ON GET IN TOUCH ── */
-        const sidebarLabel = document.querySelector('.sidebar-label');
-        const contactChapter = document.querySelector('.chapter[data-chapter="4"]');
-
-        new IntersectionObserver((entries) => {
-            sidebarLabel.classList.toggle('hidden', entries[0].isIntersecting);
-        }, { threshold: 0.1 }).observe(contactChapter);
-
-        /* ── PHOTO STACK ── */
-        const stack = document.getElementById('photoStack');
-        let leaveTimer;
-
-        stack.addEventListener('mouseenter', () => {
-            clearTimeout(leaveTimer);
-            stack.classList.add('spread');
-        });
-
-        stack.addEventListener('mouseleave', () => {
-            leaveTimer = setTimeout(() => {
-                if (!lightbox.classList.contains('active')) {
-                    stack.classList.remove('spread');
-                }
-            }, 150);
-        });
-
-        stack.addEventListener('click', (e) => {
-            if (!stack.classList.contains('spread')) {
-                stack.classList.add('spread');
-                e.stopPropagation();
-            }
-        });
-
-        document.addEventListener('click', () => {
-            if (!lightbox.classList.contains('active')) {
-                stack.classList.remove('spread');
-            }
-        });
-
-        /* ── LIGHTBOX ── */
-        const lightbox    = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxCap = document.getElementById('lightboxCaption');
-        const lightboxCtr = document.getElementById('lightboxCounter');
-        const items       = Array.from(document.querySelectorAll('.photo-item'));
-        let currentIdx    = 0;
-
-        function openLightbox(idx) {
-            currentIdx = idx;
-            const img = items[idx].querySelector('img');
-            lightboxImg.src = img.src;
-            lightboxCap.textContent = items[idx].dataset.caption || '';
-            lightboxCtr.textContent = (idx + 1) + ' / ' + items.length;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
+        await Promise.race([preload(list[0]), sleep(1200)]);   // don't start on a blank screen
+        const n = list.length - 1;
+        for (let i = 0; i < n; i++) {
+          if (isReady[list[i]]) img.src = encodeURI(url[list[i]]);   // skip photos still downloading
+          const t = i / Math.max(1, n - 1);
+          await sleep(FIRST + (LAST - FIRST) * t * t * t);        // ease out: quick flicker, then slowing down
         }
+        await Promise.race([preload(last), sleep(2500)]);       // never wait forever on the last photo
+        img.src = encodeURI(url[last] || window.aboutFlashCopy(last));
+        await sleep(250);
+        land();
+      });
+    })();
+  </script>
+  <script>
+    /* ── slash lists cycle like the home page rotator, each option in the next theme color ──
+       Without JS or with reduced motion, the original "A / B / C" text stays. Pauses while its paragraph is hovered. */
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const CATS = ["work", "projects", "thought", "play"];
+      const STEP = 2600;
+      let colorIdx = 0;
+      const groups = {};   // lists with the same data-pair share colors, timing and pausing
+      document.querySelectorAll(".cycle").forEach((box, n) => {
+        const key = box.dataset.pair || "solo" + n;
+        const g = groups[key] || (groups[key] = { members: [], start: colorIdx, delay: Object.keys(groups).length * 700, paused: 0 });
+        const opts = [...box.querySelectorAll(".cycle-opt")].map((o) => o.innerHTML);
+        if (opts.length < 2) return;
+        const plain = box.textContent;
+        const cats = opts.map((_, k) => CATS[(g.start + k) % CATS.length]);
+        colorIdx = Math.max(colorIdx, g.start + opts.length);
+        box.innerHTML = "";
+        const sr = document.createElement("span");
+        sr.className = "sr-only";
+        sr.textContent = plain.replace(/ \/ /g, ", ");
+        const win = document.createElement("span");
+        win.className = "cycle-window";
+        win.setAttribute("aria-hidden", "true");
+        box.append(sr, win);
 
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+        // re-measure whenever the word's size changes (bold web font arriving, column resizing)
+        const ro = "ResizeObserver" in window ? new ResizeObserver(() => cur && !cur.classList.contains("is-leaving") && fit(cur)) : null;
+        if (ro) ro.observe(box.parentElement);
+        const make = (k) => {
+          const w = document.createElement("span");
+          w.className = "cycle-word";
+          w.dataset.cat = cats[k];
+          w.innerHTML = opts[k];
+          if (ro) ro.observe(w);
+          return w;
+        };
+        // fit the window to a word; long options wrap onto two lines when the column is too narrow
+        const fit = (w) => {
+          w.classList.remove("is-wrapping");
+          w.style.maxWidth = "";
+          const room = box.parentElement.getBoundingClientRect().width;
+          if (w.getBoundingClientRect().width > room) { w.classList.add("is-wrapping"); w.style.maxWidth = room + "px"; }
+          const r = w.getBoundingClientRect();
+          win.style.width = Math.min(r.width, room) + "px";
+          win.style.height = r.height + "px";
+        };
+        let i = 0;
+        let cur = make(0);
+        win.appendChild(cur);
+        fit(cur);
+        if (document.fonts) document.fonts.ready.then(() => fit(cur));
+        window.addEventListener("load", () => fit(cur));
+        window.addEventListener("resize", () => fit(cur));
 
-        function navigate(dir) {
-            currentIdx = (currentIdx + dir + items.length) % items.length;
-            lightboxImg.style.opacity = '0';
-            setTimeout(() => {
-                lightboxImg.src = items[currentIdx].querySelector('img').src;
-                lightboxCap.textContent = items[currentIdx].dataset.caption || '';
-                lightboxCtr.textContent = (currentIdx + 1) + ' / ' + items.length;
-                lightboxImg.style.opacity = '1';
-            }, 150);
-        }
-
-        items.forEach((item, idx) => {
-            item.addEventListener('click', (e) => {
-                if (!stack.classList.contains('spread')) return;
-                e.stopPropagation();
-                openLightbox(idx);
-            });
-        });
-
-        document.getElementById('lightboxClose').addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
-        document.getElementById('lightboxPrev').addEventListener('click',  (e) => { e.stopPropagation(); navigate(-1); });
-        document.getElementById('lightboxNext').addEventListener('click',  (e) => { e.stopPropagation(); navigate(1); });
-
-        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'Escape')      closeLightbox();
-            if (e.key === 'ArrowLeft')   navigate(-1);
-            if (e.key === 'ArrowRight')  navigate(1);
-        });
-    </script>
-</body>
+        const next = () => {
+          i = (i + 1) % opts.length;
+          const old = cur;
+          cur = make(i);
+          cur.classList.add("is-entering");
+          old.classList.add("is-leaving");
+          win.appendChild(cur);
+          fit(cur);
+          void cur.offsetWidth; // commit the start position, then slide in
+          cur.classList.remove("is-entering");
+          setTimeout(() => { if (ro) ro.unobserve(old); old.remove(); }, 500);
+        };
+        g.members.push(next);
+        const para = box.closest("p");
+        para.addEventListener("mouseenter", () => g.paused++);
+        para.addEventListener("mouseleave", () => (g.paused = Math.max(0, g.paused - 1)));
+      });
+      // one clock per group, staggered so separate groups don't all flip at once
+      Object.values(groups).forEach((g) => {
+        setTimeout(() => setInterval(() => { if (!g.paused) g.members.forEach((next) => next()); }, STEP), g.delay);
+      });
+    })();
+  </script>
+  <script>
+    /* then/now photo: hover (mouse), tap (touch), or Enter/Space (keyboard) */
+    (function () {
+      const fig = document.getElementById("thenNow");
+      if (!fig) return;
+      const set = (on) => fig.classList.toggle("is-then", on);
+      fig.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(true); });
+      fig.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") set(false); });
+      fig.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") set(!fig.classList.contains("is-then")); });
+      fig.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(!fig.classList.contains("is-then")); }
+      });
+      fig.addEventListener("blur", () => set(false));
+      new Image().src = fig.querySelector(".tn-then").src;   // have baby me ready before the first hover
+    })();
+  </script>
+  <script src="corner-link.js"></script>
+  <script src="footer.js"></script>
+  </body>
 </html>

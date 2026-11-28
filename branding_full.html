@@ -6,18 +6,18 @@
     <title>Christine Z — Branding</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;1,400&family=Archivo+Black&family=Nanum+Myeongjo:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
             --white: #FAFAF8; --navy: #1E2840; --black: #1A1A1A; --gray: #888;
-            --sans: 'Archivo', system-ui, sans-serif;
-            --black-font: 'Archivo Black', system-ui, sans-serif;
+            --sans: 'Host Grotesk', system-ui, sans-serif;
+            --black-font: 'Host Grotesk', system-ui, sans-serif;
         }
         body { background: var(--white); color: var(--black); font-family: var(--sans); text-transform: lowercase; min-height: 100vh; display: flex; flex-direction: column; }
         .project-list { flex: 1; }
         .site-header { position: fixed; top: 0; right: 0; padding: 20px 32px; z-index: 300; }
-        .site-header h1 { font-family: var(--black-font); font-size: 18px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+        .site-header h1 { font-family: var(--black-font); font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
         .site-header a { text-decoration: none; color: inherit; }
         .nav-toggle { position: fixed; top: 20px; left: 28px; z-index: 400; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 4px; }
         .nav-toggle span { display: block; width: 24px; height: 1.5px; background: var(--black); transition: transform 0.3s ease, opacity 0.3s ease; }
@@ -26,7 +26,7 @@
         .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
         .nav-menu { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; background: var(--white); border-right: 1px solid rgba(0,0,0,0.1); z-index: 350; display: flex; flex-direction: column; justify-content: center; padding: 60px 40px; transform: translateX(-100%); transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
         .nav-menu.open { transform: translateX(0); }
-        .nav-menu a { font-family: var(--black-font); font-size: 20px; font-weight: 400; letter-spacing: 0.02em; text-transform: lowercase; color: var(--black); text-decoration: none; margin-bottom: 28px; opacity: 0.4; transition: opacity 0.2s ease; }
+        .nav-menu a { font-family: var(--black-font); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; text-transform: lowercase; color: var(--black); text-decoration: none; margin-bottom: 28px; opacity: 0.4; transition: opacity 0.2s ease; }
         .nav-menu a:hover, .nav-menu a.active { opacity: 1; }
         .nav-menu a:last-child { position: absolute; bottom: 60px; }
         .nav-overlay { position: fixed; inset: 0; z-index: 340; display: none; }
@@ -43,7 +43,7 @@
         .project-item { display: block; text-decoration: none; color: inherit; padding: 20px 0; border-top: 1px solid rgba(0,0,0,0.12); cursor: pointer; }
         .project-item:last-child { border-bottom: 1px solid rgba(0,0,0,0.12); }
         .project-inner { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
-        .project-name { font-family: var(--black-font); font-size: clamp(32px, 5vw, 64px); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; transition: opacity 0.3s ease; }
+        .project-name { font-family: var(--black-font); font-size: clamp(32px, 5vw, 64px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; transition: opacity 0.3s ease; }
         .project-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
         .tag { font-size: 10px; letter-spacing: 0.05em; border: 1px solid rgba(0,0,0,0.22); padding: 3px 9px; border-radius: 20px; opacity: 0.5; }
         .project-list:has(.project-item:hover) .project-item:not(:hover) .project-name { opacity: 0.2; }
@@ -67,23 +67,32 @@
         .footer-icons a { color: rgba(255,255,255,0.55); transition: color 0.2s ease; display: flex; }
         .footer-icons a:hover { color: rgba(255,255,255,1); }
     </style>
+    <style>
+        /* keep navy footer pinned to the bottom of the window on short pages */
+        body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+        body > .site-footer { margin-top:auto; flex-shrink:0; }
+    </style>
+    <style>
+        /* small description line under each menu item */
+        .nav-menu a .nav-sub { display:block; font-family:'Host Grotesk',system-ui,sans-serif; font-size:11px; letter-spacing:0.04em; line-height:1.4; margin-top:4px; }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5fade43f">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=5fade43f">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5fade43f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
 </head>
 <body>
 
     <div class="transition-overlay" id="transitionOverlay"></div>
 
-    <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="menu">
-        <span></span><span></span><span></span>
-    </button>
-    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
-    <nav class="nav-menu" id="navMenu">
-        <a href="scrollprojects.html">selected projects</a>
-        <a href="branding.html" class="active">branding</a>
-        <a href="printpublications.html">print publications</a>
-        <a href="personal.html">personal</a>
-        <a href="about.html">about me</a>
+<nav class="top-nav" aria-label="main">
+      <a data-cat="work" href="selected-work.html">Work</a>
+      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="thought" href="thought.html">Thought</a>
+      <a data-cat="play" href="play.html">Play</a>
     </nav>
-    <header class="site-header"><a href="index.html"><h1>Christine Z</h1></a></header>
+    <a class="corner-link" href="index.html">Home</a>
 
     <!-- bg layers -->
     <div class="bg-layer" id="bg-iemote"><img src="images/iemote.jpg" alt=""></div>
@@ -177,5 +186,7 @@
         function toggleNav() { const open = document.getElementById('navMenu').classList.toggle('open'); document.getElementById('navToggle').classList.toggle('open', open); document.getElementById('navOverlay').classList.toggle('visible', open); }
         function closeNav() { document.getElementById('navMenu').classList.remove('open'); document.getElementById('navToggle').classList.remove('open'); document.getElementById('navOverlay').classList.remove('visible'); }
     </script>
-</body>
+  <script src="corner-link.js"></script>
+  <script src="footer.js"></script>
+  </body>
 </html>

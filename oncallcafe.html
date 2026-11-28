@@ -6,7 +6,7 @@
     <title>Christine Z — On Call Café</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;1,400&family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -15,9 +15,9 @@
             --navy:       #1E2840;
             --black:      #1A1A1A;
             --gray:       #666;
-            --sans:       'Archivo', system-ui, sans-serif;
-            --black-font: 'Archivo Black', system-ui, sans-serif;
-            --serif:      'Cormorant Garamond', Georgia, serif;
+            --sans:       'Host Grotesk', system-ui, sans-serif;
+            --black-font: 'Host Grotesk', system-ui, sans-serif;
+            --serif:      'Nanum Myeongjo', Georgia, serif;
         }
 
         body {
@@ -41,7 +41,7 @@
         .site-header h1 {
             font-family: var(--black-font);
             font-size: 18px;
-            font-weight: 400;
+            font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             line-height: 1;
@@ -100,7 +100,7 @@
         .nav-menu a {
             font-family: var(--black-font);
             font-size: 20px;
-            font-weight: 400;
+            font-weight: 600;
             letter-spacing: 0.02em;
             text-transform: lowercase;
             color: var(--black);
@@ -172,7 +172,7 @@
         .hero-left h2 {
             font-family: var(--black-font);
             font-size: clamp(40px, 6vw, 80px);
-            font-weight: 400;
+            font-weight: 600;
             color: #fff;
             line-height: 1;
             letter-spacing: -0.02em;
@@ -326,7 +326,7 @@
         .section h3 {
             font-family: var(--black-font);
             font-size: 26px;
-            font-weight: 400;
+            font-weight: 600;
             margin-bottom: 20px;
             line-height: 1.2;
         }
@@ -504,7 +504,7 @@
         .bp-list{width:100%;}
         .bp-item{display:flex;align-items:baseline;justify-content:space-between;gap:40px;padding:20px 0;border-top:1px solid rgba(0,0,0,0.12);text-decoration:none;color:var(--black);transition:color 0.4s ease,border-color 0.4s ease;}
         .bp-item:last-child{border-bottom:1px solid rgba(0,0,0,0.12);}
-        .bp-name{font-family:var(--black-font);font-size:clamp(32px,5vw,64px);font-weight:400;line-height:1.1;letter-spacing:-0.02em;transition:opacity 0.3s ease;}
+        .bp-name{font-family:var(--black-font);font-size:clamp(32px,5vw,64px);font-weight: 600;line-height:1.1;letter-spacing:-0.02em;transition:opacity 0.3s ease;}
         .bp-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;}
         .bp-tag{font-size:10px;letter-spacing:0.05em;border:1px solid rgba(0,0,0,0.22);padding:3px 9px;border-radius:20px;opacity:0.5;transition:border-color 0.4s ease;}
         .bp-list:has(.bp-item:hover) .bp-item:not(:hover) .bp-name{opacity:0.2;}
@@ -518,35 +518,42 @@
         /* ── REVEAL SPACER ── */
         .reveal-spacer{position:relative;z-index:2;height:100vh;pointer-events:none;}
     </style>
+    <style>
+        /* keep navy footer pinned to the bottom of the window on short pages */
+        body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+        body > .site-footer { margin-top:auto; flex-shrink:0; }
+    </style>
+    <style>
+        /* small description line under each menu item */
+        .nav-menu a .nav-sub { display:block; font-family:'Host Grotesk',system-ui,sans-serif; font-size:11px; letter-spacing:0.04em; line-height:1.4; margin-top:4px; }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5fade43f">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=5fade43f">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5fade43f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
 </head>
-<body>
+<body data-cat="work">
     <div class="bp-bg" id="bpbg-oncall"><img src="images/on%20call/oncall.JPG" alt=""></div>
-    <div class="bp-bg" id="bpbg-alegio"><img src="images/alegio/alegio.jpg" alt=""></div>
+    <!-- ARCHIVED: <div class="bp-bg" id="bpbg-alegio"><img src="images/alegio/alegio.jpg" alt=""></div> -->
     <div class="bp-bg" id="bpbg-log"><img src="images/log/logmocknew.png" alt=""></div>
     <div class="bp-bg" id="bpbg-beli"><img src="images/beli/belimock.png" alt=""></div>
     <div class="bp-bg" id="bpbg-sourmilk"><img src="images/sourmilk/grocerystore.JPG" alt=""></div>
-    <div class="back-panel">
+    <div class="back-panel" data-cat="work">
         <div class="bp-main">
+            <p class="bp-label">Selected Work</p>
             <div class="bp-list">
-                <a href="oncallcafe.html" class="bp-item" data-bg="bpbg-oncall">
-                    <span class="bp-name">on call café</span>
-                    <div class="bp-tags"><span class="bp-tag">product management</span><span class="bp-tag">social media</span><span class="bp-tag">physical design</span><span class="bp-tag">event planning</span><span class="bp-tag">product marketing</span></div>
+                <a href="oncall.html" class="bp-item is-current">
+                    <span class="bp-name">On Call Café</span>
+                    <div class="bp-tags"><span class="bp-tag">Building Stanford&#x27;s living room.</span></div>
                 </a>
-                <a href="alegiochocolate.html" class="bp-item" data-bg="bpbg-alegio">
-                    <span class="bp-name">alegio chocolate</span>
-                    <div class="bp-tags"><span class="bp-tag">product marketing</span><span class="bp-tag">branding</span><span class="bp-tag">merch</span><span class="bp-tag">consumer research</span></div>
+                <a href="beli.html" class="bp-item">
+                    <span class="bp-name">Beli</span>
+                    <div class="bp-tags"><span class="bp-tag">Making restaurant discovery a shared experience.</span></div>
                 </a>
-                <a href="logapp.html" class="bp-item" data-bg="bpbg-log">
-                    <span class="bp-name">log app</span>
-                    <div class="bp-tags"><span class="bp-tag">ui/ux</span><span class="bp-tag">social media</span><span class="bp-tag">merch</span></div>
-                </a>
-                <a href="beliapp.html" class="bp-item" data-bg="bpbg-beli">
-                    <span class="bp-name">beli app</span>
-                    <div class="bp-tags"><span class="bp-tag">ui/ux</span><span class="bp-tag">user research</span></div>
-                </a>
-                <a href="sourmilk.html" class="bp-item" data-bg="bpbg-sourmilk">
-                    <span class="bp-name">sourmilk</span>
-                    <div class="bp-tags"><span class="bp-tag">seo</span><span class="bp-tag">branding</span></div>
+                <a href="nyt.html" class="bp-item">
+                    <span class="bp-name">New York Times</span>
+                    <div class="bp-tags"><span class="bp-tag">Bringing your circle into reading the news.</span></div>
                 </a>
             </div>
         </div>
@@ -566,22 +573,14 @@
         </footer>
     </div>
     <div class="page-wrapper">
-    <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="menu">
-        <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
-
-    <nav class="nav-menu" id="navMenu">
-        <a href="scrollprojects.html" class="active">selected projects</a>
-        <a href="printpublications.html">print publications</a>
-        <a href="personal.html">personal</a>
-        <a href="about.html">about me</a>
+<nav class="top-nav" aria-label="main">
+      <a data-cat="work" href="selected-work.html" class="active" aria-current="page">Work</a>
+      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="thought" href="thought.html">Thought</a>
+      <a data-cat="play" href="play.html">Play</a>
     </nav>
 
-    <header class="site-header">
-        <a href="index.html"><h1>Christine Z</h1></a>
-    </header>
+    <a class="corner-link" href="index.html">Home</a>
 
     <div class="hero">
         <img src="images/on%20call/oncall.JPG" alt="on call café">
@@ -610,7 +609,7 @@
         <div class="case-study">
 
             <div class="back-link-row">
-                <a href="scrollprojects.html" class="back-link">← back to projects</a>
+                <a href="work.html" class="back-link">← back to projects</a>
             </div>
 
             <!-- Sticky sidebar -->
@@ -777,10 +776,10 @@
             });
         });
 
-        // Scroll down at bottom → reveal back panel / go to scrollprojects
+        // Scroll down at bottom → reveal back panel / go to product page
         window.addEventListener('wheel', (e) => {
             const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 10;
-            if (atBottom && e.deltaY > 0) goTo('scrollprojects.html?from=oncall');
+            if (atBottom && e.deltaY > 0) goTo('selected-work.html#case-oncall');
         }, { passive: true });
 
 
@@ -797,5 +796,7 @@
     </script>
     </div><!-- /.page-wrapper -->
     <div class="reveal-spacer"></div>
-</body>
+  <script src="corner-link.js"></script>
+  <script src="footer.js"></script>
+  </body>
 </html>
