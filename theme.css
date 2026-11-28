@@ -258,10 +258,9 @@ footer.site-footer.can-punch a { cursor: pointer; }
 }
 .corner-link:hover, .corner-link:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .corner-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+/* phones: same as desktop (menu centered, corner link top right), just tighter to the edge */
 @media (max-width: 760px) {
-    /* phones: corner link centered on its own line, menu just below */
-    .corner-link { left: 0; right: 0; top: 16px; text-align: center; }
-    body:has(.corner-link) .top-nav { top: 52px; }
+    .corner-link { right: 16px; }
 }
 
 /* corner link letters (corner-link.js): colors on hover, no underline */
@@ -290,3 +289,10 @@ p, li, dd, td, figcaption, blockquote { font-family: var(--font-body); letter-sp
    Removes every link to them (top nav, home page list, end-of-page lists) on pages that use theme.css.
    The pages still exist at projects.html and thought.html. Delete this rule to show them again. */
 a[data-cat="projects"], a[data-cat="thought"] { display: none !important; }
+
+/* ── Phones: a roomier footer; "Get in touch →" drops to its own line under the icons ── */
+@media (max-width: 760px) {
+    footer.site-footer { padding: 40px 24px 44px !important; align-items: flex-start !important; white-space: nowrap; }
+    footer.site-footer .footer-icons { flex-wrap: wrap; justify-content: flex-end; row-gap: 18px; }
+    footer.site-footer .footer-contact-link { order: 2; flex-basis: 100%; justify-content: flex-end; margin-right: 0; font-size: 13px; }
+}

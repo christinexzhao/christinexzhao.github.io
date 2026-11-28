@@ -170,7 +170,7 @@
 
 /* narrow screens: no rail, one column */
 @media (max-width: 900px) {
-  .cs-layout { padding-left: var(--cs-gutter); }
+  .cs-layout { padding-left: var(--cs-gutter); padding-right: var(--cs-gutter); }   /* both sides: the rail's room is gone */
   .cs-rail { display: none; }
 }
 

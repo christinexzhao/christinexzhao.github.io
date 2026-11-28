@@ -131,7 +131,12 @@
         .resume-org a:hover::after { opacity: 0.5; }
         .resume-org a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
         .resume-role { font-size: 16px; opacity: 0.5; }
-        @media (max-width: 600px) { .resume-row { grid-template-columns: 44px 1fr; } .resume-role { grid-column: 2; } }
+        @media (max-width: 600px) {   /* phones: year, company and role stay on one line, a little smaller */
+            .resume-row { grid-template-columns: 38px auto 1fr; gap: 0 10px; }
+            .resume-year { font-size: 12px; }
+            .resume-org { font-size: 15px; white-space: nowrap; }
+            .resume-role { font-size: 13.5px; text-align: right; }
+        }
 
         /* ── ABOUT LAYOUT: one centered column ── */
         .about-layout {
@@ -246,7 +251,10 @@
             display: inline-block; font-weight: 600; color: var(--cat);
             white-space: nowrap; transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
         }
-        .cycle-word.is-wrapping { white-space: normal; }
+        /* an option too long for the line flows as normal text (wrapping with the paragraph) and fades in */
+        .cycle-window.is-inline { display: inline; overflow: visible; }
+        .cycle-window.is-inline .cycle-word { display: inline; white-space: normal; transform: none; }
+        .cycle-window.is-inline .cycle-word.is-leaving { display: none; }
         .cycle-word.is-leaving { position: absolute; left: 0; top: 0; transform: translateY(-100%); opacity: 0; }
         .cycle-word.is-entering { transform: translateY(100%); opacity: 0; }
         @media (prefers-reduced-motion: reduce) { .cycle-window, .cycle-word { transition: none; } }
@@ -296,11 +304,11 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
     <style>
         /* ── HELLO intro ── */
-        /* a thick white frame around the photos; the top edge holds the menu and Home */
+        /* just the title, black on the page */
         .hello {
             height: 100vh;
             height: 100svh;
-            padding: 68px;                       /* same thickness on all four sides */
+            padding: 68px;
             background: var(--white, #FAFAF8);   /* same off-white as the page, so the frame has no seam */
             margin-bottom: clamp(48px, 7vw, 96px);
         }
@@ -308,24 +316,10 @@
             position: relative;
             height: 100%;
             overflow: hidden;
-            background: #111;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .hello-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-        .hello-img:not([src]) { visibility: hidden; }
-        /* a soft darkening behind the title so it reads on any photo */
-        .hello-frame::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at center, rgba(0,0,0,0.35), rgba(0,0,0,0.1) 70%);
-            opacity: 0;
-            transition: opacity 0.8s ease;
-            pointer-events: none;
-        }
-        .hello.is-landed .hello-frame::after { opacity: 1; }
         .hello-title {
             position: relative;
             z-index: 1;
@@ -337,76 +331,70 @@
             letter-spacing: -0.05em;
             line-height: 0.9;
             text-transform: none;
-            color: #fff;
+            color: var(--black, #1A1A1A);
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .hello.is-landed .hello-title { opacity: 1; transform: none; }
+        /* letters near the cursor flash a palette color, like "Christine Zhao" on the home page */
+        .hello-title .w { display: inline-block; white-space: nowrap; }
+        .hello-title .ch { transition: color 0.25s ease; }
+        .hello-title .ch.is-hit { transition: none; }
+        .hello-title > [aria-hidden="true"] { -webkit-user-select: none; user-select: none; }
         .hello-cue {
             position: absolute; left: 50%; bottom: clamp(16px, 2.2vw, 28px); z-index: 1;
-            transform: translateX(-50%); display: flex; padding: 6px; color: #fff;
+            transform: translateX(-50%); display: flex; padding: 6px; color: var(--black, #1A1A1A);
             opacity: 0; transition: opacity 0.6s ease 0.6s;
         }
         .hello.is-landed .hello-cue { opacity: 0.75; animation: hello-bob 2.2s ease-in-out 1.2s infinite; }
-        .hello-cue:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+        .hello-cue:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
         @keyframes hello-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
         /* ── once the flash lands, the frame becomes a gallery: arrows, click sides, swipe, ←/→ keys ── */
-        .hello-img { transition: opacity 0.25s ease; }
-        .hello-img.is-fading { opacity: 0; }
-        .hello.is-browsing .hello-title, .hello.is-browsing .hello-cue { opacity: 0; pointer-events: none; }
-        .hello.is-browsing .hello-frame::after { opacity: 0; }
-        .hello-nav {
-            position: absolute; top: 0; bottom: 0; z-index: 2; width: 22%;
-            display: flex; align-items: center; padding: 0 clamp(12px, 2vw, 28px);
-            background: none; border: 0; color: #fff; cursor: pointer;
-            opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+        /* ── photo gallery under chapter 1 ── */
+        .ag { margin-top: 24px; }
+        .ag-media { position: relative; aspect-ratio: 1240 / 827; background: #EDEDEA; }
+        .ag-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+                  opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+        .ag-img.is-on { opacity: 1; }
+        .ag-nav { position: absolute; top: 0; bottom: 0; width: 22%; z-index: 2; display: flex; align-items: center;
+                  padding: 0 10px; border: 0; background: none; color: #fff; cursor: pointer;
+                  filter: drop-shadow(0 1px 4px rgba(0,0,0,0.45)); opacity: 0.85; transition: opacity 0.2s ease; }
+        .ag-nav[hidden] { display: none; }
+        .ag-nav:hover { opacity: 1; }
+        .ag-nav.prev { left: 0; justify-content: flex-start; }
+        .ag-nav.next { right: 0; justify-content: flex-end; }
+        .ag-nav svg { transition: transform 0.2s ease; }
+        .ag-nav.prev:hover svg { transform: translateX(-3px); }
+        .ag-nav.next:hover svg { transform: translateX(3px); }
+        .ag-nav:focus-visible { outline: none; }
+        .ag-nav:focus-visible svg { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+        .ag-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 13px;
+                   text-transform: lowercase; color: rgba(26,26,26,0.6); min-height: 1.4em; }
+        .ag-caption { font-family: 'Nanum Myeongjo', Georgia, serif; }
+        .ag-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        /* computers: the arrows sit outside the photo, in the white space on either side */
+        @media (min-width: 761px) {
+            .ag-nav { width: 56px; padding: 0; color: var(--black, #1A1A1A); filter: none; opacity: 0.85; }
+            .ag-nav:hover { opacity: 1; }
+            .ag-nav.prev { left: -64px; justify-content: center; }
+            .ag-nav.next { right: -64px; justify-content: center; }
+            .ag-nav:focus-visible svg { outline-color: currentColor; }
         }
-        .hello-nav.prev { left: 0; justify-content: flex-start; cursor: w-resize; }
-        .hello-nav.next { right: 0; justify-content: flex-end; cursor: e-resize; }
-        .hello-nav span {
-            display: flex; align-items: center; justify-content: center;
-            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.45));   /* keeps the caret visible on bright photos */
-            transition: transform 0.2s ease;
-        }
-        .hello-nav.prev:hover span { transform: translateX(-3px); }
-        .hello-nav.next:hover span { transform: translateX(3px); }
-        .hello-nav:focus-visible { outline: none; }
-        .hello-nav:focus-visible span { outline: 2px solid #fff; outline-offset: 2px; }
-        .hello.is-landed .hello-nav { opacity: 0.85; pointer-events: auto; }
-        .hello-meta {
-            position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
-            display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
-            padding: 40px clamp(16px, 2.4vw, 32px) clamp(14px, 2vw, 22px);
-            background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0));
-            color: #fff; font-size: 14px; text-transform: none;
-            opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
-        }
-        .hello.is-browsing .hello-meta { opacity: 1; }
-        .hello-caption { font-family: 'Nanum Myeongjo', Georgia, serif; }
-        .hello-count { font-variant-numeric: tabular-nums; opacity: 0.75; white-space: nowrap; }
-        @media (max-width: 700px) { .hello-nav { width: 30%; } }
-        @media (prefers-reduced-motion: reduce) { .hello-img, .hello-nav, .hello-meta { transition: none; } }
-        /* ── then/now photo: NYC me cross-fades into baby me ── */
-        .then-now { position: relative; margin: 24px 0 0; overflow: hidden; aspect-ratio: 1240 / 827; background: #111; }
-        .then-now img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-        .tn-then { opacity: 0; transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-        .then-now.is-then .tn-then { opacity: 1; }
-        .then-now:focus-visible { outline: 2px solid var(--black, #1A1A1A); outline-offset: 4px; }
-        @media (prefers-reduced-motion: reduce) { .tn-then { transition-duration: 0.4s; } }
+        @media (prefers-reduced-motion: reduce) { .ag-img, .ag-nav, .ag-nav svg { transition: none; } }
 
         /* the menu and Home sit on the white frame, so they keep their normal dark text + hover colors */
         @media (max-width: 760px) {
-            .hello { padding: 92px; }   /* phones: Home and the menu stack on two lines, so the frame is thicker all around */
+            .hello { padding: 72px 20px; }
         }
         @media (max-width: 700px) {
             .about-layout { padding: 0 20px 80px; }
         }
         @media (max-width: 700px) {
-            .hello-title { font-size: clamp(36px, 11vw, 80px); line-height: 0.92; margin: 0 16px; }   /* two lines, fits inside the framed photo */
+            .hello-title { font-size: clamp(44px, 14vw, 80px); line-height: 0.92; margin: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .hello-frame::after, .hello-title, .hello-cue { transition: none; }
+            .hello-title, .hello-cue { transition: none; }
             .hello.is-landed .hello-cue { animation: none; }
         }
     </style>
@@ -424,14 +412,10 @@
 
     <main>
 
-        <!-- ── HELLO: photos from images/about me/ flash by, slow down, land on the last one ── -->
+        <!-- ── HELLO: "Hi, I'm Christine." rises in on the page ── -->
         <section class="hello" id="hello" aria-label="Hi, I'm Christine.">
           <div class="hello-frame">
-            <img class="hello-img" id="helloImg" alt="">
             <h1 class="hello-title" id="helloTitle">Hi, I'm Christine.</h1>
-            <button class="hello-nav prev" id="helloPrev" type="button" aria-label="Previous photo"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></span></button>
-            <button class="hello-nav next" id="helloNext" type="button" aria-label="Next photo"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
-            <div class="hello-meta"><span class="hello-caption" id="helloCaption"></span><span class="hello-count" id="helloCount" aria-live="polite"></span></div>
             <a class="hello-cue" href="#about-content" aria-label="Scroll down to read more">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </a>
@@ -445,11 +429,17 @@
             <div class="content-col">
                 <div class="chapter" data-chapter="1">
                     <p>My friends call me CZ (or know me as @xtinezhao). I grew up in many places, but I call sunny Northern California home.</p>
-                    <!-- hover (or tap / focus): NYC me cross-fades into baby me -->
-                    <figure class="then-now" id="thenNow" tabindex="0" role="img" aria-label="Me in New York. Hover, tap, or press Enter to see me as a baby.">
-                        <img class="tn-now" src="images/about%20me/MeNYC.jpg" alt="">
-                        <img class="tn-then" src="images/baby-web.jpg" alt="" aria-hidden="true">
-                    </figure>
+                    <!-- photo gallery: every photo in images/about me/, starting on NYC me;
+                         the arrows, swiping or ←/→ go through them (two stacked images crossfade) -->
+                    <div class="ag" id="aboutGallery" aria-roledescription="carousel" aria-label="Photos of me">
+                        <div class="ag-media">
+                            <img class="ag-img is-on" src="images/about-flash/MeNYC.jpg" alt="Me in New York">
+                            <img class="ag-img" alt="">
+                            <button class="ag-nav prev" id="agPrev" type="button" aria-label="Previous photo" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                            <button class="ag-nav next" id="agNext" type="button" aria-label="Next photo" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                        </div>
+                        <div class="ag-meta"><span class="ag-caption" id="agCaption"></span><span class="ag-count" id="agCount" aria-live="polite"></span></div>
+                    </div>
                 </div>
                 <div class="chapter" data-chapter="2">
                     <h3>What I’m thinking about</h3>
@@ -492,12 +482,12 @@
                         </div>
                         <div class="resume-row">
                             <span class="resume-year">2025</span>
-                            <span class="resume-org"><a href="beliapp.html">Beli</a></span>
+                            <span class="resume-org"><a href="beli.html">Beli</a></span>
                             <span class="resume-role">Product Consultant</span>
                         </div>
                         <div class="resume-row">
                             <span class="resume-year">2024</span>
-                            <span class="resume-org"><a href="oncallcafe.html">On Call Café</a></span>
+                            <span class="resume-org"><a href="oncall.html">On Call Café</a></span>
                             <span class="resume-role">Creative Captain</span>
                         </div>
                     </div>
@@ -527,40 +517,86 @@
   <script src="about-photos.js"></script>
   <script src="about-photos-loader.js"></script>
   <script>
+    /* "Hi, I'm Christine." rises in as soon as the page shows */
     (function () {
       const hero = document.getElementById("hello");
-      const img = document.getElementById("helloImg");
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const FIRST = 55, LAST = 520;        // ms per photo at the start (fast) and the end (slow)
-      let photos = [];
-      const land = () => { hero.classList.add("is-landed"); startGallery(); };
+      requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("is-landed")));
+    })();
 
-      const loaded = new Map();
-      // each photo resolves to the URL that actually loaded: the light flash copy, or the original
-      const url = { };
-      const tryLoad = (u) => new Promise((r) => {
-        const p = new Image();
-        p.onload = () => r(true);
-        p.onerror = () => r(false);
-        p.src = encodeURI(u);
+    /* ── "Hi, I'm Christine.": letters near the cursor flash a palette color (same as the home page name) ──
+       A colored letter holds while the cursor is nearby, then fades back to black 2s after it moves away.
+       Neighbors never share a color. */
+    (function () {
+      const PALETTE = ["#7FFF00", "#FF1493", "#0000FF", "#FF5A36"];
+      const HOLD = 2000;        // ms a letter stays colored after the cursor leaves
+      const RADIUS_EM = 0.75;   // reach around the cursor, as a fraction of the font size
+      const title = document.getElementById("helloTitle");
+      if (!title) return;
+
+      // split into letter spans, word by word so lines still break between words; screen readers get the plain text
+      const text = title.textContent.trim();
+      title.textContent = "";
+      const sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = text;
+      const vis = document.createElement("span");
+      vis.setAttribute("aria-hidden", "true");
+      const chars = [];
+      text.split(" ").forEach((word, k) => {
+        if (k) vis.append(" ");
+        const w = document.createElement("span");
+        w.className = "w";
+        [...word].forEach((letter) => {
+          const el = document.createElement("span");
+          el.className = "ch";
+          el.textContent = letter;
+          w.appendChild(el);
+          chars.push({ el, color: null, timer: 0 });
+        });
+        vis.appendChild(w);
       });
-      const preload = (src) => {
-        if (!loaded.has(src)) {
-          loaded.set(src, (async () => {
-            const copy = window.aboutFlashCopy(src);
-            if (copy !== src && await tryLoad(copy)) { url[src] = copy; return true; }
-            if (await tryLoad(src)) { url[src] = src; return true; }
-            return false;
-          })());
-        }
-        return loaded.get(src);
+      title.append(sr, vis);
+
+      const pickColor = (i) => {
+        const avoid = new Set([chars[i].color, chars[i - 1]?.color, chars[i + 1]?.color]);
+        const options = PALETTE.filter((c) => !avoid.has(c));
+        return options[Math.floor(Math.random() * options.length)];
       };
-      const isReady = { };
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const release = (c) => { c.el.classList.remove("is-hit"); c.el.style.color = ""; c.color = null; };
+      const touch = (i) => {
+        const c = chars[i];
+        if (!c.color) { c.color = pickColor(i); c.el.classList.add("is-hit"); c.el.style.color = c.color; }
+        clearTimeout(c.timer);   // cursor still near: keep holding
+        c.timer = setTimeout(() => release(c), HOLD);
+      };
 
+      let x = 0, y = 0, frame = 0;
+      const check = () => {
+        frame = 0;
+        const box = title.getBoundingClientRect();
+        const radius = parseFloat(getComputedStyle(title).fontSize) * RADIUS_EM;
+        if (x < box.left - radius || x > box.right + radius || y < box.top - radius || y > box.bottom + radius) return;
+        chars.forEach((c, i) => {
+          const r = c.el.getBoundingClientRect();
+          if (Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < radius) touch(i);
+        });
+      };
+      const move = (cx, cy) => { x = cx; y = cy; if (!frame) frame = requestAnimationFrame(check); };
+      document.addEventListener("pointermove", (e) => move(e.clientX, e.clientY), { passive: true });
+      document.addEventListener("pointerdown", (e) => move(e.clientX, e.clientY), { passive: true });
+      document.addEventListener("touchmove", (e) => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
+    })();
 
-      /* ── gallery: browse every photo in the folder from the landed frame ──
-         captions are optional; a photo without one just shows its number */
+    /* ── photo gallery: every photo in images/about me/, starting on NYC me ──
+       captions are optional; a photo without one just shows its number */
+    (function () {
+      const box = document.getElementById("aboutGallery");
+      if (!box) return;
+      const imgs = [...box.querySelectorAll(".ag-img")];
+      const prevBtn = document.getElementById("agPrev");
+      const nextBtn = document.getElementById("agNext");
+      const cap = document.getElementById("agCaption");
+      const count = document.getElementById("agCount");
       const CAPTIONS = {
         "me.JPG": "role model in oakland",
         "babes.jpg": "my chosen family",
@@ -577,78 +613,108 @@
         "photo.PNG": "always taking pictures",
         "room.jpeg": "my window at stanford university"
       };
-      function startGallery() {
+      const name = (src) => decodeURIComponent(src.split("/").pop());
+      // each photo resolves to the URL that actually loads: the light copy, or the original
+      const url = {}, loaded = new Map();
+      const tryLoad = (u) => new Promise((r) => { const p = new Image(); p.onload = () => r(true); p.onerror = () => r(false); p.src = encodeURI(u); });
+      const preload = (src) => {
+        if (!loaded.has(src)) loaded.set(src, (async () => {
+          const copy = window.aboutFlashCopy(src);
+          if (copy !== src && await tryLoad(copy)) { url[src] = copy; return true; }
+          if (await tryLoad(src)) { url[src] = src; return true; }
+          return false;
+        })());
+        return loaded.get(src);
+      };
+
+      loadAboutPhotos().then((list) => {
+        const first = list.filter((p) => name(p) === "MeNYC.jpg");
+        const photos = [...first, ...list.filter((p) => name(p) !== "MeNYC.jpg")];
         if (photos.length < 2) return;
-        const prevBtn = document.getElementById("helloPrev");
-        const nextBtn = document.getElementById("helloNext");
-        const cap = document.getElementById("helloCaption");
-        const count = document.getElementById("helloCount");
-        let i = photos.length - 1;                          // the flash lands on the last photo
-        // after a while without browsing, "Hi, I'm Christine." comes back over whatever photo is showing
-        const IDLE = 5000;
-        let idleTimer;
-        const rest = () => { clearTimeout(idleTimer); idleTimer = setTimeout(() => hero.classList.remove("is-browsing"), IDLE); };
-        const name = (src) => decodeURIComponent(src.split("/").pop());
+        prevBtn.hidden = nextBtn.hidden = false;
+        let i = 0, front = 0;
         const show = async (k) => {
           i = (k + photos.length) % photos.length;
-          const src = photos[i];
-          hero.classList.add("is-browsing");
-          rest();
-          cap.textContent = CAPTIONS[name(src)] || "";
+          const src = photos[i], want = i;
           count.textContent = (i + 1) + " / " + photos.length;
-          img.alt = CAPTIONS[name(src)] || "";
-          const want = i;
-          if (!reduce) img.classList.add("is-fading");
-          await Promise.all([preload(src), reduce ? 0 : sleep(180)]);
-          if (want !== i) return;                           // clicked again while this one loaded
-          img.src = encodeURI(url[src] || src);
-          img.classList.remove("is-fading");
-          preload(photos[(i + 1) % photos.length]);         // warm up the neighbors
-          preload(photos[(i - 1 + photos.length) % photos.length]);
+          cap.textContent = CAPTIONS[name(src)] || "";
+          await preload(src);
+          if (want !== i) return;                         // clicked again while this one loaded
+          const back = imgs[1 - front];                   // load into the hidden photo, then crossfade
+          back.src = encodeURI(url[src] || src);
+          back.alt = CAPTIONS[name(src)] || (i === 0 ? "Me in New York" : "Photo of me");
+          await new Promise((r) => {                      // already cached by preload, so this is near-instant
+            if (back.complete && back.naturalWidth) return r();
+            back.onload = back.onerror = () => r();
+            setTimeout(r, 800);
+          });
+          if (want !== i) return;
+          back.classList.add("is-on");
+          imgs[front].classList.remove("is-on");
+          front = 1 - front;
+          [photos[(i + 1) % photos.length], photos[(i - 1 + photos.length) % photos.length]].forEach(preload);
         };
+        count.textContent = "1 / " + photos.length;
         prevBtn.addEventListener("click", () => show(i - 1));
         nextBtn.addEventListener("click", () => show(i + 1));
-        // ←/→ while the frame is on screen (and nothing else is being typed in)
-        let inView = true;
-        new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: 0.4 }).observe(hero);
-        document.addEventListener("keydown", (e) => {
-          if (!inView || e.target.closest("input, textarea, select")) return;
-          if (e.key === "ArrowLeft") show(i - 1);
-          if (e.key === "ArrowRight") show(i + 1);
+        preload(photos[1]);
+        // ←/→ while an arrow has focus
+        box.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+          if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
         });
         // swipe on phones
-        let x0 = null;
-        hero.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-        hero.addEventListener("touchend", (e) => {
+        let x0 = null, y0 = null;
+        box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        box.addEventListener("touchend", (e) => {
           if (x0 === null) return;
-          const dx = e.changedTouches[0].clientX - x0;
-          if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+          const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? i + 1 : i - 1);
           x0 = null;
-        });
-      }
-
-      loadAboutPhotos().then(async (list) => {
-        photos = list;
-        if (!list.length) return land();
-        const last = list[list.length - 1];
-        list.forEach((src) => preload(src).then((ok) => (isReady[src] = ok)));
-        if (reduce || list.length === 1) {
-          await preload(last);
-          img.src = encodeURI(url[last] || last);
-          return land();
-        }
-        await Promise.race([preload(list[0]), sleep(1200)]);   // don't start on a blank screen
-        const n = list.length - 1;
-        for (let i = 0; i < n; i++) {
-          if (isReady[list[i]]) img.src = encodeURI(url[list[i]]);   // skip photos still downloading
-          const t = i / Math.max(1, n - 1);
-          await sleep(FIRST + (LAST - FIRST) * t * t * t);        // ease out: quick flicker, then slowing down
-        }
-        await Promise.race([preload(last), sleep(2500)]);       // never wait forever on the last photo
-        img.src = encodeURI(url[last] || window.aboutFlashCopy(last));
-        await sleep(250);
-        land();
+        }, { passive: true });
       });
+    })();
+
+    /* ── glide (computers): one scroll down from "Hi, I'm Christine." glides to the rest of the page,
+       one scroll up from the top of the text glides back. Phones scroll normally. ── */
+    (function () {
+      const hero = document.getElementById("hello");
+      const target = document.getElementById("about-content");
+      if (!hero || !target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const DURATION = 1100;
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // ease-in-out cubic
+      let gliding = false, quietUntil = 0;
+      const glideTo = (y) => {
+        const start = window.scrollY, dist = y - start, t0 = performance.now();
+        gliding = true;
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / DURATION);
+          window.scrollTo(0, start + dist * ease(t));
+          if (t < 1) requestAnimationFrame(step);
+          else { gliding = false; quietUntil = performance.now() + 450; }   // swallow the trackpad's leftover momentum
+        };
+        requestAnimationFrame(step);
+      };
+      const stop = () => target.getBoundingClientRect().top + window.scrollY;
+      const down = () => { if (window.scrollY < stop() - 2) { glideTo(stop()); return true; } return false; };
+      const up = () => { const y = window.scrollY; if (y > 2 && y <= stop() + 4) { glideTo(0); return true; } return false; };
+      const inZone = () => window.scrollY <= stop() + 4;
+      window.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return;                                   // pinch-zoom
+        if (gliding || performance.now() < quietUntil) { if (gliding || inZone()) e.preventDefault(); return; }
+        if (Math.abs(e.deltaY) < 4) return;
+        if (e.deltaY > 0 ? down() : up()) e.preventDefault();
+      }, { passive: false });
+      window.addEventListener("keydown", (e) => {
+        if (e.target.closest("input, textarea, select, button, [contenteditable]") || e.metaKey || e.altKey || e.ctrlKey) return;
+        if (gliding) { if (/^(ArrowDown|ArrowUp|PageDown|PageUp| )$/.test(e.key)) e.preventDefault(); return; }
+        const isDown = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
+        const isUp = e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey);
+        if ((isDown && down()) || (isUp && up())) e.preventDefault();
+      });
+      // the arrow under the title glides too
+      const cue = hero.querySelector(".hello-cue");
+      if (cue) cue.addEventListener("click", (e) => { e.preventDefault(); glideTo(stop()); });
     })();
   </script>
   <script>
@@ -688,14 +754,17 @@
           if (ro) ro.observe(w);
           return w;
         };
-        // fit the window to a word; long options wrap onto two lines when the column is too narrow
+        // fit the window to a word; an option wider than the column flows inline with the paragraph instead
         const fit = (w) => {
-          w.classList.remove("is-wrapping");
-          w.style.maxWidth = "";
+          win.classList.remove("is-inline");
           const room = box.parentElement.getBoundingClientRect().width;
-          if (w.getBoundingClientRect().width > room) { w.classList.add("is-wrapping"); w.style.maxWidth = room + "px"; }
           const r = w.getBoundingClientRect();
-          win.style.width = Math.min(r.width, room) + "px";
+          if (r.width > room) {
+            win.classList.add("is-inline");
+            win.style.width = win.style.height = "";
+            return;
+          }
+          win.style.width = r.width + "px";
           win.style.height = r.height + "px";
         };
         let i = 0;
@@ -727,22 +796,6 @@
       Object.values(groups).forEach((g) => {
         setTimeout(() => setInterval(() => { if (!g.paused) g.members.forEach((next) => next()); }, STEP), g.delay);
       });
-    })();
-  </script>
-  <script>
-    /* then/now photo: hover (mouse), tap (touch), or Enter/Space (keyboard) */
-    (function () {
-      const fig = document.getElementById("thenNow");
-      if (!fig) return;
-      const set = (on) => fig.classList.toggle("is-then", on);
-      fig.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(true); });
-      fig.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") set(false); });
-      fig.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") set(!fig.classList.contains("is-then")); });
-      fig.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(!fig.classList.contains("is-then")); }
-      });
-      fig.addEventListener("blur", () => set(false));
-      new Image().src = fig.querySelector(".tn-then").src;   // have baby me ready before the first hover
     })();
   </script>
   <script src="corner-link.js"></script>

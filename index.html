@@ -1427,18 +1427,7 @@
           if ((e.deltaY > 0 ? down() : up())) e.preventDefault();
         }, { passive: false });
 
-        // touch: a swipe on the intro glides down; a swipe down at the top of the list glides back up
-        let y0 = null;
-        window.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
-        window.addEventListener("touchmove", (e) => {
-          if (y0 === null) return;
-          const dy = y0 - e.touches[0].clientY;
-          if (gliding) { e.preventDefault(); return; }
-          if (Math.abs(dy) > 24) {
-            if (dy > 0 ? down() : up()) { e.preventDefault(); y0 = null; }
-          }
-        }, { passive: false });
-        window.addEventListener("touchend", () => (y0 = null), { passive: true });
+        // touch screens scroll natively: taking over a swipe fought the phone's own momentum and felt stuck
 
         // keyboard: ↓ / PageDown / Space and ↑ / PageUp, unless typing in the contact form
         window.addEventListener("keydown", (e) => {
