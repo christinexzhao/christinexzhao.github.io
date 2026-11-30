@@ -33,6 +33,8 @@
     /* structure borrowed from the project pages: content scrolls over a fixed back panel */
     .page-wrapper { position: relative; z-index: 2; background: var(--cat); color: var(--on-cat); }
     .reveal-spacer { position: relative; z-index: 2; height: 100vh; height: 100svh; pointer-events: none; }
+    html { overscroll-behavior-y: none; }   /* no rubber-band bounce past the top or bottom */
+    .back-panel:not(.is-near) { visibility: hidden; }   /* only revealed at the end, never peeking through at the top */
     .back-panel { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--white); color: var(--ink); }
     .back-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 96px clamp(24px, 7vw, 160px) 40px; }
     .back-label { font-size: 14px; letter-spacing: 0.06em; opacity: 0.7; }
@@ -244,7 +246,7 @@
               <span class="case-arrow"><svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
             </div>
             <div class="case-media"><img src="images/web/nyt/nyt-hero.jpg" alt="New York Times" loading="lazy"></div>
-            <dl class="case-metrics"><div><dt>12</dt><dd>co-design participants</dd></div><div><dt>7</dt><dd>prototypes</dd></div></dl><p class="case-disc">Behavioral Research · Product Innovation</p>
+            <dl class="case-metrics"><div><dt>16</dt><dd>co-design participants</dd></div><div><dt>7</dt><dd>prototypes</dd></div></dl><p class="case-disc">Behavioral Research · Product Innovation</p>
           </article>
         </section>
     </div>
@@ -265,7 +267,7 @@
         frame = 0;
         const vh = window.innerHeight;
         const r = showcase.getBoundingClientRect();
-        rail.classList.toggle("is-on", cases[0].getBoundingClientRect().top < vh * 0.6 && r.bottom > vh * 0.4);
+        rail.classList.toggle("is-on", cases[0].getBoundingClientRect().top < vh * 0.6 && r.bottom > vh * 0.62);
         let best = 0, bestDist = Infinity;
         cases.forEach((c, i) => {
           const b = c.getBoundingClientRect();
@@ -288,6 +290,12 @@
     /* back panel: hovering a category fills it with that color (same as the home page) */
     (function () {
       const panel = document.querySelector(".back-panel");
+      // keep it hidden until the end of the page is near, so it can't flash during an overscroll at the top
+      const near = () => panel.classList.toggle("is-near",
+        window.scrollY + 2 * window.innerHeight >= document.documentElement.scrollHeight);
+      window.addEventListener("scroll", near, { passive: true });
+      window.addEventListener("resize", near);
+      near();
       const home = panel.dataset.cat;
       panel.querySelectorAll(".cat-item").forEach((item) => {
         const on = () => { panel.dataset.cat = item.dataset.cat; panel.classList.add("is-hovering"); };
@@ -301,7 +309,8 @@
 
     /* at the very bottom, one more scroll returns to the home page's category list */
     (function () {
-      const HOME = "index.html?from=" + document.body.dataset.page + "#explore";
+      const ORDER = ["work", "projects", "thought", "play"];   // continue to the next shelf on the home page
+      const HOME = "index.html#" + (ORDER[ORDER.indexOf(document.body.dataset.page) + 1] || "contact");
       const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
       let gone = false;
       const go = () => { if (!gone) { gone = true; window.location.href = HOME; } };

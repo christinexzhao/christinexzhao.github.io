@@ -33,6 +33,8 @@
     /* structure borrowed from the project pages: content scrolls over a fixed back panel */
     .page-wrapper { position: relative; z-index: 2; background: var(--cat); color: var(--on-cat); }
     .reveal-spacer { position: relative; z-index: 2; height: 100vh; height: 100svh; pointer-events: none; }
+    html { overscroll-behavior-y: none; }   /* no rubber-band bounce past the top or bottom */
+    .back-panel:not(.is-near) { visibility: hidden; }   /* only revealed at the end, never peeking through at the top */
     .back-panel { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--white); color: var(--ink); }
     .back-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 96px clamp(24px, 7vw, 160px) 40px; }
     .back-label { font-size: 14px; letter-spacing: 0.06em; opacity: 0.7; }
@@ -193,106 +195,19 @@
     </nav>
     <a class="corner-link" href="index.html">Home</a>
 
-    <div class="showcase" id="showcase">
-      <header class="showcase-head">
-        <h2 class="showcase-title">Projects</h2>
-      </header>
-      <nav class="rail" aria-label="Projects">
-        <div class="rail-list">
-          <a class="rail-link" href="#case-sync">Sync</a>
-          <a class="rail-link" href="#case-accord">Accord</a>
-          <a class="rail-link" href="#case-vouch">Vouch (Log)</a>
-          <a class="rail-link" href="#case-sourmilk">Sourmilk</a>
-          <a class="rail-link" href="#case-sonia">Sonia</a>
-          <a class="rail-link" href="#case-iemote">iEmote</a>
-          <span class="rail-dot" aria-hidden="true"></span>
-        </div>
-      </nav>
-
-        <section class="case" id="case-sync" aria-label="Sync">
-          <article class="case-card is-live">
-            <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="sync.html" aria-label="Open Sync"></a>
-            <div class="case-head">
-              <h3 class="case-title">Sync</h3>
-              <span class="case-tagline"><span class="case-tag">[PLACEHOLDER: Sync subtitle]</span></span>
-              <span class="case-arrow"><svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-            </div>
-            <div class="case-media"><span class="case-media-placeholder">[PLACEHOLDER: hero image]</span></div>
-            <p class="case-disc">App Development · Product Design</p>
-          </article>
-        </section>
-
-        <section class="case" id="case-accord" aria-label="Accord">
-          <article class="case-card is-soon">
-            <span class="case-bg" aria-hidden="true"></span>
-            
-            <div class="case-head">
-              <h3 class="case-title">Accord</h3>
-              <span class="case-tagline"><span class="case-tag">PM consensus tool · [PLACEHOLDER: year]</span><span class="case-soon">Case study coming soon</span></span>
-              
-            </div>
-            <div class="case-media"><span class="case-media-placeholder">[PLACEHOLDER: hero image]</span></div>
-            <p class="case-desc">Tested assumptions with a fake-door page and simulated PM personas; ranked (Borda) voting beat one-vote-per-person.</p>
-          </article>
-        </section>
-
-        <section class="case" id="case-vouch" aria-label="Vouch (Log)">
-          <article class="case-card is-live">
-            <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="logapp.html" aria-label="Open Vouch (Log)"></a>
-            <div class="case-head">
-              <h3 class="case-title">Vouch (Log)</h3>
-              <span class="case-tagline"><span class="case-tag">Brand strategist · 2026</span></span>
-              <span class="case-arrow"><svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-            </div>
-            <div class="case-media"><img src="images/web/log/logmocknew.jpg" alt="Vouch (Log)" loading="lazy"></div>
-            <p class="case-desc">Brand strategy for Log/Vouch. [PLACEHOLDER: one-line summary of the work and a result]</p>
-          </article>
-        </section>
-
-        <section class="case" id="case-sourmilk" aria-label="Sourmilk">
-          <article class="case-card is-live">
-            <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="sourmilk.html" aria-label="Open Sourmilk"></a>
-            <div class="case-head">
-              <h3 class="case-title">Sourmilk</h3>
-              <span class="case-tagline"><span class="case-tag">Growth &amp; SEO/GEO · 2026</span></span>
-              <span class="case-arrow"><svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-            </div>
-            <div class="case-media"><img src="images/web/sourmilk/grocerystore.jpg" alt="Sourmilk" loading="lazy"></div>
-            <p class="case-desc">Growth and SEO/GEO for Sourmilk. [PLACEHOLDER: one result]</p>
-          </article>
-        </section>
-
-        <section class="case" id="case-sonia" aria-label="Sonia">
-          <article class="case-card is-soon">
-            <span class="case-bg" aria-hidden="true"></span>
-            
-            <div class="case-head">
-              <h3 class="case-title">Sonia</h3>
-              <span class="case-tagline"><span class="case-tag">Growth · [PLACEHOLDER: year]</span><span class="case-soon">Case study coming soon</span></span>
-              
-            </div>
-            <div class="case-media"><span class="case-media-placeholder">[PLACEHOLDER: hero image]</span></div>
-            <p class="case-desc">Growth for an AI mental health startup. [PLACEHOLDER: one result]</p>
-          </article>
-        </section>
-
-        <section class="case" id="case-iemote" aria-label="iEmote">
-          <article class="case-card is-live">
-            <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="iemote.html" aria-label="Open iEmote"></a>
-            <div class="case-head">
-              <h3 class="case-title">iEmote</h3>
-              <span class="case-tagline"><span class="case-tag">[PLACEHOLDER: one-line summary]</span></span>
-              <span class="case-arrow"><svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
-            </div>
-            <div class="case-media"><span class="case-media-placeholder">[PLACEHOLDER: hero image]</span></div>
-            <p class="case-desc">[PLACEHOLDER: short description]</p>
-          </article>
-        </section>
-    </div>
+    <section class="writing showcase-plain">
+      <h2 class="writing-title">Projects</h2>
+      <div>
+        <ol class="writing-list">
+          <li><div class="writing-row"><span class="writing-name">Sync</span><span class="writing-desc">Building for friendship</span><span class="writing-end">Coming soon</span></div></li>
+          <li><div class="writing-row"><span class="writing-name">Accord</span><span class="writing-desc">Building consensus-reaching platform for PMs</span><span class="writing-end">Coming soon</span></div></li>
+          <li><div class="writing-row"><span class="writing-name">Vouch (Log)</span><span class="writing-desc">Brand strategy for Log/Vouch.</span><span class="writing-end">Coming soon</span></div></li>
+          <li><div class="writing-row"><span class="writing-name">Sourmilk</span><span class="writing-desc">Growth (SEO/GEO) for a yogurt brand</span><span class="writing-end">Coming soon</span></div></li>
+          <li><div class="writing-row"><span class="writing-name">Sonia</span><span class="writing-desc">Growth for an AI mental health startup.</span><span class="writing-end">Coming soon</span></div></li>
+          <li><div class="writing-row"><span class="writing-name">iEmote</span><span class="writing-desc">Building for social emotional learning</span><span class="writing-end">Coming soon</span></div></li>
+        </ol>
+      </div>
+    </section>
   </div>
   <div class="reveal-spacer"></div>
 
@@ -310,7 +225,7 @@
         frame = 0;
         const vh = window.innerHeight;
         const r = showcase.getBoundingClientRect();
-        rail.classList.toggle("is-on", cases[0].getBoundingClientRect().top < vh * 0.6 && r.bottom > vh * 0.4);
+        rail.classList.toggle("is-on", cases[0].getBoundingClientRect().top < vh * 0.6 && r.bottom > vh * 0.62);
         let best = 0, bestDist = Infinity;
         cases.forEach((c, i) => {
           const b = c.getBoundingClientRect();
@@ -333,6 +248,12 @@
     /* back panel: hovering a category fills it with that color (same as the home page) */
     (function () {
       const panel = document.querySelector(".back-panel");
+      // keep it hidden until the end of the page is near, so it can't flash during an overscroll at the top
+      const near = () => panel.classList.toggle("is-near",
+        window.scrollY + 2 * window.innerHeight >= document.documentElement.scrollHeight);
+      window.addEventListener("scroll", near, { passive: true });
+      window.addEventListener("resize", near);
+      near();
       const home = panel.dataset.cat;
       panel.querySelectorAll(".cat-item").forEach((item) => {
         const on = () => { panel.dataset.cat = item.dataset.cat; panel.classList.add("is-hovering"); };
@@ -346,7 +267,8 @@
 
     /* at the very bottom, one more scroll returns to the home page's category list */
     (function () {
-      const HOME = "index.html?from=" + document.body.dataset.page + "#explore";
+      const ORDER = ["work", "projects", "thought", "play"];   // continue to the next shelf on the home page
+      const HOME = "index.html#" + (ORDER[ORDER.indexOf(document.body.dataset.page) + 1] || "contact");
       const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
       let gone = false;
       const go = () => { if (!gone) { gone = true; window.location.href = HOME; } };

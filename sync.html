@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christine Z — Sync</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,11 +51,11 @@
       <dl class="cs-meta"><div><dt>Role</dt><dd>Solo: product, design, and engineering <mark class="todo todo--verify">[VERIFY: solo?]</mark></dd></div><div><dt>Timeline</dt><dd><mark class="todo">[PLACEHOLDER: dates]</mark></dd></div><div><dt>Stack</dt><dd><mark class="todo">[PLACEHOLDER: technology stack]</mark></dd></div><div><dt>Skills</dt><dd>App development, product design</dd></div></dl>
       <div class="cs-hero-media"><div class="cs-media-placeholder"><mark class="todo">[PLACEHOLDER: working app screenshot or screen recording]</mark></div></div>
     </header>
-    <section class="cs-section" id="s1"><p class="cs-section-label">Why</p><h2 class="cs-heading"><mark class="todo">[PLACEHOLDER: why I decided to build Sync]</mark></h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: motivation, the problem, and who it's for]</mark></p><p><mark class="todo">[PLACEHOLDER: research or personal observations behind it]</mark></p></div></section>
-    <section class="cs-section" id="s2"><p class="cs-section-label">Requirements</p><h2 class="cs-heading"><mark class="todo">[PLACEHOLDER: heading about MVP scope]</mark></h2><div class="cs-table-wrap"><table class="cs-table"><thead><tr><th scope=col>User need</th><th scope=col>Product requirement</th><th scope=col>Engineering consideration</th></tr></thead><tbody><tr><td><mark class="todo">[PLACEHOLDER: need]</mark></td><td><mark class="todo">[PLACEHOLDER: requirement]</mark></td><td><mark class="todo">[PLACEHOLDER: consideration]</mark></td></tr><tr><td><mark class="todo">[PLACEHOLDER: need]</mark></td><td><mark class="todo">[PLACEHOLDER: requirement]</mark></td><td><mark class="todo">[PLACEHOLDER: consideration]</mark></td></tr></tbody></table></div></section>
-    <section class="cs-section" id="s3"><p class="cs-section-label">Design</p><h2 class="cs-heading"><mark class="todo">[PLACEHOLDER: heading about a key UX decision]</mark></h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: UX and interaction design, with annotated flows]</mark></p></div></section>
-    <section class="cs-section" id="s4"><p class="cs-section-label">Build</p><h2 class="cs-heading"><mark class="todo">[PLACEHOLDER: heading about a technical decision]</mark></h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: architecture, constraints, trade-offs, debugging]</mark></p></div></section>
-    <section class="cs-section" id="s5"><p class="cs-section-label">Status</p><h2 class="cs-heading"><mark class="todo">[PLACEHOLDER: where Sync is now]</mark></h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: testing so far, current status, next steps]</mark></p></div></section>
+    <section class="cs-section" id="s1"><h2 class="cs-heading">Why</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: motivation, the problem, and who it's for]</mark></p><p><mark class="todo">[PLACEHOLDER: research or personal observations behind it]</mark></p></div></section>
+    <section class="cs-section" id="s2"><h2 class="cs-heading">Requirements</h2><div class="cs-table-wrap"><table class="cs-table"><thead><tr><th scope=col>User need</th><th scope=col>Product requirement</th><th scope=col>Engineering consideration</th></tr></thead><tbody><tr><td><mark class="todo">[PLACEHOLDER: need]</mark></td><td><mark class="todo">[PLACEHOLDER: requirement]</mark></td><td><mark class="todo">[PLACEHOLDER: consideration]</mark></td></tr><tr><td><mark class="todo">[PLACEHOLDER: need]</mark></td><td><mark class="todo">[PLACEHOLDER: requirement]</mark></td><td><mark class="todo">[PLACEHOLDER: consideration]</mark></td></tr></tbody></table></div></section>
+    <section class="cs-section" id="s3"><h2 class="cs-heading">Design</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: UX and interaction design, with annotated flows]</mark></p></div></section>
+    <section class="cs-section" id="s4"><h2 class="cs-heading">Build</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: architecture, constraints, trade-offs, debugging]</mark></p></div></section>
+    <section class="cs-section" id="s5"><h2 class="cs-heading">Status</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: testing so far, current status, next steps]</mark></p></div></section>
     <nav class="cs-next" aria-label="More projects">
       
       <a class="cs-back" href="projects.html#case-sync" style="padding:28px 0 0">← All Projects</a>
@@ -85,6 +86,60 @@
         if (e.isIntersecting) { e.target.preload = "auto"; e.target.play().catch(() => {}); } else e.target.pause();
       }), { rootMargin: "200px" });
       clips.forEach((v) => io.observe(v));
+    })();
+  </script>
+  <script>
+    /* Concept demo: tabs (Walk through the steps / Watch full demo) and the step-through */
+    document.querySelectorAll(".cs-demo").forEach((demo) => {
+      const tabs = [...demo.querySelectorAll('[role="tab"]')];
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+      const pick = (i, focus) => {
+        tabs.forEach((t, j) => { t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => pick(i));
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault(); pick((i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length, true);
+          }
+        });
+      });
+      const slides = [...demo.querySelectorAll(".cs-demo-slide")];
+      const btns = [...demo.querySelectorAll(".cs-demo-step-btn")];
+      const prev = demo.querySelector(".cs-demo-prev"), next = demo.querySelector(".cs-demo-next");
+      let cur = 0;
+      const go = (i) => {
+        cur = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, j) => (s.hidden = j !== cur));
+        btns.forEach((b, j) => (j === cur ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+        prev.disabled = cur === 0;
+        next.disabled = cur === slides.length - 1;
+      };
+      btns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+      prev.addEventListener("click", () => go(cur - 1));
+      next.addEventListener("click", () => go(cur + 1));
+      demo.querySelectorAll(".cs-demo-screen").forEach((sc) => sc.addEventListener("click", () => go(cur + 1 < slides.length ? cur + 1 : 0)));
+    });
+  </script>
+  <script>
+    /* prototype thumbnails: click to see full size in a lightbox (Esc, the X or the backdrop closes it) */
+    (() => {
+      const thumbs = document.querySelectorAll(".cs-proto");
+      if (!thumbs.length) return;
+      const box = document.createElement("dialog");
+      box.className = "cs-lightbox";
+      box.innerHTML = '<button type="button" class="cs-lightbox-close" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+      (document.querySelector(".cs") || document.body).appendChild(box);   // inside .cs so it gets the page colors
+      const img = box.querySelector("img"), cap = box.querySelector("figcaption");
+      let opener = null;
+      thumbs.forEach((t) => t.addEventListener("click", () => {
+        opener = t;
+        img.src = t.dataset.full; img.alt = t.dataset.alt; cap.textContent = t.dataset.caption;
+        box.showModal();
+      }));
+      box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".cs-lightbox-close")) box.close(); });
+      box.addEventListener("close", () => opener && opener.focus());
     })();
   </script>
   <script>

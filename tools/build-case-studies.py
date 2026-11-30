@@ -383,7 +383,7 @@ PROJECTS = [
         subtitle="Bringing your circle into reading the news.",
         disciplines=["Behavioral Research", "Product Innovation"],
         card_img="images/nyt/nyt-hero.png",
-        card_metrics=[("12", "co-design participants"), ("7", "prototypes")],
+        card_metrics=[("16", "co-design participants"), ("7", "prototypes")],
         blocks=[
             ("hero", dict(
                 lede="Gen Z finds the news on social media, not on news apps. Our team asked what would happen if the "
@@ -407,55 +407,242 @@ PROJECTS = [
                        ("What came out of it", "Ladder, a layer in the NYT app that *makes reading the news social again*: "
                                                "see what your people are reading, take a stance, find common ground, and "
                                                "start the conversation. Pitched to NYT staff.")],
-                metrics=[("12", "participants across 3 rounds of co-design", ""),
-                         ("7", "total prototypes in various fidelity", ""),
+                metrics=[("16", "participants across 3 rounds of co-design", ""),
+                         ("7", "total prototypes in various fidelities", ""),
                          ("2", "core needs identified through Five Whys, which converged into 1 refined concept", "")])),
             ("section", dict(
-                label="Context", heading="Wanting to stay informed isn't the same as reading the news.",
-                body=["Rather than assuming Gen Z's news habits are explained by short attention spans, we set out to "
-                      "understand the psychological and emotional motivations behind their broader digital behaviors.",
-                      P("who experiences this gap, why it matters, and what's at stake for the Times")])),
+                label="Context",
+                body=["Since 1851, The New York Times has grown from a print newspaper into a multi-product digital "
+                      "platform: news, Games, Cooking, The Athletic, etc. Its bundle of every product for one price is now "
+                      "its main growth engine.",
+                      "Gen Z arrives at NYT through Games and lifestyle content, not journalism. News primarily reaches Gen Z "
+                      "through social media (44% of 18\u201324s globally say it\u2019s their main news source). And reading "
+                      "itself is getting harder to ask for (the median American read two books in 2025).",
+                      "The challenge was to **make journalism matter in Gen Z's everyday life**, not just as something they "
+                      "subscribe to, but as something that shapes how they understand the world. Our brief offered additional "
+                      "guardrails: tie the idea to subscriptions, build on what NYT already has, and never compromise "
+                      "editorial standards.",
+                      "I steered our project toward **the social read**. Rather than assuming Gen Z's news habits are "
+                      "explained by short attention spans, my team set out to understand the psychological and emotional "
+                      "motivations behind what they choose to spend their attention on.",
+                      "We found that Gen Z isn't short on interest in the news; what's missing is a reason to read past the "
+                      "headline. I saw an opportunity to use social pressure to drive readership; we brought that social "
+                      "pull into the NYT app itself."])),
             ("section", dict(
-                label="Research", heading=P("insight-style heading about what research revealed"),
-                body=["**Methods:** " + P("methods and why"),
-                      "**Participants:** " + P("who, how many, how recruited"),
-                      "**My part:** " + P("what you personally ran"),
-                      "**Limitations:** " + P("limits of the study")])),
-            ("quote", dict(text="Sometimes I just want to open my phone, scroll, and do nothing.",
-                           cite="Interview participant " + VER("source and permission to quote"))),
-            ("section", dict(
-                label="Interpretation", heading="Maybe the issue isn't access to news, but emotional bandwidth.",
-                body=["News may be competing with people's desire to decompress. If so, the opportunity is to reduce the "
-                      "psychological effort it takes to engage with journalism, not simply to make it shorter or more "
-                      "entertaining."],
-                note="This is a research interpretation, not yet a finding. It needs more evidence: "
-                     + P("supporting quotes, patterns, or the Five Whys analysis"))),
-            ("insights", dict(label="Key insights", heading=P("heading that sums up the insights"), items=[
-                dict(title=P("insight 1"), evidence=P("evidence"), insight=P("behavioral insight"),
-                     implication=P("product implication"), opportunity=P("design opportunity")),
-                dict(title=P("insight 2"), evidence=P("evidence"), insight=P("behavioral insight"),
-                     implication=P("product implication"), opportunity=P("design opportunity")),
+                label="Research",
+                body=[("h3", "What we needed to learn"),
+                      ("ul", ["What does news readership amongst Gen Z currently look like?",
+                              "What are the psychological barriers to reading news articles in their entirety?",
+                              "What role does news play in their social lives?",
+                              "Learning from the extreme: what motivates heavy readers to continue reading every day?"]),
+                      ("h3", "Who we heard from"),
+                      "16 interviewees and co-creators recruited through our team's personal networks. We targeted "
+                      "\u201cNews Larpers,\u201d or individuals that skim headlines from social media to know enough for a "
+                      "mention at the dinner table.",
+                      ("h3", "Our approach"),
+                      "We treated this project as an experiment: each prototype was a hypothesis, and each co-creating "
+                      "session provided us data to narrow down our hypothesis.",
+                      ("process", [
+                          ("Round 1 \u00b7 Interviews", "16 interviews",
+                           "I led 5 of them. News larpers do care about the news, but something stands between wanting "
+                           "to read and actually reading."),
+                          ("Round 2 \u00b7 Paper prototypes", "4 sources of challenge",
+                           "A bot, peers in person, peers online and yourself. A challenge only mattered when it came from "
+                           "someone who matters."),
+                          ("Round 3 \u00b7 AI-assisted prototypes", "3 ways to read with your people",
+                           "Social proof pulled people in, but the jump from reading to discussing still felt too big."),
+                          ("Round 4 \u00b7 Synthesis", "1 refined idea",
+                           "Ladder: small steps from comprehension to confidence. Read it, weigh in, talk it.")]),
+                      ("h3", "My part"),
+                      "I conducted interviews with 5 individuals: 3 \u201cnews larpers\u201d that only skim headlines, 1 heavy "
+                      "reader that reads the NYT every day, and 1 baby boomer who is highly engaged in current events through "
+                      "news.",
+                      "I returned to the \u201cnews larpers\u201d for 3 more rounds of prototype iteration, bringing low-fi "
+                      "paper prototypes to a final high-fi and interactive AI prototype."])),
+            ("rounds", dict(label="Key insights", items=[
+                dict(title="Interviews", fields=[
+                         ("Hypothesis", ["News larpers don't really care about the news. They want to know just enough "
+                                         "to sound like they do."]),
+                         ("Finding", ["They do care. They want to be genuinely informed, especially around the people "
+                                      "they're close to. But something stands between wanting to read the news and "
+                                      "actually reading it."])],
+                     quotes=[("Often I find that when I'm talking to someone about current news, like the recent riots in Paris, I feel "
+                              "out of my depth. I want to know more though, I guess I just don't have the motivation to click "
+                              "into it most of the time.", None)],
+                     opportunity="How might we close the gap between wanting to read and actually reading?"),
+                dict(title="Paper and in-person prototypes", fields=[
+                         ("Hypothesis", ["Intellectual challenge closes the gap. Readers have to realize what they don't "
+                                         "know before they'll want to find out."]),
+                         ("Experiments", ["Four sources of challenge.",
+                                          ("ol", ["**From a bot:** *Change My Mind.* An AI pushes back on your take at "
+                                                  "the end of an article.",
+                                                  "**From peers, in person:** *Dinner Discussion.* A live debate about a "
+                                                  "current story.",
+                                                  "**From peers, digitally:** *WDYT by NYT.* A social feed with friends' "
+                                                  "takes and discussion.",
+                                                  "**From yourself:** *My NYT.* A reading journal that tracks how your "
+                                                  "thinking grows."]),
+                                          ("protos", [("images/nyt/prototypes/r2-change-my-mind.jpg", "Change My Mind",
+                                                       "Paper prototype of Change My Mind: four hand-drawn phone screens"),
+                                                      ("images/nyt/prototypes/r2-dinner-discussion.jpg", "Dinner Discussion",
+                                                       "Dinner Discussion: participants debating a current story over dinner"),
+                                                      ("images/nyt/prototypes/r2-wdyt.jpg", "WDYT by NYT",
+                                                       "Paper prototype of WDYT by NYT: seven hand-drawn screens on pink paper"),
+                                                      ("images/nyt/prototypes/r2-my-nyt.jpg", "My NYT",
+                                                       "Pencil sketches of My NYT: four screens of a reading journal")])]),
+                         ("Finding", ["**A challenge only matters when it comes from someone who matters.** The bot and "
+                                      "the journal fell flat. People engaged when someone they respect was on the other "
+                                      "side."])],
+                     quotes=[("I’d do the multiple choice, but… if it made me write something, I’d be like, eh, I’m out.",
+                              "on Change My Mind"),
+                             ("I wouldn't engage in a conversation with myself.", "on My NYT"),
+                             ("I don't think I would chop it up with certain distant friends but me and my dad would… "
+                              "I could see my family getting into it.", "on Dinner Discussion")],
+                     opportunity="How might we bring the people you respect into the moment of reading?"),
+                dict(title="AI-assisted prototypes", fields=[
+                         ("Hypothesis", ["Close relationships are the hook. Reading alongside your people motivates you "
+                                         "to read, and then to discuss."]),
+                         ("Experiments", [("ol", ["**Change My Mind v.2:** The AI is replaced by someone in your circle, "
+                                                  "like Dad, with a shared streak.",
+                                                  "**Weekly Family Split:** One question a week, settled at dinner. Votes "
+                                                  "stay anonymous until you reveal yours, because participants were "
+                                                  "hesitant to share controversial opinions, and both sides' strongest "
+                                                  "points appear before you talk.",
+                                                  "**WDYT v.2:** A built-out social feed that uses friends' activity as "
+                                                  "the hook to read."]),
+                                          ("protos", [("images/nyt/prototypes/r3-change-my-mind-v2.jpg", "Change My Mind v.2",
+                                                       "Change My Mind v.2: five screens of an AI-assisted prototype"),
+                                                      ("images/nyt/prototypes/r3-weekly-family-split.jpg", "Weekly Family Split",
+                                                       "Weekly Family Split: five screens of an AI-assisted prototype"),
+                                                      ("images/nyt/prototypes/r3-wdyt-v2.jpg", "WDYT v.2",
+                                                       "WDYT v.2: five screens of an AI-assisted prototype")])]),
+                         ("Finding", ["Social proof pulls people in, but effort pushes them out. Going from reading an "
+                                      "article to discussing it still felt like a big jump."])],
+                     quotes=[("Social proof is huge, if you see all your friends reading it or doing it, you will feel "
+                              "inclined or curious about it.", None),
+                             ("Having one takeaway that you could share with friends definitely offers a big talking "
+                              "point… I think that's the best thing for kids our age in college to talk about.",
+                              None),
+                             ("Sometimes I just want to scroll, and I'm not going to want to read a long form article. "
+                              "But I want to be better about it.", None)],
+                     opportunity="How might we make each step from headline to conversation feel small enough to take, "
+                                 "like a zone of proximal development for reading the news?"),
+                dict(title="Synthesis into Ladder", fields=[
+                         ("What we learned", ["Across three rounds, we learned that our audience:",
+                          ("ol", ["Cares about the news and finds it worth discussing",
+                                   "Faces real barriers: polarization, the feeling that bringing up the news crosses a "
+                                   "line, and not knowing how much others know",
+                                   "Needs to **comprehend** a story before they feel **confident** discussing it with "
+                                   "people they respect"])]),
+                         ("Approach", ["Design every step of reading: who you read with, what you do while you read, "
+                                       "and what happens after."]),
+                         ("Result", ["**Ladder**, a three-rung system that moves Gen Z from comprehension to confidence, "
+                                     "so friends and family can get on the same page and talk about the news together.",
+                                     "The goal is for news to become something people share and discuss instead of "
+                                     "something each person reads, or skips, alone."])]),
             ])),
+            ("demo", dict(
+                label="Concept",
+                intro=["**Ladder**, a 3-rung layer in the NYT app that makes reading with others more approachable. "
+                       "Prototype designed with Claude."],
+                # Walk through the steps: one entry per screen. img can be a .png/.jpg/.gif or a .mp4/.webm clip;
+                # leave it None to show a dashed placeholder. round = the Key insights round it comes from (or None).
+                steps=[dict(name="The ladder appears", when="Before you read", img="images/nyt/nyt-homepage-animation.webp",
+                            does="**Social homepage: Your Circle.** The articles your friends and family are reading and "
+                                 "highlighting most this week, so more headlines get opened.",
+                            need="\u201cI want to know what my friends are reading.\u201d",
+                            insight="Social proof pulls people in. Seeing your circle read a story is what makes you curious "
+                                    "enough to open it.",
+                            quote="I definitely think I would be more inclined to click on articles if I see my friends are "
+                                  "commenting on it.", round=3),
+                       dict(name="Rung 1: Read it", when="While you read", img="images/nyt/nyt-rung1-animation.webp",
+                            does="**Highlight together.** Highlight while you read. Popular lines are underlined and small "
+                                 "avatars show what your circle highlighted, pulling you through to the end.",
+                            need="Gen Z wants to understand the story, and read it alongside people.",
+                            insight="People do want to be informed, especially around the people they're close to. Their "
+                                    "highlights turn that pull into a reason to keep reading past the headline.",
+                            quote="I would probably read it more closely, because I would want to be more thoughtful about "
+                                  "my answer if I knew my friends were going to see it.", round=1),
+                       dict(name="Rung 2: Weigh in", when="At the end", img="images/nyt/nyt-rung2-animation.webp",
+                            does="**Take a stance.** Take a stance with one tap. Once you answer, you see where your "
+                                 "friends landed and how everyone else split.",
+                            need="Wanting to back up what they think in front of people they respect.",
+                            insight="A challenge only matters when it comes from someone who matters. People would tap a "
+                                    "multiple-choice answer but dropped off when asked to write, so weighing in takes one tap.",
+                            quote="I want them to think I know what I'm talking about, even if they don't agree with me, "
+                                  "that I can defend my point of view.", round=2),
+                       dict(name="Rung 3: Talk it", when="After you read", img="images/nyt/nyt-rung3-animation.webp",
+                            does="**Share and talk.** Send the article and your highlights to your people, so everyone "
+                                 "shows up with the same facts.",
+                            need="Being on the same page, so you can actually talk about it.",
+                            insight="Not knowing how much others know is a real barrier to bringing up the news. Sharing "
+                                    "the article and your highlights puts everyone on the same page first.",
+                            quote="The debate was only worth it when everyone knew what they were talking about.", round=4),
+                       dict(name="Your ladder", when="See where you stand", img="images/nyt/nyt-you-animation.webp",
+                            does="**You page.** Shows your progress on the ladder: how far you climbed on each article you "
+                                 "opened this month. It also lists the articles you haven't taken to Rung 3 yet, so you "
+                                 "can pick up where you stopped and finish the climb.",
+                            need="To see how far they've climbed, and what's left to finish.",
+                            insight="Social proof pulls people in, but effort pushes them out. Showing what's left breaks "
+                                    "the climb into small steps that feel easy to take.", round=3)],
+                # Watch full demo: an .mp4/.webm (autoplays muted, loops) or a .gif
+                video="images/nyt/full_flow-phone.mp4", video_alt="Full demo of Ladder in the New York Times app")),
             ("section", dict(
-                label="Concept", heading=P("heading for the concept you chose"),
-                body=["The current Selected Work summary describes the concept as: finishing an article earns you a voice, "
-                      "and an anonymous opinion split counters echo chambers. We pivoted after a professor's critique. "
-                      + VER("is this the final concept, or the one before the pivot?"),
-                      P("annotated prototype screens")])),
-            ("tags", dict(
-                label="Measuring success", heading="How we'd know it worked",
-                intro=["Proposed metrics, not yet measured."],
-                items=["Repeat readership", "Comprehension", "Perceived trustworthiness",
-                       "Sustainable news habits", "Moving from introductory to deeper reporting",
-                       "Subscription conversion"])),
+                label="Measuring success",
+                body=["**Still to prove:** whether a group's highlights get people to finish an article and read it more "
+                      "closely. Every metric below is proposed for a pilot. None has been measured yet.",
+                      ("h3", "North star: completed reads"),
+                      "**The share of articles opened from Your Circle that are read to the end, compared with articles "
+                      "opened from the regular feed.**",
+                      "A completed read means scrolling to the end and spending at least a minimum amount of time on the "
+                      "page, so skimming to the bottom doesn't count. This is the one metric that directly tests Ladder's "
+                      "riskiest assumption. If people still stop at the headline when their circle has read the story, "
+                      "nothing else in the ladder matters.",
+                      ("h3", "Signals for each rung"),
+                      ("table", ["Rung", "What it shows", "Signal"], [
+                          ["**The ladder appears**", "People open articles because of their circle",
+                           "Rate of opening articles from Your Circle vs. the Today feed"],
+                          ["**Rung 1: Read it**", "Friends' highlights pull people through the article",
+                           "Share of reads with at least one unprompted highlight; time spent on paragraphs friends "
+                           "highlighted"],
+                          ["**Rung 2: Weigh in**", "Readers commit to a view once they've finished",
+                           "Stance rate among readers who finish the article"],
+                          ["**Rung 3: Talk it**", "Reading leads to conversation",
+                           "Share and reply rate on \u201cTalk it\u201d"],
+                          ["**Climbing the ladder**", "The steps feel small enough to take",
+                           "Share of readers who move from each rung to the next"]]),
+                      ("h3", "Long-term outcomes"),
+                      "**Better comprehension.** \u201cI understand this article.\u201d",
+                      "**More confidence.** \u201cI feel comfortable discussing this story with someone I respect.\u201d",
+                      "**A lasting habit.** \u201cReading the news together is a habit that outlasts the novelty.\u201d",
+                      "**Trust.** \u201cI trust that the NYT delivers accurate and important news.\u201d",
+                      "**Growth for NYT.** \u201cMembers that I invite to become a part of my Circle become new readers "
+                      "and subscribers.\u201d"])),
             ("section", dict(
-                label="Testing", heading=P("heading about what testing showed"),
-                body=["**Hypotheses:** " + P("what you expected"),
-                      "**What we observed:** " + P("results, clearly separated from hypotheses"),
-                      "**What changed:** " + P("how findings shaped the next iteration")])),
+                label="Feedback",
+                body=["Coming soon."])),
             ("section", dict(
-                label="Reflection", heading=P("one honest lesson as a heading"),
-                body=[P("what you learned, what you'd do differently, what you'd test next")])),
+                label="Reflection",
+                body=["In this deep, end-to-end user research project, the most important skill I learned was extracting "
+                      "what people left unsaid. Closing that say-do gap meant digging under what they told us. It took five "
+                      "whys to get from \u201cI'd read more closely if my friends saw my answer\u201d to \u201cI don't want "
+                      "people I respect to think I didn't try.\u201d Many of our best decisions came from reading between "
+                      "the lines.",
+                      "I learned how to truly design for what emerges from the insights, not what we think they want. I was "
+                      "surprised by how consistently participants cut the features we were most excited about, and learned "
+                      "how to not stay married to an idea. Writing, journaling, leaderboards and streaks all went. **What "
+                      "remained was the simplest idea we had: knowing someone you care about read the same story.**",
+                      "I also learned to treat AI prototyping as a floor, not a ceiling. Building with Claude took us from "
+                      "sketch to clickable prototype in an afternoon, so we could test seven directions instead of two. But "
+                      "the AI defaulted to patterns that already exist, like streaks and comment threads. The skill I "
+                      "practiced most was keeping my judgment as a designer: pushing back on those defaults, moving past "
+                      "the first \u201cpedestrian\u201d idea, and letting co-creation decide what was worth building.",
+                      "I'm proud of the final concept we landed on. I'm close to the news-larper persona myself, and Ladder "
+                      "is something that could genuinely change how I read the news. I believe in the power of making the "
+                      "news social again.",
+                      ("img", "images/nyt/nyt-final-hero.png",
+                       "Three Ladder screens in the New York Times app: the Your Circle homepage, a message to Dad "
+                       "sharing the article, and the You page showing your ladder this week")])),
         ]),
 
     dict(
@@ -477,35 +664,35 @@ PROJECTS = [
             ("glance", dict(
                 items=[("The challenge", P("original brief")), ("What I did", P("your individual responsibilities")),
                        ("What came out of it", P("actual deliverables"))], metrics=[])),
-            ("section", dict(label="Context", heading=P("heading about the community and the brief"),
+            ("section", dict(label="Context",
                              body=[P("original brief and community context"),
                                    P("research questions and the assumptions you started with")])),
-            ("section", dict(label="Approach", heading=P("heading about how you earned trust"),
+            ("section", dict(label="Approach",
                              body=["**Methods and recruitment:** " + P("how you met residents, how many, why these methods"),
                                    "**Ethics and accessibility:** " + P("consent, privacy, trust-building, accessibility")],
                              note="Participant privacy comes first: no identifying details or photos without permission.")),
             ("quote", dict(text=P("an anonymized resident quote"), cite="Resident " + P("anonymized"))),
-            ("insights", dict(label="Insights", heading=P("heading that sums up what residents taught you"), items=[
+            ("insights", dict(label="Insights", items=[
                 dict(title=P("insight 1"), evidence=P("resident story or observation"), insight=P("why it happens"),
                      implication=P("what it means"), opportunity=P("opportunity")),
                 dict(title=P("insight 2"), evidence=P("evidence"), insight=P("behavioral insight"),
                      implication=P("implication"), opportunity=P("opportunity")),
             ])),
-            ("columns", dict(label="Synthesis", heading=P("heading for the synthesis"),
+            ("columns", dict(label="Synthesis",
                              intro=["Social health across four levels."],
                              items=[("Individual", P("finding")), ("Interpersonal", P("finding")),
                                     ("Community", P("finding")), ("Systemic", P("finding"))])),
-            ("section", dict(label="Outcome", heading=P("heading about the opportunities and deliverables"),
+            ("section", dict(label="Outcome",
                              body=[P("opportunities identified and what you actually delivered"),
                                    P("community or stakeholder feedback")])),
-            ("section", dict(label="Reflection", heading=P("one honest lesson as a heading"),
+            ("section", dict(label="Reflection",
                              body=[P("limitations, unresolved questions, what you'd do next")])),
         ]),
 
     dict(
         id="sync", page="sync.html", name="Sync", category="projects",   # listed on Projects, not Selected Work
         title=P("Sync title"),
-        subtitle=P("Sync subtitle"),
+        subtitle="Building for friendship",
         disciplines=["App Development", "Product Design"],
         card_img=None, card_metrics=[], soon="In progress",
         blocks=[
@@ -515,18 +702,18 @@ PROJECTS = [
                 meta=[("Role", "Solo: product, design, and engineering " + VER("solo?")),
                       ("Timeline", P("dates")), ("Stack", P("technology stack")),
                       ("Skills", "App development, product design")])),
-            ("section", dict(label="Why", heading=P("why I decided to build Sync"),
+            ("section", dict(label="Why",
                              body=[P("motivation, the problem, and who it's for"),
                                    P("research or personal observations behind it")])),
-            ("table", dict(label="Requirements", heading=P("heading about MVP scope"),
+            ("table", dict(label="Requirements",
                            cols=["User need", "Product requirement", "Engineering consideration"],
                            rows=[[P("need"), P("requirement"), P("consideration")],
                                  [P("need"), P("requirement"), P("consideration")]])),
-            ("section", dict(label="Design", heading=P("heading about a key UX decision"),
+            ("section", dict(label="Design",
                              body=[P("UX and interaction design, with annotated flows")])),
-            ("section", dict(label="Build", heading=P("heading about a technical decision"),
+            ("section", dict(label="Build",
                              body=[P("architecture, constraints, trade-offs, debugging")])),
-            ("section", dict(label="Status", heading=P("where Sync is now"),
+            ("section", dict(label="Status",
                              body=[P("testing so far, current status, next steps")])),
         ]),
 ]
@@ -546,9 +733,21 @@ def inline(text):
     return s
 
 
+def proto_btn(src, cap, alt):
+    """a small "View prototype" link; the image only appears (in a lightbox) when it's clicked"""
+    return (f'<button type="button" class="cs-proto" data-full="{web_src(src).replace(" ", "%20")}" '
+            f'data-caption="{html.escape(cap)}" data-alt="{html.escape(alt)}">'
+            f'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/>'
+            f'<path d="M1.5 11l3.5-3.5 3 3 2-2 4.5 4.5"/><circle cx="10.5" cy="6" r="1.2"/></svg>'
+            f'View<span class="visually-hidden"> {html.escape(cap)}</span> prototype</button>')
+
+
 def prose(paras):
     out = ""
-    for p in paras:
+    paras = list(paras)
+    for i, p in enumerate(paras):
+        if isinstance(p, tuple) and p[0] == "protos" and i and isinstance(paras[i - 1], tuple) and paras[i - 1][0] == "ol":
+            continue                                        # already attached to the numbered list above it
         if isinstance(p, tuple) and p[0] == "side":         # two media items side by side
             out += '<div class="cs-side">' + "".join(prose([x]).replace('<div class="cs-prose">', "<div>", 1) for x in p[1:]) + "</div>"
             continue
@@ -567,12 +766,21 @@ def prose(paras):
             out += (f'<div class="cs-table-wrap cs-prose-table"><table class="cs-table"><thead><tr>{th}</tr></thead>'
                     f'<tbody>{rows}</tbody></table></div>')
             continue
-        if isinstance(p, tuple) and p[0] == "ol":           # a numbered list
-            out += "<ol>" + "".join(f"<li>{inline(x)}</li>" for x in p[1]) + "</ol>"
+        if isinstance(p, tuple) and p[0] == "ul":           # a bulleted list
+            out += "<ul>" + "".join(f"<li>{inline(x)}</li>" for x in p[1]) + "</ul>"
+            continue
+        if isinstance(p, tuple) and p[0] == "ol":           # a numbered list (+ a "View prototype" link per item)
+            nxt = paras[i + 1] if i + 1 < len(paras) else None
+            protos = nxt[1] if isinstance(nxt, tuple) and nxt[0] == "protos" else []
+            out += "<ol>" + "".join(f"<li>{inline(x)}{' ' + proto_btn(*protos[k]) if k < len(protos) else ''}</li>"
+                                    for k, x in enumerate(p[1])) + "</ol>"
             continue
         if isinstance(p, tuple) and p[0] == "quotes":       # pull quotes, same cards as the insights
             out += '<div class="cs-finding-quotes cs-prose-quotes">' + "".join(
                 f'<blockquote class="cs-pullquote"><p>{inline(q)}</p></blockquote>' for q in p[1]) + "</div>"
+            continue
+        if isinstance(p, tuple) and p[0] == "process":      # diverge / converge graphic, one column per round
+            out += process_graphic(p[1])
             continue
         if isinstance(p, tuple) and p[0] == "h3":           # a subheading inside a section
             out += f'<h3 class="cs-subhead">{inline(p[1])}</h3>'
@@ -594,6 +802,35 @@ def prose(paras):
     return f'<div class="cs-prose">{out}</div>'
 
 
+
+
+def process_graphic(rounds):
+    """Each round widens (diverge) then pinches (converge); the shape shrinks round by round and ends in a dot."""
+    n, w, mid = len(rounds), 1000, 70
+    amps = [64, 44, 32, 18][:n] + [16] * max(0, n - 4)
+    col = w / n
+
+    def edge(sign):
+        d = f"M0,{mid - sign * 3}"
+        for i, a in enumerate(amps):
+            x0, xp, x1 = i * col, i * col + col / 2, (i + 1) * col
+            y_end = mid if i == n - 1 else mid - sign * 3
+            d += (f" C{x0 + col * 0.22:.0f},{mid - sign * 3} {xp - col * 0.24:.0f},{mid - sign * a} {xp:.0f},{mid - sign * a}"
+                  f" S{x1 - col * 0.22:.0f},{y_end} {x1 - (8 if i == n - 1 else 0):.0f},{y_end}")
+        return d
+    top, bot = edge(1), edge(-1)
+    svg = (f'<svg class="cs-process-wave" viewBox="-4 0 {w + 8} {mid * 2}" preserveAspectRatio="none" aria-hidden="true">'
+           f'<path d="{top}" class="cs-process-line"/>'
+           f'<path d="{bot}" class="cs-process-line"/></svg>'
+           f'<span class="cs-process-dot" aria-hidden="true"></span>'
+           f'<span class="cs-process-tag" style="left:{col * 0.5 / w * 100:.1f}%">Diverge</span>'
+           f'<span class="cs-process-tag is-low" style="left:{col / w * 100:.1f}%">Converge</span>')
+    cols = "".join(f'<li class="cs-process-col{" is-final" if i == n - 1 else ""}"><p class="cs-process-label">{inline(lab)}</p>'
+                   f'<p class="cs-process-big">{inline(big)}</p><p class="cs-process-desc">{inline(desc)}</p></li>'
+                   for i, (lab, big, desc) in enumerate(rounds))
+    alt = "Diagram: ideas widen and narrow over four rounds, " + ", then ".join(b for _, b, _ in rounds) + "."
+    return (f'<figure class="cs-process" role="img" aria-label="{html.escape(alt)}">'
+            f'<div class="cs-process-graph">{svg}</div><ol class="cs-process-cols">{cols}</ol></figure>')
 
 
 def matrix(m):
@@ -638,10 +875,7 @@ def donut(c):
             f'<ul class="cs-donut-legend" aria-hidden="true">{legend}</ul></div></figure>')
 
 def head(n, d):
-    if d.get("heading"):
-        label = f'<p class="cs-section-label">{inline(d["label"])}</p>' if d.get("label") else ""
-        return label + f'<h2 class="cs-heading">{inline(d["heading"])}</h2>'
-    # no editorial heading: the label itself is the heading
+    """every section is headed by its simple label (Context, Research, …)"""
     return f'<h2 class="cs-heading">{inline(d.get("label", ""))}</h2>'
 
 
@@ -764,6 +998,63 @@ def render(project, nxt, index):
                 chain = "".join(f"<li><span>{LABELS[k]}</span>{inline(it[k])}</li>" for k in LABELS)
                 cards += f'<article class="cs-insight"><h3 class="cs-insight-title">{inline(it["title"])}</h3><ol class="cs-chain">{chain}</ol></article>'
             parts.append(f'\n    <section class="cs-section">{head(n, d)}<div class="cs-insights">{cards}</div></section>')
+        elif kind == "rounds":        # research rounds: hypothesis, experiments, finding, quotes, opportunity
+            n += 1
+            cards = ""
+            for k, it in enumerate(d["items"], 1):
+                fields = "".join(f'<div class="cs-round-field"><h4>{inline(lab)}</h4>{prose(body)}</div>'
+                                 for lab, body in it["fields"])
+                qs = "".join(f'<blockquote class="cs-cf-quote{" is-todo" if q.startswith("[PLACEHOLDER") else ""}"><p>{inline(q)}</p>'
+                             f'{f"<cite>{inline(cite)}</cite>" if cite else ""}</blockquote>'
+                             for q, cite in it.get("quotes", []))
+                qs = f'<div class="cs-round-quotes">{qs}</div>' if qs else ""
+                opp = (f'<p class="cs-cf-opp"><span>Opportunity</span>{inline(it["opportunity"])}</p>'
+                       if it.get("opportunity") else "")
+                cards += (f'<article class="cs-cf cs-round" id="round-{k}"><p class="cs-finding-num">Round {k:02d}</p>'
+                          f'<h3 class="cs-cf-title">{inline(it["title"])}</h3>{fields}{qs}{opp}</article>')
+            parts.append(f'\n    <section class="cs-section">{head(n, d)}<div class="cs-findings">{cards}</div></section>')
+        elif kind == "demo":          # Concept: tabs for a guided step-through and a full demo clip
+            n += 1
+            steps = d["steps"]
+            nav = "".join(f'<li><button type="button" class="cs-demo-step-btn" data-step="{i}"'
+                          f'{" aria-current=\"step\"" if i == 0 else ""}><span class="cs-demo-num">{i + 1}</span>'
+                          f'<span class="cs-demo-step-name">{inline(st["name"])}</span></button></li>'
+                          for i, st in enumerate(steps))
+            slides = ""
+            for i, st in enumerate(steps):
+                link = (f' <a class="cs-demo-round" href="#round-{st["round"]}">From Round {st["round"]}\u00a0\u2192</a>'
+                        if st.get("round") else "")
+                slides += (f'<div class="cs-demo-slide" data-step="{i}"{" hidden" if i else ""}>'
+                           f'<div class="cs-demo-screen">{media(st.get("img"), st["name"], P("screen for " + st["name"]))}</div>'
+                           f'<div class="cs-demo-text"><p class="cs-finding-num">Step {i + 1} of {len(steps)}'
+                           f'{" \u00b7 " + inline(st["when"]) if st.get("when") else ""}</p>'
+                           f'<h3 class="cs-demo-title">{inline(st["name"])}</h3>'
+                           f'<h4>What it does</h4><p>{inline(st["does"])}</p>'
+                           + (f'<h4>The need</h4><p>{inline(st["need"])}</p>' if st.get("need") else "")
+                           + f'<h4>The insight behind it</h4><p>{inline(st["insight"])}{link}</p>'
+                           + (f'<blockquote class="cs-cf-quote"><p>{inline(st["quote"])}</p></blockquote>' if st.get("quote") else "")
+                           + '</div></div>')
+            pid = project["id"]
+            parts.append(f'''
+    <section class="cs-section">{head(n, d)}{prose(d.get("intro", []))}
+      <div class="cs-demo">
+        <div class="cs-demo-tabs" role="tablist" aria-label="How to view the concept">
+          <button type="button" role="tab" id="{pid}-tab-steps" aria-controls="{pid}-steps" aria-selected="true">Walk through the steps</button>
+          <button type="button" role="tab" id="{pid}-tab-video" aria-controls="{pid}-video" aria-selected="false" tabindex="-1">Watch full demo</button>
+        </div>
+        <div class="cs-demo-panel" role="tabpanel" id="{pid}-steps" aria-labelledby="{pid}-tab-steps">
+          <ol class="cs-demo-nav">{nav}</ol>
+          <div class="cs-demo-slides" aria-live="polite">{slides}</div>
+          <div class="cs-demo-controls">
+            <button type="button" class="cs-demo-prev" disabled>← Previous</button>
+            <button type="button" class="cs-demo-next">Next →</button>
+          </div>
+        </div>
+        <div class="cs-demo-panel" role="tabpanel" id="{pid}-video" aria-labelledby="{pid}-tab-video" hidden>
+          <div class="cs-demo-video">{media(d.get("video"), d.get("video_alt", ""), P("full demo clip (.mp4 or .webm)"))}</div>
+        </div>
+      </div>
+    </section>''')
         elif kind == "findings":      # insights: evidence, what we heard (quotes), opportunity
             n += 1
             cards = ""
@@ -872,7 +1163,7 @@ def render(project, nxt, index):
                 f'<span class="cs-next-name">{inline(pr["name"])}</span><span class="cs-next-sub">{inline(sub)}</span></a>')
     cat = project.get("category", "work")
     group = [pr for pr in PROJECTS if pr.get("category", "work") == cat and not pr.get("hidden")]   # prev/next stay within the category
-    back_page, back_label = {"work": ("selected-work.html", "All Selected Work"),
+    back_page, back_label = {"work": ("index.html", "All Selected Work"),   # Selected Work lives on the home page
                              "projects": ("projects.html", "All Projects")}[cat]
     pair = ""
     if len(group) > 1 and project in group:
@@ -895,12 +1186,15 @@ def render(project, nxt, index):
         f'          <a class="cs-rail-link" href="#s{k}">{html.escape(lab)}</a>\n' for k, lab in rail)
     footer = re.search(r'<footer class="site-footer">.*?</footer>', open(os.path.join(ROOT, "work.html")).read(), re.S).group(0)
     title_txt = re.sub(r"\[(PLACEHOLDER|VERIFY): [^\]]+\]", "", project["name"]).strip()
+    # unfinished pages (hidden, or on Projects while it's "Coming soon") stay out of search results
+    robots = ('  <meta name="robots" content="noindex">\n'
+              if project.get("hidden") or project.get("category", "work") == "projects" else "")
     return f"""<!DOCTYPE html>
 <!-- generated by tools/build-case-studies.py — edit the content there, then re-run it -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{robots}  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christine Z — {e(title_txt)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -943,6 +1237,60 @@ def render(project, nxt, index):
         if (e.isIntersecting) {{ e.target.preload = "auto"; e.target.play().catch(() => {{}}); }} else e.target.pause();
       }}), {{ rootMargin: "200px" }});
       clips.forEach((v) => io.observe(v));
+    }})();
+  </script>
+  <script>
+    /* Concept demo: tabs (Walk through the steps / Watch full demo) and the step-through */
+    document.querySelectorAll(".cs-demo").forEach((demo) => {{
+      const tabs = [...demo.querySelectorAll('[role="tab"]')];
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+      const pick = (i, focus) => {{
+        tabs.forEach((t, j) => {{ t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; }});
+        if (focus) tabs[i].focus();
+      }};
+      tabs.forEach((t, i) => {{
+        t.addEventListener("click", () => pick(i));
+        t.addEventListener("keydown", (e) => {{
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {{
+            e.preventDefault(); pick((i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length, true);
+          }}
+        }});
+      }});
+      const slides = [...demo.querySelectorAll(".cs-demo-slide")];
+      const btns = [...demo.querySelectorAll(".cs-demo-step-btn")];
+      const prev = demo.querySelector(".cs-demo-prev"), next = demo.querySelector(".cs-demo-next");
+      let cur = 0;
+      const go = (i) => {{
+        cur = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, j) => (s.hidden = j !== cur));
+        btns.forEach((b, j) => (j === cur ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+        prev.disabled = cur === 0;
+        next.disabled = cur === slides.length - 1;
+      }};
+      btns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+      prev.addEventListener("click", () => go(cur - 1));
+      next.addEventListener("click", () => go(cur + 1));
+      demo.querySelectorAll(".cs-demo-screen").forEach((sc) => sc.addEventListener("click", () => go(cur + 1 < slides.length ? cur + 1 : 0)));
+    }});
+  </script>
+  <script>
+    /* prototype thumbnails: click to see full size in a lightbox (Esc, the X or the backdrop closes it) */
+    (() => {{
+      const thumbs = document.querySelectorAll(".cs-proto");
+      if (!thumbs.length) return;
+      const box = document.createElement("dialog");
+      box.className = "cs-lightbox";
+      box.innerHTML = '<button type="button" class="cs-lightbox-close" aria-label="Close">\u00d7</button><figure><img alt=""><figcaption></figcaption></figure>';
+      (document.querySelector(".cs") || document.body).appendChild(box);   // inside .cs so it gets the page colors
+      const img = box.querySelector("img"), cap = box.querySelector("figcaption");
+      let opener = null;
+      thumbs.forEach((t) => t.addEventListener("click", () => {{
+        opener = t;
+        img.src = t.dataset.full; img.alt = t.dataset.alt; cap.textContent = t.dataset.caption;
+        box.showModal();
+      }}));
+      box.addEventListener("click", (e) => {{ if (e.target === box || e.target.closest(".cs-lightbox-close")) box.close(); }});
+      box.addEventListener("close", () => opener && opener.focus());
     }})();
   </script>
   <script>

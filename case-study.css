@@ -376,6 +376,7 @@ body > footer.site-footer .footer-icons a:hover { color: #fff; }
 .cs-prose-table .cs-table { min-width: 0; }
 .cs-prose-table .cs-table td:first-child { width: 38%; font-weight: 600; font-family: 'Host Grotesk', system-ui, sans-serif; }
 .cs-prose .cs-prose-table td { font-size: 15px; line-height: 1.5; }
+.cs-prose-table .cs-table:has(th:nth-child(3)) td:first-child { width: 24%; }
 .cs-concept.has-img { grid-template-columns: 1fr; gap: 24px; }   /* wide mockups get the full column */
 .cs-concept-media picture { display: block; }
 .cs-concept:not(.has-img) .cs-concept-media img { max-width: 300px; margin: 0 auto; }   /* tall phone recordings */
@@ -405,6 +406,13 @@ body > footer.site-footer .footer-icons a:hover { color: #fff; }
 .cs-cf-opp span { display: block; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600;
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--cs-accent); margin-bottom: 4px; }
 @media (max-width: 760px) { .cs-cf-grid { grid-template-columns: 1fr; gap: 20px; } }
+/* research rounds (NYT Key insights): labeled fields, cited quotes, opportunity */
+.cs-round-field { margin-top: 22px; }
+.cs-round .cs-prose ol li { font-size: 15px; line-height: 1.55; }
+.cs-round .cs-prose ol { margin-top: 10px; }
+.cs-round-quotes { margin-top: 22px; }
+.cs-cf-quote cite { display: block; margin-top: 4px; font-size: 13px; font-style: normal; color: #6b6b6b; }
+.cs-cf-quote.is-todo p::before, .cs-cf-quote.is-todo p::after { content: none; }
 .cs-concept-media video { display: block; width: 100%; height: auto; }
 .cs-concept:not(.has-img) .cs-concept-media video { max-width: 300px; margin: 0 auto; }
 
@@ -443,3 +451,98 @@ body > footer.site-footer .footer-icons a:hover { color: #fff; }
   .cs-prose .cs-rows li { gap: 8px; padding: 16px 0; }
   .cs-prose .cs-rows .cs-measure-primary { padding-left: 12px; border-left: 2px solid var(--cs-line); color: var(--cs-muted); }
 }
+
+/* ── Concept demo (NYT): tabs + guided step-through + full demo clip ── */
+.cs-demo { margin-top: 28px; }
+.cs-demo-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.06); }
+.cs-demo-tabs button { font: 500 14px/1 var(--font-body, 'Inter'), system-ui, sans-serif; padding: 10px 18px; border: 0;
+  border-radius: 999px; background: transparent; color: var(--cs-muted); cursor: pointer; }
+.cs-demo-tabs button[aria-selected="true"] { background: #fff; color: var(--cs-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.cs-demo-tabs button:focus-visible, .cs-demo button:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+.cs-demo-panel { margin-top: 28px; }
+.cs-demo-nav { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 12px; list-style: none; padding: 0; margin: 0 0 28px; position: relative; }
+.cs-demo-nav::before { content: ""; position: absolute; top: 16px; left: 10%; right: 10%; height: 1px; background: var(--cs-line); }   /* line joining the numbers */
+.cs-demo-step-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 4px 0; border: 0; background: none;
+  font: 500 13px/1.3 var(--font-body, 'Inter'), system-ui, sans-serif; color: var(--cs-muted); text-align: center; cursor: pointer; }
+.cs-demo-step-btn .cs-demo-num { background: var(--cs-bg, #FAFAF8); }
+.cs-demo-num { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px;
+  border: 1.5px solid currentColor; }
+.cs-demo-step-btn[aria-current] { color: var(--cs-ink); }
+.cs-demo-step-btn[aria-current] .cs-demo-num { background: var(--cs-accent); border-color: var(--cs-accent); color: #fff; }
+.cs-demo-step-btn:hover .cs-demo-step-name { text-decoration: underline; text-underline-offset: 3px; }
+.cs-demo-slide { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.cs-demo-slide[hidden] { display: none; }
+.cs-demo-screen { cursor: pointer; }
+.cs-demo-screen img, .cs-demo-screen video { display: block; width: 100%; height: auto; border-radius: 18px; }
+.cs-demo-screen .cs-media-placeholder { aspect-ratio: 9 / 19.5; min-height: 0; border-radius: 18px; }
+.cs-demo-title { margin-top: 6px; font-size: clamp(19px, 1.6vw, 23px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.cs-demo-text h4 { font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--cs-muted); margin: 22px 0 6px; }
+.cs-demo-text p { font-size: 15px; line-height: 1.55; }
+.cs-demo-round { margin-left: 6px; font-size: 13px; color: var(--cs-accent); white-space: nowrap; }
+.cs-demo-controls { display: flex; justify-content: space-between; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--cs-line); }
+.cs-demo-controls button { padding: 6px 0; border: 0; background: none; font: 500 15px/1 var(--font-body, 'Inter'), system-ui, sans-serif;
+  color: var(--cs-ink); cursor: pointer; }
+.cs-demo-controls button:disabled { color: var(--cs-muted); opacity: 0.45; cursor: default; }
+.cs-demo-controls button:not(:disabled):hover { color: var(--cs-accent); }
+.cs-demo-video { display: flex; justify-content: center; }
+.cs-demo-video img, .cs-demo-video video { display: block; max-width: 100%; height: min(80vh, 760px); width: auto; }
+.cs-demo-video video { aspect-ratio: 500 / 1064; object-fit: contain; }   /* size is known before the clip loads (full_flow-phone.mp4) */
+.cs-demo-video .cs-media-placeholder { width: 100%; min-height: 360px; }
+@media (max-width: 760px) {
+  .cs-demo-tabs { display: flex; }
+  .cs-demo-tabs button { flex: 1; padding: 10px 8px; font-size: 13px; }
+  .cs-demo-nav { gap: 6px; }
+  .cs-demo-step-name { display: none; }             /* just the numbers; the title is on the slide */
+  .cs-demo-slide { grid-template-columns: 1fr; gap: 20px; }
+  .cs-demo-screen { max-width: 240px; margin: 0 auto; width: 100%; }
+}
+
+/* ── Process graphic (NYT Our approach): diverge / converge over four rounds ── */
+.cs-prose .cs-process { margin: 48px 0 8px; }
+.cs-process-graph { position: relative; height: clamp(90px, 11vw, 140px); }
+.cs-process-wave { display: block; width: 100%; height: 100%; overflow: visible; }
+.cs-process-line { fill: none; stroke: color-mix(in srgb, var(--cs-accent) 32%, #fff); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.cs-process-dot { position: absolute; right: -4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--cs-accent); }
+.cs-process-tag { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); font: 600 11px/1 'Host Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-accent); }
+.cs-process-tag.is-low { bottom: auto; top: calc(100% + 8px); }   /* under the graph, below the first pinch */
+.cs-prose .cs-process-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px); row-gap: 0; margin-top: 40px;
+  list-style: none; padding: 0; counter-reset: none; }
+.cs-prose .cs-process-cols li { padding: 14px 0 0; border-top: 1px solid var(--cs-ink); margin: 0;
+  display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }   /* labels, numbers and text line up across columns */
+.cs-prose .cs-process-cols li > p { margin: 0; }
+.cs-prose .cs-process-cols li::before { content: none; }
+.cs-prose .cs-process-cols li.is-final { border-top-color: var(--cs-accent); }
+.cs-prose .cs-process-label { font: 600 11px/1.35 'Host Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-prose .cs-process-cols .cs-process-big { padding: 12px 0 8px; font: 600 clamp(19px, 1.7vw, 24px)/1.15 'Host Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; color: var(--cs-ink); }
+.cs-prose .is-final .cs-process-big, .cs-prose .is-final .cs-process-label { color: var(--cs-accent); }
+.cs-prose .cs-process-desc { font-size: 14px; line-height: 1.5; color: var(--cs-muted); }
+@media (max-width: 760px) {
+  .cs-prose .cs-process-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-prose .cs-process-cols li:nth-child(n+3) { margin-top: 26px; }
+  .cs-process-tag { display: none; }
+}
+.cs-demo-text .cs-cf-quote { margin-top: 14px; }
+
+/* ── "View prototype" links (NYT Key insights) + lightbox ── */
+.cs-proto { display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; padding: 2px 9px 2px 7px; vertical-align: 1px;
+  border: 1px solid color-mix(in srgb, var(--cs-accent) 30%, transparent); border-radius: 999px; background: transparent;
+  font: 500 12px/1.5 var(--font-body, 'Inter'), system-ui, sans-serif; color: var(--cs-accent); white-space: nowrap; cursor: zoom-in;
+  transition: background-color 0.2s ease, border-color 0.2s ease; }
+.cs-proto svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.cs-proto:hover { background: color-mix(in srgb, var(--cs-accent) 7%, transparent); border-color: var(--cs-accent); }
+.cs-proto:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs-lightbox { width: fit-content; max-width: 94vw; max-height: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.cs-lightbox::backdrop { background: rgba(250, 250, 248, 0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.cs-lightbox figure { margin: 0; }
+.cs-lightbox img { display: block; width: auto; height: auto; max-width: min(1200px, 94vw); max-height: 80vh; border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); }
+.cs-lightbox[open] img { animation: cs-pop 0.25s ease; }
+@keyframes cs-pop { from { opacity: 0; transform: scale(0.97); } }
+.cs-lightbox figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--cs-ink); }
+.cs-lightbox-close { position: absolute; top: -40px; right: 0; width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: var(--cs-ink); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.cs-lightbox-close:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cs-proto { transition: none; } .cs-lightbox[open] img { animation: none; } }

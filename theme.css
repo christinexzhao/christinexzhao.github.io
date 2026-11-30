@@ -58,14 +58,13 @@ body[data-cat] .post a:hover .post-title {
 }
 
 
-/* ── Top menu: four links in one row, centered at the top of every page (not sticky) ──
+/* ── Top menu: four links in one row, in the top-left corner of every page (not sticky) ──
    Each link turns its category color on hover; the current page gets a
    thick underline in its color (text stays dark so it's always readable). */
 .top-nav {
     position: absolute;      /* sits at the top of the page and scrolls away with it */
     top: 22px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: clamp(20px, 2.6vw, 40px);   /* mirrors the corner link on the right */
     z-index: 400;
     display: flex;
     align-items: center;
@@ -285,10 +284,6 @@ footer.site-footer.can-punch[data-next="z"][data-next-color="play"] { cursor: ur
 :root { --font-body: 'Inter', system-ui, sans-serif; }
 p, li, dd, td, figcaption, blockquote { font-family: var(--font-body); letter-spacing: -0.011em; }   /* Inter reads best slightly tightened */
 
-/* ── Hidden until ready: Projects and Thought ──
-   Removes every link to them (top nav, home page list, end-of-page lists) on pages that use theme.css.
-   The pages still exist at projects.html and thought.html. Delete this rule to show them again. */
-a[data-cat="projects"], a[data-cat="thought"] { display: none !important; }
 
 /* ── Phones: one row; on pages with "Get in touch →" the link takes the copyright's place on the left ── */
 @media (max-width: 760px) {
@@ -297,3 +292,6 @@ a[data-cat="projects"], a[data-cat="thought"] { display: none !important; }
     footer.site-footer.has-contact .footer-icons { margin-left: auto; }   /* icons stay on the right */
     footer.site-footer.has-contact .footer-contact-link { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); margin: 0; font-size: 13px; }
 }
+
+/* phones: tighter to the edge, like the corner link */
+@media (max-width: 760px) { .top-nav { left: 16px; gap: 18px; } }

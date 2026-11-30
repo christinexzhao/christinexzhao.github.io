@@ -65,7 +65,7 @@
     <section class="cs-section" style="margin-top:36px"><figure class="cs-figure"><img src="images/web/beli/food.jpg" alt="A shared meal" loading="lazy"></figure></section>
     <nav class="cs-next" aria-label="More projects">
       <div class="cs-next-pair"><a class="cs-prev-link" href="oncall.html"><span class="cs-next-label">← Previous project</span><span class="cs-next-name">On Call Café</span><span class="cs-next-sub">Building Stanford's living room.</span></a><a class="cs-next-link" href="nyt.html"><span class="cs-next-label">Next project →</span><span class="cs-next-name">New York Times</span><span class="cs-next-sub">Bringing your circle into reading the news.</span></a></div>
-      <a class="cs-back" href="selected-work.html#case-beli" style="border:0;padding:0">← All Selected Work</a>
+      <a class="cs-back" href="index.html#case-beli" style="border:0;padding:0">← All Selected Work</a>
     </nav>
       </div>
     </div>
@@ -93,6 +93,60 @@
         if (e.isIntersecting) { e.target.preload = "auto"; e.target.play().catch(() => {}); } else e.target.pause();
       }), { rootMargin: "200px" });
       clips.forEach((v) => io.observe(v));
+    })();
+  </script>
+  <script>
+    /* Concept demo: tabs (Walk through the steps / Watch full demo) and the step-through */
+    document.querySelectorAll(".cs-demo").forEach((demo) => {
+      const tabs = [...demo.querySelectorAll('[role="tab"]')];
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+      const pick = (i, focus) => {
+        tabs.forEach((t, j) => { t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => pick(i));
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault(); pick((i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length, true);
+          }
+        });
+      });
+      const slides = [...demo.querySelectorAll(".cs-demo-slide")];
+      const btns = [...demo.querySelectorAll(".cs-demo-step-btn")];
+      const prev = demo.querySelector(".cs-demo-prev"), next = demo.querySelector(".cs-demo-next");
+      let cur = 0;
+      const go = (i) => {
+        cur = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, j) => (s.hidden = j !== cur));
+        btns.forEach((b, j) => (j === cur ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+        prev.disabled = cur === 0;
+        next.disabled = cur === slides.length - 1;
+      };
+      btns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+      prev.addEventListener("click", () => go(cur - 1));
+      next.addEventListener("click", () => go(cur + 1));
+      demo.querySelectorAll(".cs-demo-screen").forEach((sc) => sc.addEventListener("click", () => go(cur + 1 < slides.length ? cur + 1 : 0)));
+    });
+  </script>
+  <script>
+    /* prototype thumbnails: click to see full size in a lightbox (Esc, the X or the backdrop closes it) */
+    (() => {
+      const thumbs = document.querySelectorAll(".cs-proto");
+      if (!thumbs.length) return;
+      const box = document.createElement("dialog");
+      box.className = "cs-lightbox";
+      box.innerHTML = '<button type="button" class="cs-lightbox-close" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+      (document.querySelector(".cs") || document.body).appendChild(box);   // inside .cs so it gets the page colors
+      const img = box.querySelector("img"), cap = box.querySelector("figcaption");
+      let opener = null;
+      thumbs.forEach((t) => t.addEventListener("click", () => {
+        opener = t;
+        img.src = t.dataset.full; img.alt = t.dataset.alt; cap.textContent = t.dataset.caption;
+        box.showModal();
+      }));
+      box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".cs-lightbox-close")) box.close(); });
+      box.addEventListener("close", () => opener && opener.focus());
     })();
   </script>
   <script>

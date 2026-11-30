@@ -53,29 +53,17 @@ python3 tools/build-category-pages.py # Selected Work, Projects and Play cards (
 
 ## New York Times (`nyt.html`)
 
-- [ ] Add: who experiences this gap, why it matters, and what's at stake for the Times
-- [ ] Add: insight-style heading about what research revealed
-- [ ] Add: methods and why
-- [ ] Add: who, how many, how recruited
-- [ ] Add: what you personally ran
-- [ ] Add: limits of the study
-- [ ] Verify: source and permission to quote
-- [ ] Add: supporting quotes, patterns, or the Five Whys analysis
-- [ ] Add: heading that sums up the insights
 - [ ] Add: insight 1
 - [ ] Add: evidence
 - [ ] Add: behavioral insight
 - [ ] Add: product implication
 - [ ] Add: design opportunity
 - [ ] Add: insight 2
-- [ ] Add: heading for the concept you chose
 - [ ] Verify: is this the final concept, or the one before the pivot?
 - [ ] Add: annotated prototype screens
-- [ ] Add: heading about what testing showed
 - [ ] Add: what you expected
 - [ ] Add: results, clearly separated from hypotheses
 - [ ] Add: how findings shaped the next iteration
-- [ ] Add: one honest lesson as a heading
 - [ ] Add: what you learned, what you'd do differently, what you'd test next
 
 ## Social Health in Mobile Home Communities (`social-health.html`)
@@ -90,15 +78,12 @@ python3 tools/build-category-pages.py # Selected Work, Projects and Play cards (
 - [ ] Add: original brief
 - [ ] Add: your individual responsibilities
 - [ ] Add: actual deliverables
-- [ ] Add: heading about the community and the brief
 - [ ] Add: original brief and community context
 - [ ] Add: research questions and the assumptions you started with
-- [ ] Add: heading about how you earned trust
 - [ ] Add: how you met residents, how many, why these methods
 - [ ] Add: consent, privacy, trust-building, accessibility
 - [ ] Add: an anonymized resident quote
 - [ ] Add: anonymized
-- [ ] Add: heading that sums up what residents taught you
 - [ ] Add: insight 1
 - [ ] Add: resident story or observation
 - [ ] Add: why it happens
@@ -108,12 +93,9 @@ python3 tools/build-category-pages.py # Selected Work, Projects and Play cards (
 - [ ] Add: evidence
 - [ ] Add: behavioral insight
 - [ ] Add: implication
-- [ ] Add: heading for the synthesis
 - [ ] Add: finding
-- [ ] Add: heading about the opportunities and deliverables
 - [ ] Add: opportunities identified and what you actually delivered
 - [ ] Add: community or stakeholder feedback
-- [ ] Add: one honest lesson as a heading
 - [ ] Add: limitations, unresolved questions, what you'd do next
 
 ## Sync (`sync.html`)
@@ -125,16 +107,11 @@ python3 tools/build-category-pages.py # Selected Work, Projects and Play cards (
 - [ ] Verify: solo?
 - [ ] Add: dates
 - [ ] Add: technology stack
-- [ ] Add: why I decided to build Sync
 - [ ] Add: motivation, the problem, and who it's for
 - [ ] Add: research or personal observations behind it
-- [ ] Add: heading about MVP scope
 - [ ] Add: need
 - [ ] Add: requirement
 - [ ] Add: consideration
-- [ ] Add: heading about a key UX decision
 - [ ] Add: UX and interaction design, with annotated flows
-- [ ] Add: heading about a technical decision
 - [ ] Add: architecture, constraints, trade-offs, debugging
-- [ ] Add: where Sync is now
 - [ ] Add: testing so far, current status, next steps

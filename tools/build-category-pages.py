@@ -20,8 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # category key -> (page file, title, tag shown in the category list)
 CATEGORIES = [
     ("work", "selected-work.html", "Selected Work", "product management"),
-    ("projects", "projects.html", "Projects", "product & brand design"),
-    ("thought", "thought.html", "Thought", "ux research & product thinking"),
+    ("projects", "projects.html", "Projects", "building products & brands"),
+    ("thought", "thought.html", "Thought", "notes on products & design"),
     ("play", "play.html", "Play", "art & personal work"),
 ]
 
@@ -34,18 +34,17 @@ CONTENT = {
     "work": "from-case-studies",
     "projects": [
         dict(id="accord", name="Accord", tag="PM consensus tool · [PLACEHOLDER: year]", href=None, img=None,
-             desc="Tested assumptions with a fake-door page and simulated PM personas; ranked (Borda) voting "
-                  "beat one-vote-per-person."),
+             desc="Building consensus-reaching platform for PMs"),
         dict(id="vouch", name="Vouch (Log)", tag="Brand strategist · 2026", href="logapp.html",
              img="images/log/logmocknew.png",
              desc="Brand strategy for Log/Vouch. [PLACEHOLDER: one-line summary of the work and a result]"),
         dict(id="sourmilk", name="Sourmilk", tag="Growth & SEO/GEO · 2026", href="sourmilk.html",
              img="images/sourmilk/grocerystore.JPG",
-             desc="Growth and SEO/GEO for Sourmilk. [PLACEHOLDER: one result]"),
+             desc="Growth (SEO/GEO) for a yogurt brand"),
         dict(id="sonia", name="Sonia", tag="Growth · [PLACEHOLDER: year]", href=None, img=None,
              desc="Growth for an AI mental health startup. [PLACEHOLDER: one result]"),
         dict(id="iemote", name="iEmote", tag="[PLACEHOLDER: one-line summary]", href="iemote.html", img=None,
-             desc="[PLACEHOLDER: short description]"),
+             desc="Building for social emotional learning"),
     ],
     "thought": [
         dict(id="apps", name="Apps I'm Loving & Why", tag="Essay", href=None, img=None, soon="Article coming soon",
@@ -58,6 +57,17 @@ CONTENT = {
     # Play: cards come from tools/build-play-pages.py (each item has its own page)
     "play": "from-play-pages",
 }
+
+# Categories still being written: every item shows "Coming soon" with no link, placeholder text is hidden,
+# and the category page is a plain list. Remove a key here when its pages are ready to go live.
+COMING_SOON = {"projects", "thought"}
+
+
+def clean(text):
+    """drop [PLACEHOLDER: …] / [VERIFY: …] markers and any separator they leave dangling"""
+    t = re.sub(r"\s*\[(PLACEHOLDER|VERIFY): [^\]]*\]", "", text or "")
+    return re.sub(r"(\s*·\s*)+$", "", re.sub(r"^\s*·\s*", "", t)).strip()
+
 
 def case_study_cards(category="work"):
     """Cards built from the case-study content so the two never disagree (Selected Work, plus Sync on Projects)."""
@@ -154,6 +164,8 @@ CSS = """
     /* structure borrowed from the project pages: content scrolls over a fixed back panel */
     .page-wrapper { position: relative; z-index: 2; background: var(--cat); color: var(--on-cat); }
     .reveal-spacer { position: relative; z-index: 2; height: 100vh; height: 100svh; pointer-events: none; }
+    html { overscroll-behavior-y: none; }   /* no rubber-band bounce past the top or bottom */
+    .back-panel:not(.is-near) { visibility: hidden; }   /* only revealed at the end, never peeking through at the top */
     .back-panel { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--white); color: var(--ink); }
     .back-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 96px clamp(24px, 7vw, 160px) 40px; }
     .back-label { font-size: 14px; letter-spacing: 0.06em; opacity: 0.7; }
@@ -282,7 +294,7 @@ SCRIPT = """
         frame = 0;
         const vh = window.innerHeight;
         const r = showcase.getBoundingClientRect();
-        rail.classList.toggle("is-on", cases[0].getBoundingClientRect().top < vh * 0.6 && r.bottom > vh * 0.4);
+        rail.classList.toggle("is-on", cases[0].getBoundingClientRect().top < vh * 0.6 && r.bottom > vh * 0.62);
         let best = 0, bestDist = Infinity;
         cases.forEach((c, i) => {
           const b = c.getBoundingClientRect();
@@ -305,6 +317,12 @@ SCRIPT = """
     /* back panel: hovering a category fills it with that color (same as the home page) */
     (function () {
       const panel = document.querySelector(".back-panel");
+      // keep it hidden until the end of the page is near, so it can't flash during an overscroll at the top
+      const near = () => panel.classList.toggle("is-near",
+        window.scrollY + 2 * window.innerHeight >= document.documentElement.scrollHeight);
+      window.addEventListener("scroll", near, { passive: true });
+      window.addEventListener("resize", near);
+      near();
       const home = panel.dataset.cat;
       panel.querySelectorAll(".cat-item").forEach((item) => {
         const on = () => { panel.dataset.cat = item.dataset.cat; panel.classList.add("is-hovering"); };
@@ -318,7 +336,8 @@ SCRIPT = """
 
     /* at the very bottom, one more scroll returns to the home page's category list */
     (function () {
-      const HOME = "index.html?from=" + document.body.dataset.page + "#explore";
+      const ORDER = ["work", "projects", "thought", "play"];   // continue to the next shelf on the home page
+      const HOME = "index.html#" + (ORDER[ORDER.indexOf(document.body.dataset.page) + 1] || "contact");
       const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
       let gone = false;
       const go = () => { if (!gone) { gone = true; window.location.href = HOME; } };
@@ -340,7 +359,7 @@ ARROW_RIGHT = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stro
                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 
 
-def writing_section(title, items):
+def writing_section(title, items, all_link=True):
     e = html.escape
     rows = ""
     for c in items:
@@ -355,8 +374,7 @@ def writing_section(title, items):
       <div>
         <ol class="writing-list">
 {rows}        </ol>
-        <a class="writing-all" href="thought/index.html">All writing →</a>
-      </div>
+{'        <a class="writing-all" href="thought/index.html">All writing →</a>' + chr(10) if all_link else ""}      </div>
     </section>
 """
 
@@ -395,7 +413,11 @@ def cards_for(key):
         cards = CONTENT[key]
     if key == "projects":
         cards = case_study_cards("projects") + cards   # case studies that live on Projects (Sync) come first
-    return [dict(c, img=web_img(c["img"])) if c.get("img") else c for c in cards]
+    cards = [dict(c, img=web_img(c["img"])) if c.get("img") else c for c in cards]
+    if key in COMING_SOON:
+        cards = [dict(c, href=None, soon="Coming soon", tag=clean(c.get("tag")),
+                      desc=clean(c.get("desc")) or clean(c.get("tag"))) for c in cards]
+    return cards
 
 
 def web_img(src):
@@ -412,7 +434,9 @@ def build(key, page, title):
     nav = "".join(
         f'      <a data-cat="{k}" href="{p}"{" class=\"active\" aria-current=\"page\"" if k == key else ""}>{t.split()[-1]}</a>\n'
         for k, p, t, _ in CATEGORIES)
-    if key == "thought":
+    if key in COMING_SOON:
+        main = writing_section(title, cards, all_link=False)
+    elif key == "thought":
         main = writing_section(title, cards)
     elif key == "play":
         main = play_grid(title, cards)
@@ -525,8 +549,298 @@ def patch_project_page(page, key, case_id):
     print(f"patched {page} → {cat_page}#case-{case_id}")
 
 
+# ── Home page: the Selected Work cards right after the intro, then "Explore more": an accordion of the
+# other categories on white. Opening Projects or Thought shows a plain list; Play shows a small row of
+# thumbnails. Written between the home-work markers in index.html.
+# HOME_WORK = False drops the big Selected Work cards (Selected Work becomes an accordion row too).
+HOME_WORK = True
+
+
+def css_between(start, end):
+    i = CSS.index(start)
+    return CSS[i:CSS.index(end, i)]
+
+
+MORE_CSS = """
+    .more { background: var(--white); color: var(--ink); text-transform: none; font-family: var(--grotesk);
+      padding: clamp(64px, 9vw, 120px) clamp(24px, 7vw, 160px) clamp(48px, 7vw, 96px); }
+    /* on computers the accordion is a screen of its own, so the scroll glides Selected Work → here → contact */
+    /* (top-aligned, not centered: centering made opening a lower row push the rows above it upward) */
+    @media (min-width: 761px) { .more { min-height: 100vh; min-height: 100svh; padding-top: clamp(96px, 30vh, 280px); } }
+    /* no scroll anchoring on the home page: opening a row would otherwise make the browser scroll to keep
+       whatever it anchored on (the blue panel above, or the contact form below) in place */
+    html { overflow-anchor: none; }
+    /* the open lists line up with the category names, past the dot */
+    .more { --acc-size: clamp(30px, 4vw, 58px); --acc-indent: calc(var(--acc-size) * 0.54); }
+    .acc-inner > * { margin-left: var(--acc-indent) !important; }
+    .acc { border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); scroll-margin-top: 24px; }
+    .acc:last-of-type { border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+
+    /* the header row: dot · name · subtitle · count · plus */
+    .acc-btn { width: 100%; display: flex; align-items: center; gap: 8px clamp(14px, 1.6vw, 24px); padding: clamp(18px, 2.2vw, 28px) 0;
+      background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .acc-name { display: flex; align-items: center; gap: 0.32em; font-size: var(--acc-size); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+    .acc-dot { width: 0.22em; height: 0.22em; border-radius: 50%; background: var(--cat); flex: none; }
+    /* with the traveling dot running, the row dots only hold its landing spots */
+    .has-travel-dot .acc-dot, .has-travel-dot .touch-dot { visibility: hidden; }
+    .travel-dot { position: fixed; left: 0; top: 0; z-index: 500; border-radius: 50%; pointer-events: none; opacity: 0; background: var(--ink);
+      transition: background-color 0.35s ease, opacity 0.25s ease; will-change: transform; }
+    .travel-dot.is-on { opacity: 1; }
+    .acc-tag { font-family: var(--font-body, 'Inter', sans-serif); font-size: 15px; opacity: 0.6; }
+    .acc-icon { position: relative; width: 18px; height: 18px; flex: none; margin-left: auto; }
+    .acc-icon::before, .acc-icon::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; background: currentColor; transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+    .acc-icon::after { transform: rotate(90deg); }
+    .acc-btn[aria-expanded="true"] .acc-icon::after { transform: rotate(0deg); }
+    .acc-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+
+    /* the panel opens by animating its row from 0 to its full height */
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+    .acc.is-open .acc-panel { grid-template-rows: 1fr; }
+    .acc-inner { overflow: hidden; min-height: 0; }
+    .acc-panel[hidden] { display: none; }
+
+    .acc h3 { margin: 0; font: inherit; }
+    .acc-all { margin: -8px 0 clamp(24px, 3vw, 36px); font-size: 14px; }
+    .acc-all a { color: inherit; text-decoration: none; border-bottom: 1.5px solid var(--cat); padding-bottom: 1px; }
+    .acc-all a:hover { border-bottom-width: 3px; }
+    .acc-all a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* Projects / Thought: a plain list */
+    .list { list-style: none; margin: 0 0 clamp(22px, 3vw, 36px); }
+    .list-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 130px; gap: 4px clamp(16px, 2.4vw, 36px); align-items: baseline;
+      padding: 13px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); color: inherit; text-decoration: none; }
+    .list-name { font-size: clamp(17px, 1.35vw, 20px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+    .list-desc { font-family: var(--font-body, 'Inter', sans-serif); font-size: 15px; line-height: 1.45; opacity: 0.72; }
+    .list-end { justify-self: end; font-family: var(--font-body, 'Inter', sans-serif); font-size: 13px; opacity: 0.55; white-space: nowrap; }
+    .list-end svg { display: block; width: 18px; height: 18px; transition: transform 0.25s ease; }
+    .list-name { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+    a.list-row:hover .list-name, a.list-row:focus-visible .list-name { text-decoration-color: var(--cat); }
+    a.list-row:hover .list-end, a.list-row:focus-visible .list-end { opacity: 1; }
+    a.list-row:hover .list-end svg { transform: translateX(3px); }
+    a.list-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Play: hovering a row floats a small preview of its photo beside the cursor (mouse only) */
+    .preview { position: fixed; left: 0; top: 0; z-index: 480; width: clamp(180px, 16vw, 260px); aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden;
+      pointer-events: none; opacity: 0; transform: translate(-9999px, 0); transition: opacity 0.2s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+    .preview.is-on { opacity: 1; }
+    .preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media (max-width: 760px) {
+      .more { padding-left: 24px; padding-right: 24px; }
+      .acc-tag { display: none; }
+      .list-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .list-desc { grid-column: 1 / -1; grid-row: 2; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .acc-panel, .acc-icon::before, .acc-icon::after, .list-row, .list-end svg, .preview { transition: none; }
+    }
+"""
+
+MORE_JS = """
+    /* Explore more: each category opens and closes; arriving at #projects / #thought / #play (from the
+       top menu or a category page) opens that one */
+    (function () {
+      const accs = [...document.querySelectorAll(".acc")];
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function set(acc, open) {
+        const btn = acc.querySelector(".acc-btn"), panel = acc.querySelector(".acc-panel");
+        btn.setAttribute("aria-expanded", String(open));
+        clearTimeout(acc._t);
+        if (open) {
+          panel.hidden = false;
+          void panel.offsetHeight;            // lay out the closed state first so the opening animates
+          acc.classList.add("is-open");
+        } else {
+          acc.classList.remove("is-open");
+          acc._t = setTimeout(() => { panel.hidden = true; }, reduce ? 0 : 450);   // hidden again so its links leave the tab order
+        }
+      }
+      accs.forEach((acc) => acc.querySelector(".acc-btn").addEventListener("click", () =>
+        set(acc, acc.querySelector(".acc-btn").getAttribute("aria-expanded") !== "true")));
+      const openFor = (id) => { const acc = accs.find((a) => a.id === id); if (acc) set(acc, true); };
+      openFor(location.hash.slice(1));
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('.top-nav a[data-cat]');
+        if (a) openFor(a.dataset.cat);
+      });
+    })();
+
+    /* Play previews: a small photo follows the cursor over a Play row */
+    (function () {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      const rows = document.querySelectorAll(".list-row[data-preview]");
+      if (!rows.length) return;
+      const box = document.createElement("div");
+      box.className = "preview";
+      box.setAttribute("aria-hidden", "true");
+      const img = document.createElement("img");
+      img.alt = "";
+      box.appendChild(img);
+      document.body.appendChild(box);
+      const place = (e) => { box.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - box.offsetHeight / 2}px)`; };
+      rows.forEach((row) => {
+        new Image().src = row.dataset.preview;                    // warm the cache so the preview appears at once
+        row.addEventListener("mouseenter", (e) => { img.src = row.dataset.preview; place(e); box.classList.add("is-on"); });
+        row.addEventListener("mousemove", place);
+        row.addEventListener("mouseleave", () => box.classList.remove("is-on"));
+      });
+      window.addEventListener("scroll", () => box.classList.remove("is-on"), { passive: true });
+    })();
+
+    /* one traveling dot: it is the Selected Work rail's dot; in the accordion it jumps to the dot of the
+       row you hover (or the open one); at "Get in touch" it lands as a blue period. */
+    window.addEventListener("DOMContentLoaded", function () {
+      const more = document.getElementById("more"), contact = document.getElementById("contact");
+      const railDot = document.querySelector(".home-work .rail-dot"), rail = railDot && railDot.closest(".rail");
+      const period = document.querySelector(".touch-dot");
+      if (!more) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const css = getComputedStyle(document.documentElement);
+      const color = (k) => css.getPropertyValue("--c-" + k).trim();
+      const dot = document.createElement("span");
+      dot.className = "travel-dot";
+      dot.setAttribute("aria-hidden", "true");
+      document.body.appendChild(dot);
+      document.documentElement.classList.add("has-travel-dot");
+      if (railDot) railDot.style.opacity = "0";
+
+      const accs = [...more.querySelectorAll(".acc")];
+      let hovered = null, lastAcc = accs[0], last = null;
+      accs.forEach((acc) => {
+        const btn = acc.querySelector(".acc-btn");
+        const on = () => { hovered = acc; lastAcc = acc; };
+        const off = () => { if (hovered === acc) hovered = null; };
+        btn.addEventListener("mouseenter", on); btn.addEventListener("focus", on);
+        btn.addEventListener("mouseleave", off); btn.addEventListener("blur", off);
+      });
+
+      // where the dot should be right now: [element to sit on, its color]
+      function target() {
+        const vh = window.innerHeight;
+        if (period && contact && contact.getBoundingClientRect().top < vh * 0.6) return [period, color("work")];   // lands blue
+        if (more.getBoundingClientRect().top < vh * 0.62) {
+          const open = accs.find((a) => a.querySelector(".acc-btn").getAttribute("aria-expanded") === "true");
+          const acc = hovered || open || lastAcc;
+          lastAcc = acc;
+          return [acc.querySelector(".acc-dot"), color(acc.dataset.cat)];
+        }
+        if (rail && rail.classList.contains("is-on")) return [railDot, "#FFFFFF"];
+        return [null, null];
+      }
+
+      let x = 0, y = 0, size = 8, shown = false, settled = false, current = null;
+      function update() {
+        const [el, c] = target();
+        if (!el) {
+          if (shown) { dot.classList.remove("is-on"); shown = false; }
+        } else {
+          const r = el.getBoundingClientRect();
+          const tx = r.left + r.width / 2, ty = r.top + r.height / 2, ts = r.width;
+          if (el !== current) { current = el; settled = false; }
+          if (!shown || reduce || settled) { x = tx; y = ty; size = ts; }      // follow exactly while scrolling
+          else {                                                               // glide over to a new spot
+            x += (tx - x) * 0.16; y += (ty - y) * 0.16; size += (ts - size) * 0.16;
+            if (Math.abs(tx - x) < 0.5 && Math.abs(ty - y) < 0.5 && Math.abs(ts - size) < 0.3) settled = true;
+          }
+          if (c) dot.style.backgroundColor = c;
+          dot.style.width = dot.style.height = size + "px";
+          dot.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`;
+          if (!shown) { dot.classList.add("is-on"); shown = true; }
+        }
+      }
+      // every frame for the glides, and on every scroll / resize / hover so it never lags behind
+      const loop = () => { update(); requestAnimationFrame(loop); };
+      ["scroll", "resize"].forEach((ev) => window.addEventListener(ev, update, { passive: true }));
+      more.addEventListener("pointerover", update);
+      update();
+      requestAnimationFrame(loop);
+    });
+"""
+
+
+def more_panel(key, cards):
+    e = html.escape
+    out = ""
+    for c in cards:
+        desc = c["tag"] if key == "play" else (c.get("desc") or c["tag"])
+        inner = f'<span class="list-name">{e(c["name"])}</span><span class="list-desc">{e(desc)}</span>'
+        preview = f' data-preview="{c["img"]}"' if key == "play" and c.get("img") else ""
+        if c.get("href"):
+            out += f'                <li><a class="list-row" href="{c["href"]}"{preview}>{inner}<span class="list-end">{ARROW_RIGHT}</span></a></li>\n'
+        else:
+            out += f'                <li><div class="list-row">{inner}<span class="list-end">{e(c.get("soon", "Coming soon"))}</span></div></li>\n'
+    return f'              <ul class="list">\n{out}              </ul>\n'
+
+
+def explore_more():
+    e = html.escape
+    rows = ""
+    for key, page, title, tag in CATEGORIES:
+        if key == "work" and HOME_WORK:
+            continue
+        cards = cards_for(key)
+        rows += f"""        <div class="acc" id="{key}" data-cat="{key}">
+          <h3><button class="acc-btn" type="button" aria-expanded="false" aria-controls="{key}-panel">
+            <span class="acc-name"><span class="acc-dot" aria-hidden="true"></span>{e(title)}</span><span class="acc-tag">{e(tag)}</span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="acc-panel" id="{key}-panel" role="region" aria-label="{e(title)}" hidden>
+            <div class="acc-inner">
+{more_panel(key, cards)}{"" if key in COMING_SOON else f'              <p class="acc-all"><a href="{page}">See all {e(title)} →</a></p>' + chr(10)}            </div>
+          </div>
+        </div>
+"""
+    return f"""<section class="more" id="more" aria-label="Projects, Thought and Play">
+        <div class="more-inner">
+{rows}        </div>
+      </section>
+      """
+
+
+def build_home_work():
+    path = os.path.join(ROOT, "index.html")
+    s = open(path).read()
+    a, b = "<!-- home-work:start", "<!-- home-work:end -->"
+    i, j = s.index(a), s.index(b)
+    work, css, js = "", MORE_CSS, MORE_JS
+    if HOME_WORK:
+        cards = cards_for("work")
+        rail = "".join(f'          <a class="rail-link" href="#case-{c["id"]}">{html.escape(c["name"])}</a>\n' for c in cards)
+        css = (css_between("/* ── showcase", "/* ── Thought")
+               + "    .home-work { background: var(--cat); color: var(--on-cat); text-transform: none; }   /* the home page body is lowercase */\n"
+               + "    .home-work .showcase-head { min-height: 0; padding-top: clamp(96px, 14vh, 160px); }\n"
+               + "    @media (max-width: 900px) { .rail { display: none; } }\n"
+               + "    @media (max-width: 760px) {\n"
+               + "      .home-work .showcase-head { padding: 72px 24px 0; }\n"
+               + "      .case { padding: 72px 24px; min-height: auto; }\n"
+               + "      .case-bg, .case-link { inset: -12px; }\n    }\n"
+               + "    @media (prefers-reduced-motion: reduce) {\n"
+               + "      .rail, .rail-dot, .case-bg, .case-arrow, .case-tag, .case-soon { transition: none; }\n    }\n"
+               + MORE_CSS)
+        js = SCRIPT[SCRIPT.index("    /* side rail"):SCRIPT.index("    /* back panel")] + MORE_JS
+        work = f"""<section class="home-work showcase" id="work" data-cat="work" aria-label="Selected Work">
+        <header class="showcase-head">
+          <h2 class="showcase-title">Selected Work</h2>
+        </header>
+        <nav class="rail" aria-label="Selected Work">
+          <div class="rail-list">
+{rail}          <span class="rail-dot" aria-hidden="true"></span>
+          </div>
+        </nav>
+{"".join(card(c) for c in cards)}      </section>
+      """
+    block = f"""<style>
+    {css}  </style>
+      {work}{explore_more()}<script>
+{js}      </script>
+      """
+    s = s[:i] + "<!-- home-work:start (generated by tools/build-category-pages.py) -->\n      " + block + s[j:]
+    open(path, "w").write(s)
+    print("wrote Selected Work + Explore more into index.html")
+
 if __name__ == "__main__":
     for key, page, title, _ in CATEGORIES:
         build(key, page, title)
     for page, (key, case_id) in PROJECT_PAGES.items():
         patch_project_page(page, key, case_id)
+    build_home_work()
