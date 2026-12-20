@@ -55,6 +55,10 @@
     .rail-link:focus-visible { outline: 2px solid var(--on-cat); outline-offset: 3px; }
     .rail-dot { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--on-cat); transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
 
+    /* Currently Building: its own colored section after the Selected Work cards */
+    .building-section { position: relative; background: var(--cat); color: var(--on-cat); text-transform: none; font-family: var(--grotesk); }
+    .building-section .showcase-head { min-height: 0; padding-top: clamp(96px, 14vh, 160px); }
+
     .case { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 96px clamp(24px, 7vw, 160px); }
     .case-card { position: relative; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
     .case-bg { position: absolute; inset: -24px; border-radius: 14px; background: color-mix(in srgb, var(--on-cat) 12%, transparent); opacity: 0; transition: opacity 0.3s ease; }
@@ -72,6 +76,10 @@
     .case-card.is-live:hover .case-arrow, .case-card.is-live:has(.case-link:focus-visible) .case-arrow { opacity: 1; transform: none; }
     .case-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--on-cat) 10%, transparent); }
     .case-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* app screens, already framed as iPhones (card_phones in tools/build-case-studies.py) */
+    .case-media .phones { display: flex; align-items: center; justify-content: center; gap: 1%; height: 100%; padding: 4% 0 2%; }
+    .case-media .phone { height: 100%; flex: none; }
+    .case-media .phone img { display: block; width: auto; height: 100%; object-fit: contain; }
     .case-media-placeholder, .case-media-text { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; border-radius: 6px; }
     .case-media-placeholder { border: 1.5px dashed color-mix(in srgb, var(--on-cat) 45%, transparent); font-size: 15px; opacity: 0.85; }
     .case-media-text { font-size: clamp(24px, 3vw, 44px); font-weight: 700; letter-spacing: -0.03em; }
@@ -199,7 +207,6 @@
       <h2 class="writing-title">Projects</h2>
       <div>
         <ol class="writing-list">
-          <li><div class="writing-row"><span class="writing-name">Sync</span><span class="writing-desc">Building for friendship</span><span class="writing-end">Coming soon</span></div></li>
           <li><div class="writing-row"><span class="writing-name">Accord</span><span class="writing-desc">Building consensus-reaching platform for PMs</span><span class="writing-end">Coming soon</span></div></li>
           <li><div class="writing-row"><span class="writing-name">Vouch (Log)</span><span class="writing-desc">Brand strategy for Log/Vouch.</span><span class="writing-end">Coming soon</span></div></li>
           <li><div class="writing-row"><span class="writing-name">Sourmilk</span><span class="writing-desc">Growth (SEO/GEO) for a yogurt brand</span><span class="writing-end">Coming soon</span></div></li>
@@ -212,11 +219,11 @@
   <div class="reveal-spacer"></div>
 
   <script>
-    /* side rail: shows while the cards are on screen; the dot follows the one nearest the middle */
-    (function () {
-      const showcase = document.querySelector(".showcase");
-      if (!showcase) return;   // Thought has no cards / rail
+    /* side rail: shows while the cards are on screen; the dot follows the one nearest the middle
+       (one rail per section: Selected Work, and Currently Building after it) */
+    document.querySelectorAll(".showcase").forEach(function (showcase) {
       const rail = showcase.querySelector(".rail");
+      if (!rail) return;   // Thought has no cards / rail
       const links = [...rail.querySelectorAll(".rail-link")];
       const dot = rail.querySelector(".rail-dot");
       const cases = [...showcase.querySelectorAll(".case")];
@@ -243,7 +250,7 @@
       window.addEventListener("scroll", queue, { passive: true });
       window.addEventListener("resize", queue);
       update();
-    })();
+    });
 
     /* back panel: hovering a category fills it with that color (same as the home page) */
     (function () {

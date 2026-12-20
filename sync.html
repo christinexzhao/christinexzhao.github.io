@@ -3,7 +3,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christine Z — Sync</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,51 +13,74 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5fade43f">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5fade43f">
   <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="case-study.css?v=d0f82713">
   <style>
     body { margin: 0; background: #FAFAF8; display: flex; flex-direction: column; min-height: 100vh; }
     body > .site-footer { margin-top: auto; }
     @view-transition { navigation: auto; }
   </style>
 </head>
-<body data-page="projects">
+<body data-page="work">
   <nav class="top-nav" aria-label="main">
-    <a data-cat="work" href="selected-work.html">Work</a>
-    <a data-cat="projects" href="projects.html" class="active" aria-current="page">Projects</a>
+    <a data-cat="work" href="selected-work.html" class="active" aria-current="page">Work</a>
+    <a data-cat="projects" href="projects.html">Projects</a>
     <a data-cat="thought" href="thought.html">Thought</a>
     <a data-cat="play" href="play.html">Play</a>
   </nav>
   <a class="corner-link" href="index.html">Home</a>
 
-  <main class="cs" data-cat="projects">
+  <main class="cs" data-cat="work">
     <div class="cs-layout">
       <nav class="cs-rail" aria-label="Sections">
         <div class="cs-rail-list">
           <a class="cs-rail-link" href="#overview">Overview</a>
-          <a class="cs-rail-link" href="#s1">Why</a>
-          <a class="cs-rail-link" href="#s2">Requirements</a>
-          <a class="cs-rail-link" href="#s3">Design</a>
-          <a class="cs-rail-link" href="#s4">Build</a>
-          <a class="cs-rail-link" href="#s5">Status</a>
+          <a class="cs-rail-link" href="#s1">Where it&#x27;s at</a>
           <span class="cs-rail-dot" aria-hidden="true"></span>
         </div>
       </nav>
       <div class="cs-body">
     <header class="cs-hero" id="overview">
       <p class="cs-name">Sync</p>
-      <h1 class="cs-title"><mark class="todo">[PLACEHOLDER: Sync title]</mark></h1>
-      <p class="cs-lede">A social catch-up app I'm building now. <mark class="todo">[PLACEHOLDER: one-line problem statement]</mark></p>
-      <dl class="cs-meta"><div><dt>Role</dt><dd>Solo: product, design, and engineering <mark class="todo todo--verify">[VERIFY: solo?]</mark></dd></div><div><dt>Timeline</dt><dd><mark class="todo">[PLACEHOLDER: dates]</mark></dd></div><div><dt>Stack</dt><dd><mark class="todo">[PLACEHOLDER: technology stack]</mark></dd></div><div><dt>Skills</dt><dd>App development, product design</dd></div></dl>
-      <div class="cs-hero-media"><div class="cs-media-placeholder"><mark class="todo">[PLACEHOLDER: working app screenshot or screen recording]</mark></div></div>
+      <h1 class="cs-title">Never ask “when are you free?” again.</h1>
+      <p class="cs-lede">Sync knows who, what, when, and where. It finds a time you and a friend are both free and suggests a plan. One tap sends the invite.</p>
+      <dl class="cs-meta"><div><dt>Status</dt><dd>Working prototype</dd></div><div><dt>Stack</dt><dd>React Native, Expo, Supabase</dd></div><div><dt>Skills</dt><dd>App development, product design</dd></div></dl>
+      <div class="cs-hero-media pg" role="group" aria-roledescription="gallery" aria-label="App screens">
+        <button type="button" class="pg-stage" aria-label="Next screen"><div class="pg-shot is-on"><img src="images/sync/1-welcome.webp" alt="Welcome screen: friends as colored bubbles in circles around you" loading="lazy"></div><div class="pg-shot" aria-hidden="true"><img src="images/sync/2-find-the-time.webp" alt="Two calendars side by side with a shared free slot highlighted" loading="lazy"></div><div class="pg-shot" aria-hidden="true"><img src="images/sync/3-calendar-private.webp" alt="An event on your phone shows up to friends only as Busy" loading="lazy"></div><div class="pg-shot" aria-hidden="true"><img src="images/sync/4-bring-friends.webp" alt="Adding friends to your circles" loading="lazy"></div><div class="pg-shot" aria-hidden="true"><img src="images/sync/5-say-yes.webp" alt="A suggested lunch with a friend, ready to send" loading="lazy"></div></button>
+        <div class="pg-side">
+          <ol class="pg-steps"><li><button type="button" class="pg-step" data-i="0" aria-current="true"><span class="pg-num">01</span>Never lose touch</button></li><li><button type="button" class="pg-step" data-i="1"><span class="pg-num">02</span>We find the time</button></li><li><button type="button" class="pg-step" data-i="2"><span class="pg-num">03</span>Your calendar stays private</button></li><li><button type="button" class="pg-step" data-i="3"><span class="pg-num">04</span>Bring your friends</button></li><li><button type="button" class="pg-step" data-i="4"><span class="pg-num">05</span>Then just say yes</button></li></ol>
+          <div class="pg-controls">
+            <button type="button" class="pg-prev" aria-label="Previous screen">←</button>
+            <span class="pg-count" aria-live="polite">1 / 5</span>
+            <button type="button" class="pg-next" aria-label="Next screen">→</button>
+          </div>
+        </div>
+      </div>
+      <script>
+      document.querySelectorAll(".pg").forEach((g) => {
+        const shots = [...g.querySelectorAll(".pg-shot")], steps = [...g.querySelectorAll(".pg-step")];
+        const count = g.querySelector(".pg-count");
+        let cur = 0;
+        const show = (i) => {
+          cur = (i + shots.length) % shots.length;
+          shots.forEach((s, k) => { s.classList.toggle("is-on", k === cur); s.toggleAttribute("aria-hidden", k !== cur); });
+          steps.forEach((b, k) => b.toggleAttribute("aria-current", k === cur));
+          count.textContent = (cur + 1) + " / " + shots.length;
+        };
+        steps.forEach((b, k) => b.addEventListener("click", () => show(k)));
+        g.querySelector(".pg-prev").addEventListener("click", () => show(cur - 1));
+        g.querySelector(".pg-next").addEventListener("click", () => show(cur + 1));
+        g.querySelector(".pg-stage").addEventListener("click", () => show(cur + 1));
+        g.addEventListener("keydown", (ev) => {
+          if (ev.key === "ArrowRight") { show(cur + 1); ev.preventDefault(); }
+          if (ev.key === "ArrowLeft") { show(cur - 1); ev.preventDefault(); }
+        });
+      });
+      </script>
     </header>
-    <section class="cs-section" id="s1"><h2 class="cs-heading">Why</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: motivation, the problem, and who it's for]</mark></p><p><mark class="todo">[PLACEHOLDER: research or personal observations behind it]</mark></p></div></section>
-    <section class="cs-section" id="s2"><h2 class="cs-heading">Requirements</h2><div class="cs-table-wrap"><table class="cs-table"><thead><tr><th scope=col>User need</th><th scope=col>Product requirement</th><th scope=col>Engineering consideration</th></tr></thead><tbody><tr><td><mark class="todo">[PLACEHOLDER: need]</mark></td><td><mark class="todo">[PLACEHOLDER: requirement]</mark></td><td><mark class="todo">[PLACEHOLDER: consideration]</mark></td></tr><tr><td><mark class="todo">[PLACEHOLDER: need]</mark></td><td><mark class="todo">[PLACEHOLDER: requirement]</mark></td><td><mark class="todo">[PLACEHOLDER: consideration]</mark></td></tr></tbody></table></div></section>
-    <section class="cs-section" id="s3"><h2 class="cs-heading">Design</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: UX and interaction design, with annotated flows]</mark></p></div></section>
-    <section class="cs-section" id="s4"><h2 class="cs-heading">Build</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: architecture, constraints, trade-offs, debugging]</mark></p></div></section>
-    <section class="cs-section" id="s5"><h2 class="cs-heading">Status</h2><div class="cs-prose"><p><mark class="todo">[PLACEHOLDER: testing so far, current status, next steps]</mark></p></div></section>
+    <section class="cs-section" id="s1"><h2 class="cs-heading">Where it's at</h2><div class="cs-prose"></div><ol class="cs-timeline"><li class="cs-tl-step is-now" aria-current="step"><span class="cs-tl-dot" aria-hidden="true"></span><p class="cs-tl-when">Now</p><h3 class="cs-tl-name">Working prototype</h3><p class="cs-tl-body">The core app works end to end, from onboarding to sending an invite, and is covered by 53 automated tests.</p></li><li class="cs-tl-step is-next"><span class="cs-tl-dot" aria-hidden="true"></span><p class="cs-tl-when">Next</p><h3 class="cs-tl-name">TestFlight beta</h3><p class="cs-tl-body">Polishing the design and getting it into testers' hands.</p></li><li class="cs-tl-step is-next"><span class="cs-tl-dot" aria-hidden="true"></span><p class="cs-tl-when">Then</p><h3 class="cs-tl-name">App Store launch</h3><p class="cs-tl-body">A public release on the App Store.</p></li></ol></section>
     <nav class="cs-next" aria-label="More projects">
       
-      <a class="cs-back" href="projects.html#case-sync" style="padding:28px 0 0">← All Projects</a>
+      <a class="cs-back" href="index.html#case-sync" style="padding:28px 0 0">← All Selected Work</a>
     </nav>
       </div>
     </div>

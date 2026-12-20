@@ -78,10 +78,41 @@ def case_study_cards(category="work"):
     for i, p in enumerate(cs.PROJECTS):
         if p.get("category", "work") != category or p.get("hidden"):
             continue
-        cards.append(dict(id=p["id"], name=p["name"], tag=p.get("subtitle") or p["title"], href=p["page"],
-                          img=cs.web_src(p["card_img"]) if p.get("card_img") else None, desc=None, disciplines=p["disciplines"],
+        # soon=…: not linked yet, that text shows on hover. No card image yet: the name in large type instead.
+        cards.append(dict(id=p["id"], name=p["name"], tag=p.get("subtitle") or p["title"],
+                          href=None if p.get("soon") else p["page"], soon=p.get("soon"),
+                          img=cs.web_src(p["card_img"]) if p.get("card_img") else None,
+                          media_text=None if p.get("card_img") else p["name"], desc=None, disciplines=p["disciplines"],
+                          phones=cs.phone_frames(p["card_phones"]) if p.get("card_phones") else None,
                           metrics=p.get("card_metrics", [])))
     return cards
+
+
+# "Currently Building": cards for case studies with category="building" in tools/build-case-studies.py,
+# in a section of its own right after the Selected Work cards (home page and selected-work.html).
+# It takes the pink of BUILDING_COLOR's category (see the colors at the top of theme.css).
+BUILDING_TITLE = "Currently Building"
+BUILDING_COLOR = "projects"
+
+
+def building_section():
+    """the Currently Building section; empty when nothing is in that category"""
+    cards = case_study_cards("building")
+    if not cards:
+        return ""
+    e = html.escape
+    rail = "".join(f'          <a class="rail-link" href="#case-{c["id"]}">{e(c["name"])}</a>\n' for c in cards)
+    return (f'      <section class="building-section showcase" id="building" data-cat="{BUILDING_COLOR}" aria-label="{e(BUILDING_TITLE)}">\n'
+            f'        <header class="showcase-head">\n'
+            f'          <h2 class="showcase-title">{e(BUILDING_TITLE)}</h2>\n'
+            f'        </header>\n'
+            f'        <nav class="rail" aria-label="{e(BUILDING_TITLE)}">\n'
+            f'          <div class="rail-list">\n{rail}'
+            f'          <span class="rail-dot" aria-hidden="true"></span>\n'
+            f'          </div>\n'
+            f'        </nav>\n'
+            + "".join(card(c) for c in cards)
+            + '      </section>\n')
 
 
 ARROW = ('<svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,'
@@ -114,7 +145,9 @@ def cat_list():
 def card(c):
     live = bool(c.get("href"))
     e = html.escape
-    if c.get("img"):
+    if c.get("phones"):
+        media = c["phones"]
+    elif c.get("img"):
         media = f'<img src="{c["img"]}" alt="{e(c["name"])}" loading="lazy">'
     elif c.get("media_text"):
         media = f'<span class="case-media-text">{e(c["media_text"])}</span>'
@@ -186,6 +219,10 @@ CSS = """
     .rail-link:focus-visible { outline: 2px solid var(--on-cat); outline-offset: 3px; }
     .rail-dot { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--on-cat); transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
 
+    /* Currently Building: its own colored section after the Selected Work cards */
+    .building-section { position: relative; background: var(--cat); color: var(--on-cat); text-transform: none; font-family: var(--grotesk); }
+    .building-section .showcase-head { min-height: 0; padding-top: clamp(96px, 14vh, 160px); }
+
     .case { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 96px clamp(24px, 7vw, 160px); }
     .case-card { position: relative; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
     .case-bg { position: absolute; inset: -24px; border-radius: 14px; background: color-mix(in srgb, var(--on-cat) 12%, transparent); opacity: 0; transition: opacity 0.3s ease; }
@@ -203,6 +240,10 @@ CSS = """
     .case-card.is-live:hover .case-arrow, .case-card.is-live:has(.case-link:focus-visible) .case-arrow { opacity: 1; transform: none; }
     .case-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--on-cat) 10%, transparent); }
     .case-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* app screens, already framed as iPhones (card_phones in tools/build-case-studies.py) */
+    .case-media .phones { display: flex; align-items: center; justify-content: center; gap: 1%; height: 100%; padding: 4% 0 2%; }
+    .case-media .phone { height: 100%; flex: none; }
+    .case-media .phone img { display: block; width: auto; height: 100%; object-fit: contain; }
     .case-media-placeholder, .case-media-text { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; border-radius: 6px; }
     .case-media-placeholder { border: 1.5px dashed color-mix(in srgb, var(--on-cat) 45%, transparent); font-size: 15px; opacity: 0.85; }
     .case-media-text { font-size: clamp(24px, 3vw, 44px); font-weight: 700; letter-spacing: -0.03em; }
@@ -281,11 +322,11 @@ CSS = """
 """
 
 SCRIPT = """
-    /* side rail: shows while the cards are on screen; the dot follows the one nearest the middle */
-    (function () {
-      const showcase = document.querySelector(".showcase");
-      if (!showcase) return;   // Thought has no cards / rail
+    /* side rail: shows while the cards are on screen; the dot follows the one nearest the middle
+       (one rail per section: Selected Work, and Currently Building after it) */
+    document.querySelectorAll(".showcase").forEach(function (showcase) {
       const rail = showcase.querySelector(".rail");
+      if (!rail) return;   // Thought has no cards / rail
       const links = [...rail.querySelectorAll(".rail-link")];
       const dot = rail.querySelector(".rail-dot");
       const cases = [...showcase.querySelectorAll(".case")];
@@ -312,7 +353,7 @@ SCRIPT = """
       window.addEventListener("scroll", queue, { passive: true });
       window.addEventListener("resize", queue);
       update();
-    })();
+    });
 
     /* back panel: hovering a category fills it with that color (same as the home page) */
     (function () {
@@ -451,7 +492,7 @@ def build(key, page, title):
         </div>
       </nav>
 {"".join(card(c) for c in cards)}    </div>
-"""
+{building_section() if key == "work" else ""}"""
     out = f"""<!DOCTYPE html>
 <!-- generated by tools/build-category-pages.py — edit the content there, then re-run it -->
 <html lang="en">
@@ -692,6 +733,7 @@ MORE_JS = """
     window.addEventListener("DOMContentLoaded", function () {
       const more = document.getElementById("more"), contact = document.getElementById("contact");
       const railDot = document.querySelector(".home-work .rail-dot"), rail = railDot && railDot.closest(".rail");
+      const bDot = document.querySelector(".building-section .rail-dot"), bRail = bDot && bDot.closest(".rail");   // Currently Building
       const period = document.querySelector(".touch-dot");
       if (!more) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -703,6 +745,7 @@ MORE_JS = """
       document.body.appendChild(dot);
       document.documentElement.classList.add("has-travel-dot");
       if (railDot) railDot.style.opacity = "0";
+      if (bDot) bDot.style.opacity = "0";
 
       const accs = [...more.querySelectorAll(".acc")];
       let hovered = null, lastAcc = accs[0], last = null;
@@ -724,6 +767,7 @@ MORE_JS = """
           lastAcc = acc;
           return [acc.querySelector(".acc-dot"), color(acc.dataset.cat)];
         }
+        if (bRail && bRail.classList.contains("is-on")) return [bDot, getComputedStyle(bRail).getPropertyValue("--on-cat").trim()];   // the pink section's text color
         if (rail && rail.classList.contains("is-on")) return [railDot, "#FFFFFF"];
         return [null, null];
       }
@@ -817,6 +861,8 @@ def build_home_work():
                + "    @media (prefers-reduced-motion: reduce) {\n"
                + "      .rail, .rail-dot, .case-bg, .case-arrow, .case-tag, .case-soon { transition: none; }\n    }\n"
                + MORE_CSS)
+        css = css.replace("      .home-work .showcase-head { padding: 72px 24px 0; }\n",
+                          "      .home-work .showcase-head, .building-section .showcase-head { padding: 72px 24px 0; }\n")
         js = SCRIPT[SCRIPT.index("    /* side rail"):SCRIPT.index("    /* back panel")] + MORE_JS
         work = f"""<section class="home-work showcase" id="work" data-cat="work" aria-label="Selected Work">
         <header class="showcase-head">
@@ -828,7 +874,7 @@ def build_home_work():
           </div>
         </nav>
 {"".join(card(c) for c in cards)}      </section>
-      """
+{building_section()}      """
     block = f"""<style>
     {css}  </style>
       {work}{explore_more()}<script>

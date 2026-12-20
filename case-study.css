@@ -39,6 +39,44 @@
 .cs-hero-media { margin-top: clamp(36px, 5vw, 64px); overflow: hidden; aspect-ratio: 16 / 9; background: #EDEDEA; }
 .cs-hero-media img { width: 100%; height: 100%; object-fit: cover; }
 
+/* clickable gallery of app screens (hero gallery=[…]): one phone at a time, the screen names beside it */
+.cs-hero-media.pg { aspect-ratio: auto; background: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(20px, 4vw, 56px); padding: clamp(24px, 4vw, 48px) clamp(20px, 5vw, 64px); }
+.pg-stage { display: grid; justify-items: center; background: none; border: 0; padding: 0; cursor: pointer; }
+.pg-shot { grid-area: 1 / 1; height: clamp(360px, 42vw, 540px); opacity: 0; transition: opacity 0.35s ease; }
+.pg-shot.is-on { opacity: 1; }
+.cs-hero-media .pg-shot img { display: block; width: auto; height: 100%; aspect-ratio: 1062 / 1830; object-fit: contain; }
+.pg-stage:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 4px; border-radius: 8px; }
+.pg-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--cs-line); }
+.pg-step { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 14px 0; background: none; border: 0;
+  border-bottom: 1px solid var(--cs-line); font: inherit; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; letter-spacing: -0.015em;
+  text-align: left; color: var(--cs-muted); cursor: pointer; transition: color 0.2s ease; }
+.pg-step:hover, .pg-step[aria-current] { color: var(--ink, #1A1A1A); }
+.pg-step[aria-current] .pg-num { color: var(--cs-accent); }
+.pg-num { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; }
+.pg-step:focus-visible, .pg-controls button:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+.pg-controls { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+.pg-controls button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--cs-line); background: #fff; font-size: 16px; cursor: pointer; }
+.pg-controls button:hover { border-color: currentColor; }
+.pg-count { font-size: 13px; color: var(--cs-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .cs-hero-media.pg { grid-template-columns: 1fr; }
+  .pg-shot { height: 420px; }
+  .pg-steps { display: none; }        /* phones: just the arrows and the count */
+  .pg-controls { justify-content: center; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-shot { transition: none; } }
+
+/* app screens, already framed as iPhones with transparent edges (hero phones=[…]), in a row across the hero */
+.cs-hero-media:has(.phones) { aspect-ratio: auto; }
+.phones { display: flex; align-items: center; justify-content: center; gap: 1%; padding: 4% 3% 2%; }
+.phone { flex: 1 1 0; min-width: 0; }
+.cs-hero-media .phone img { display: block; width: 100%; height: auto; aspect-ratio: 1062 / 1830; }   /* holds the space while it loads */
+@media (max-width: 760px) {   /* phones: scroll sideways through the screens */
+  .phones { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6% 6% 3%; gap: 2%; }
+  .phone { flex: 0 0 62%; scroll-snap-align: center; }
+}
+
 /* project metadata */
 .cs-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 22px 32px; margin-top: 32px; padding: 16px 0; border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line); }   /* one rule above, one below */
 .cs-meta dt { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cs-muted); }
@@ -104,6 +142,27 @@
 
 /* three connected areas (e.g. Discovery / Experience / Belonging), or concepts side by side */
 .cs-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px clamp(24px, 3vw, 44px); margin-top: 36px; }
+
+/* timeline: stages along a line, a dot for each; the current one is filled and ringed, later ones hollow */
+.cs-timeline { --tl-dot: 14px; list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); position: relative; }
+.cs-timeline::before { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--tl-dot) / 2 - 1px); height: 2px;
+  background: linear-gradient(to right, var(--cs-accent) 0 calc(100% / 3 * 0.5), var(--cs-line) 0); }
+.cs-tl-step { position: relative; padding-top: calc(var(--tl-dot) + 18px); }
+.cs-tl-dot { position: absolute; left: 0; top: 0; width: var(--tl-dot); height: var(--tl-dot); border-radius: 50%; background: var(--cs-bg, #FAFAF8); border: 2px solid var(--cs-line); box-sizing: border-box; }
+.cs-tl-step.is-done .cs-tl-dot { background: var(--cs-accent); border-color: var(--cs-accent); }
+.cs-tl-step.is-now .cs-tl-dot { background: var(--cs-accent); border-color: var(--cs-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--cs-accent) 20%, transparent); }
+.cs-tl-when { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-tl-step.is-now .cs-tl-when { color: var(--cs-accent); font-weight: 600; }
+.cs-tl-name { margin-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.cs-tl-step.is-next .cs-tl-name { color: color-mix(in srgb, currentColor 70%, transparent); }
+.cs-tl-body { margin-top: 8px; font-size: 15px; line-height: 1.55; color: #444; }
+@media (max-width: 760px) {   /* phones: a vertical timeline */
+  .cs-timeline { grid-auto-flow: row; gap: 28px; padding-left: calc(var(--tl-dot) + 18px); }
+  .cs-timeline::before { left: calc(var(--tl-dot) / 2 - 1px); right: auto; top: 4px; bottom: 4px; width: 2px; height: auto;
+    background: linear-gradient(to bottom, var(--cs-accent) 0 20%, var(--cs-line) 0); }
+  .cs-tl-step { padding-top: 0; }
+  .cs-tl-dot { left: calc(-1 * (var(--tl-dot) + 18px)); top: 2px; }
+}
 .cs-col h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; padding-top: 14px; border-top: 2px solid var(--cs-accent); }
 .cs-col p { margin-top: 10px; font-size: 16px; line-height: 1.6; }
 .cs-col img { margin-top: 14px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }

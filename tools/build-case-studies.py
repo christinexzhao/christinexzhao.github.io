@@ -647,74 +647,133 @@ PROJECTS = [
 
     dict(
         id="social-health", page="social-health.html", name="Social Health in Mobile Home Communities",
-        hidden=True,   # unlisted until the case study is written: no Selected Work card, no prev/next links
+        # hidden=True,   # unlisted until the case study is written: no Selected Work card, no prev/next links
+        # (shown for now while it's being filled in; put hidden=True back before publishing if it isn't finished)
         title="Designing for the social fabric of a neighborhood.",
+        subtitle="Making it safe to ask a neighbor for help.",
         disciplines=["Generative Research", "Social Impact", "Systems Design"],
-        card_img=None, card_metrics=[(P("number"), P("what it counts")), (P("number"), P("what it counts"))],
+        card_img="images/social%20health/flyers.jpg",
+        card_metrics=[("4", "residents interviewed, plus park staff"), ("2", "concepts tested, paper and digital")],
+        # Fran is named with her permission; other residents and contacts are named by role
         blocks=[
             ("hero", dict(
-                lede="How do residents of mobile home communities experience connection, relationships, and belonging? "
-                     "We set out to understand people on their own terms before deciding whether, or what, to design. "
-                     + VER("does this describe the project?"),
-                img=None, alt="", img_todo=P("hero image, only with residents' permission"),
-                meta=[("Role", P("your role")), ("Timeline", P("dates")),
-                      ("Course", "Design 264 " + VER("course name")),
-                      ("Community partner", P("partner organization")),
+                lede="We were asked to help a Bay Area trailer park cope with extreme heat. Residents showed us the real "
+                     "problem was power limits, and beneath that, handling them alone. So we designed ways to make it "
+                     "easy, and safe, to ask a neighbor for help.",
+                img="images/social%20health/flyers.jpg",
+                alt="A hand holding two printed prototypes: a yellow \u201cHow many amps?\u201d fridge guide and a blue "
+                    "\u201cCan you help?\u201d sign for asking neighbors for a hand",
+                meta=[("Team", "Christine Zhao, Elise Murphy, Emmet Kenney"),
+                      ("Course", "Design 264"),
+                      ("Methods", "Interviews, assumption testing, concept testing"),
                       ("Skills", "Generative research, social impact, systems design")])),
-            ("glance", dict(
-                items=[("The challenge", P("original brief")), ("What I did", P("your individual responsibilities")),
-                       ("What came out of it", P("actual deliverables"))], metrics=[])),
-            ("section", dict(label="Context",
-                             body=[P("original brief and community context"),
-                                   P("research questions and the assumptions you started with")])),
-            ("section", dict(label="Approach",
-                             body=["**Methods and recruitment:** " + P("how you met residents, how many, why these methods"),
-                                   "**Ethics and accessibility:** " + P("consent, privacy, trust-building, accessibility")],
-                             note="Participant privacy comes first: no identifying details or photos without permission.")),
-            ("quote", dict(text=P("an anonymized resident quote"), cite="Resident " + P("anonymized"))),
+            ("section", dict(label="Context", body=[
+                "The brief: *how might we improve cooling center access for trailer park residents during extreme heat?*",
+                "We spent time at a mobile home park and interviewed four residents, the park managers and a community "
+                "contact. One of them, Fran, has lived there for 31 years. She came because it was the cheapest way for "
+                "a single person to live in the Bay Area, and she learned everything about her trailer from a friend she "
+                "met in the park."])),
+            ("quote", dict(
+                text="We used to have a lot of families and more of a community atmosphere. But now\u2026 they're pretty "
+                     "much to themselves. So it's not really, you know, a community.",
+                cite="Fran, 31 years at the park")),
+            ("table", dict(label="Assumptions, tested",
+                           cols=["We assumed", "What we found"],
+                           rows=[["Trailer park residents are one group with the same needs.",
+                                  "Every resident's experience was different, even between neighbors."],
+                                 ["People who live in trailer parks are poor and isolated.",
+                                  "Nearly everyone had AC at home and in their cars, plus phones and solid digital access."],
+                                 ["They want our help, with heat.",
+                                  "People were wary of us at first, and able to help themselves. The bigger issue was the culture."]])),
             ("insights", dict(label="Insights", items=[
-                dict(title=P("insight 1"), evidence=P("resident story or observation"), insight=P("why it happens"),
-                     implication=P("what it means"), opportunity=P("opportunity")),
-                dict(title=P("insight 2"), evidence=P("evidence"), insight=P("behavioral insight"),
-                     implication=P("implication"), opportunity=P("opportunity")),
+                dict(title="Power limits, not heat",
+                     evidence="Fran: \u201cThe air conditioner draws 15 amps\u2026 which means I can't turn on the microwave "
+                              "oven or the system will shut down.\u201d",
+                     insight="Older hookups carry about 30 amps. On hot days, the AC alone uses half of it.",
+                     implication="Anyone who doesn't know the limit trips the breaker. The fixes are simple, but only "
+                                 "if someone has taught you.",
+                     opportunity="Make power limits easy to understand at a glance."),
+                dict(title="Know-how lives in people",
+                     evidence="Fran learned her trailer from a friend she met in the park. Others ask the park office. "
+                              "\u201cMore often than not they'll come and ask me: I have no power, what happened?\u201d",
+                     insight="Help flows through relationships, and the park has fewer of them than it used to. "
+                             "Stigma makes people slow to ask.",
+                     implication="People who aren't connected deal with problems alone.",
+                     opportunity="Help neighbors see who knows what, and make asking feel normal."),
             ])),
-            ("columns", dict(label="Synthesis",
-                             intro=["Social health across four levels."],
-                             items=[("Individual", P("finding")), ("Interpersonal", P("finding")),
-                                    ("Community", P("finding")), ("Systemic", P("finding"))])),
-            ("section", dict(label="Outcome",
-                             body=[P("opportunities identified and what you actually delivered"),
-                                   P("community or stakeholder feedback")])),
-            ("section", dict(label="Reflection",
-                             body=[P("limitations, unresolved questions, what you'd do next")])),
+            ("section", dict(label="Reframe", body=[
+                "We moved from cooling centers to community: *how might we use knowledge as a tool to bring trailer park "
+                "residents together, and help them live more efficiently?*",
+                "What if people knew what their neighbors could help with, and trusted each other enough to ask? Trust "
+                "inside one park could spread between parks, and eventually between people who live in trailer parks "
+                "and people who don't."])),
+            ("section", dict(label="Two concepts", body=[
+                "**Pen and paper:** a \u201cHow many amps?\u201d guide for the fridge, plus two signs: "
+                "\u201cCan you help?\u201d to ask for a hand, and \u201cCome knock!\u201d to offer one.",
+                "**Digital:** an app with a neighbor directory by skill, park info, a power check that adds up "
+                "appliances on a circuit, and messaging.",
+                "Both are free and use plain language, with support for other languages."])),
+            ("figure", dict(img="images/social%20health/paper-prototypes.jpg",
+                            alt="Paper prototypes: the How many amps? guide, the Can you help? sign and the Come knock! sign",
+                            caption="Pen and paper: a power guide for the fridge, and signs to ask for or offer help")),
+            ("figure", dict(img="images/social%20health/digital-prototype.jpg",
+                            alt="Digital prototype screens: Neighbors, Park Info, Power check and Messages",
+                            caption="Digital: neighbors, park info, power check and messages")),
+            ("section", dict(label="Testing and iteration", body=[
+                "We tested both concepts with the park managers, a community contact and a resident.",
+                ("ul", ["People overwhelmingly preferred digital over paper.",
+                        "Connection mattered in residential parks, more than energy alone.",
+                        "Anonymity might matter to some residents."]),
+                "So we dropped the paper version and designed for lighter-weight connection: a simple profile, "
+                "the option to connect with nearby neighbors and keep them, and opt-in reporting to the county "
+                "public health department.",
+                "**Next test:** residents use it for a week. It's working if there are fewer power cutoffs, faster help "
+                "after an outage, and more neighbors checking on neighbors."])),
+            ("section", dict(label="Reflection", body=[
+                "Design can't upgrade the wiring, it needs buy-in from management and residents, and not everyone wants "
+                "to be connected. We also had to unlearn seeing ourselves as the ones coming to help.",
+                "What we're really designing toward is a place where it's safe to ask for help, from a neighbor or from "
+                "public health, and where community itself is the intervention."])),
         ]),
 
     dict(
-        id="sync", page="sync.html", name="Sync", category="projects",   # listed on Projects, not Selected Work
-        title=P("Sync title"),
-        subtitle="Building for friendship",
+        # category="building": a card under "Currently Building", right after the Selected Work cards.
+        # soon=…: the card isn't clickable yet and shows this text on hover; delete it to link the card to the page.
+        id="sync", page="sync.html", name="Sync", category="building",
+        title="Never ask \u201cwhen are you free?\u201d again.",
+        subtitle="Never ask \u201cwhen are you free?\u201d again.",
         disciplines=["App Development", "Product Design"],
-        card_img=None, card_metrics=[], soon="In progress",
+        # app screens already framed as iPhones (simulator toolbar cropped off; originals in images/sync/originals).
+        # card_phones: side by side on the card. gallery: clickable, one screen at a time, (src, caption, alt).
+        # Kept to the simplest ideas on purpose: no feature mechanics, for IP reasons.
+        card_img=None, card_metrics=[],
+        card_phones=[("images/sync/2-find-the-time.webp", "Sync lining up two calendars to find a free slot"),
+                     ("images/sync/1-welcome.webp", "Sync's welcome screen: friends as bubbles in circles around you"),
+                     ("images/sync/5-say-yes.webp", "A suggested lunch with Sam, ready to send")],
         blocks=[
             ("hero", dict(
-                lede="A social catch-up app I'm building now. " + P("one-line problem statement"),
-                img=None, alt="", img_todo=P("working app screenshot or screen recording"),
-                meta=[("Role", "Solo: product, design, and engineering " + VER("solo?")),
-                      ("Timeline", P("dates")), ("Stack", P("technology stack")),
+                gallery=[("images/sync/1-welcome.webp", "Never lose touch",
+                          "Welcome screen: friends as colored bubbles in circles around you"),
+                         ("images/sync/2-find-the-time.webp", "We find the time",
+                          "Two calendars side by side with a shared free slot highlighted"),
+                         ("images/sync/3-calendar-private.webp", "Your calendar stays private",
+                          "An event on your phone shows up to friends only as Busy"),
+                         ("images/sync/4-bring-friends.webp", "Bring your friends",
+                          "Adding friends to your circles"),
+                         ("images/sync/5-say-yes.webp", "Then just say yes",
+                          "A suggested lunch with a friend, ready to send")],
+                lede="Sync knows who, what, when, and where. It finds a time you and a friend are both free and "
+                     "suggests a plan. One tap sends the invite.",
+                meta=[("Status", "Working prototype"),
+                      ("Stack", "React Native, Expo, Supabase"),
                       ("Skills", "App development, product design")])),
-            ("section", dict(label="Why",
-                             body=[P("motivation, the problem, and who it's for"),
-                                   P("research or personal observations behind it")])),
-            ("table", dict(label="Requirements",
-                           cols=["User need", "Product requirement", "Engineering consideration"],
-                           rows=[[P("need"), P("requirement"), P("consideration")],
-                                 [P("need"), P("requirement"), P("consideration")]])),
-            ("section", dict(label="Design",
-                             body=[P("UX and interaction design, with annotated flows")])),
-            ("section", dict(label="Build",
-                             body=[P("architecture, constraints, trade-offs, debugging")])),
-            ("section", dict(label="Status",
-                             body=[P("testing so far, current status, next steps")])),
+            # timeline: (when, stage, what it means, state); state is "done", "now" or "next"
+            ("timeline", dict(label="Where it's at", items=[
+                ("Now", "Working prototype", "The core app works end to end, from onboarding to sending an invite, "
+                                             "and is covered by 53 automated tests.", "now"),
+                ("Next", "TestFlight beta", "Polishing the design and getting it into testers' hands.", "next"),
+                ("Then", "App Store launch", "A public release on the App Store.", "next"),
+            ])),
         ]),
 ]
 
@@ -933,6 +992,53 @@ def video_tag(src, alt):
             f'{srcs}</video>')
 
 
+def phone_frames(items):
+    """app screenshots, each in an iPhone frame, side by side: items = [(src, alt), …]"""
+    return '<div class="phones">' + "".join(f'<div class="phone">{img_tag(src, alt)}</div>' for src, alt in items) + "</div>"
+
+
+def phone_gallery(items):
+    """clickable gallery of app screens, one at a time: items = [(src, caption, alt), …]"""
+    e = html.escape
+    n = len(items)
+    shots = "".join(f'<div class="pg-shot{" is-on" if i == 0 else ""}"{"" if i == 0 else " aria-hidden=\"true\""}>'
+                    f'{img_tag(src, alt)}</div>' for i, (src, cap, alt) in enumerate(items))
+    steps = "".join(f'<li><button type="button" class="pg-step" data-i="{i}"{" aria-current=\"true\"" if i == 0 else ""}>'
+                    f'<span class="pg-num">{i + 1:02d}</span>{e(cap)}</button></li>' for i, (src, cap, alt) in enumerate(items))
+    return f'''<div class="cs-hero-media pg" role="group" aria-roledescription="gallery" aria-label="App screens">
+        <button type="button" class="pg-stage" aria-label="Next screen">{shots}</button>
+        <div class="pg-side">
+          <ol class="pg-steps">{steps}</ol>
+          <div class="pg-controls">
+            <button type="button" class="pg-prev" aria-label="Previous screen">\u2190</button>
+            <span class="pg-count" aria-live="polite">1 / {n}</span>
+            <button type="button" class="pg-next" aria-label="Next screen">\u2192</button>
+          </div>
+        </div>
+      </div>
+      <script>
+      document.querySelectorAll(".pg").forEach((g) => {{
+        const shots = [...g.querySelectorAll(".pg-shot")], steps = [...g.querySelectorAll(".pg-step")];
+        const count = g.querySelector(".pg-count");
+        let cur = 0;
+        const show = (i) => {{
+          cur = (i + shots.length) % shots.length;
+          shots.forEach((s, k) => {{ s.classList.toggle("is-on", k === cur); s.toggleAttribute("aria-hidden", k !== cur); }});
+          steps.forEach((b, k) => b.toggleAttribute("aria-current", k === cur));
+          count.textContent = (cur + 1) + " / " + shots.length;
+        }};
+        steps.forEach((b, k) => b.addEventListener("click", () => show(k)));
+        g.querySelector(".pg-prev").addEventListener("click", () => show(cur - 1));
+        g.querySelector(".pg-next").addEventListener("click", () => show(cur + 1));
+        g.querySelector(".pg-stage").addEventListener("click", () => show(cur + 1));
+        g.addEventListener("keydown", (ev) => {{
+          if (ev.key === "ArrowRight") {{ show(cur + 1); ev.preventDefault(); }}
+          if (ev.key === "ArrowLeft") {{ show(cur - 1); ev.preventDefault(); }}
+        }});
+      }});
+      </script>'''
+
+
 def media(src, alt, todo):
     if src and src.lower().endswith((".webm", ".mp4")):
         return video_tag(src, alt)
@@ -941,6 +1047,12 @@ def media(src, alt, todo):
 
 def figcap(c):
     return f"<figcaption>{inline(c)}</figcaption>" if c else ""
+
+
+def css_version():
+    """short hash of case-study.css, so browsers fetch the new stylesheet whenever it changes"""
+    import hashlib
+    return hashlib.md5(open(os.path.join(ROOT, "case-study.css"), "rb").read()).hexdigest()[:8]
 
 
 def render(project, nxt, index):
@@ -956,7 +1068,9 @@ def render(project, nxt, index):
       <h1 class="cs-title">{inline(project["title"])}</h1>
       <p class="cs-lede">{inline(d["lede"])}</p>
       <dl class="cs-meta">{meta}</dl>
-      <div class="cs-hero-media">{media(d.get("img"), d.get("alt", ""), d.get("img_todo", ""))}</div>
+      {phone_gallery(d["gallery"]) if d.get("gallery") else
+       f'<div class="cs-hero-media">{phone_frames(d["phones"])}</div>' if d.get("phones") else
+       f'<div class="cs-hero-media">{media(d.get("img"), d.get("alt", ""), d.get("img_todo", ""))}</div>' if d.get("img") or d.get("img_todo") else ""}
     </header>''')
         elif kind == "glance":
             items = "".join(f"<div><h2>{e(k)}</h2><p>{inline(v)}</p></div>" for k, v in d["items"])
@@ -1105,6 +1219,14 @@ def render(project, nxt, index):
                          f'{img_tag(img[0], name) if img else ""}</div>')
             parts.append(f'\n    <section class="cs-section">{head(n, d)}{prose(d.get("intro", []))}'
                          f'<div class="cs-columns">{cols}</div></section>')
+        elif kind == "timeline":      # stages on a line: done / now / next
+            n += 1
+            steps = "".join(f'<li class="cs-tl-step is-{state}"{" aria-current=\"step\"" if state == "now" else ""}>'
+                            f'<span class="cs-tl-dot" aria-hidden="true"></span>'
+                            f'<p class="cs-tl-when">{inline(when)}</p><h3 class="cs-tl-name">{inline(name)}</h3>'
+                            f'<p class="cs-tl-body">{inline(body)}</p></li>' for when, name, body, state in d["items"])
+            parts.append(f'\n    <section class="cs-section">{head(n, d)}{prose(d.get("intro", []))}'
+                         f'<ol class="cs-timeline">{steps}</ol></section>')
         elif kind == "table":
             n += 1
             th = "".join(f"<th scope=col>{e(c)}</th>" for c in d["cols"])
@@ -1164,6 +1286,7 @@ def render(project, nxt, index):
     cat = project.get("category", "work")
     group = [pr for pr in PROJECTS if pr.get("category", "work") == cat and not pr.get("hidden")]   # prev/next stay within the category
     back_page, back_label = {"work": ("index.html", "All Selected Work"),   # Selected Work lives on the home page
+                             "building": ("index.html", "All Selected Work"),   # Currently Building sits under it
                              "projects": ("projects.html", "All Projects")}[cat]
     pair = ""
     if len(group) > 1 and project in group:
@@ -1178,17 +1301,18 @@ def render(project, nxt, index):
       <a class="cs-back" href="{back_page}#case-{project["id"]}" style="{back_style}">\u2190 {back_label}</a>
     </nav>''')
 
+    color_cat = {"building": "work"}.get(cat, cat)   # Currently Building takes Selected Work's color and menu item
     nav = "".join(
-        f'    <a data-cat="{k}" href="{pg}"' + (' class="active" aria-current="page"' if k == cat else "") + f'>{t}</a>\n'
+        f'    <a data-cat="{k}" href="{pg}"' + (' class="active" aria-current="page"' if k == color_cat else "") + f'>{t}</a>\n'
         for k, pg, t in [("work", "selected-work.html", "Work"), ("projects", "projects.html", "Projects"),
                          ("thought", "thought.html", "Thought"), ("play", "play.html", "Play")])
     rail_links = '          <a class="cs-rail-link" href="#overview">Overview</a>\n' + "".join(
         f'          <a class="cs-rail-link" href="#s{k}">{html.escape(lab)}</a>\n' for k, lab in rail)
     footer = re.search(r'<footer class="site-footer">.*?</footer>', open(os.path.join(ROOT, "work.html")).read(), re.S).group(0)
     title_txt = re.sub(r"\[(PLACEHOLDER|VERIFY): [^\]]+\]", "", project["name"]).strip()
-    # unfinished pages (hidden, or on Projects while it's "Coming soon") stay out of search results
+    # unfinished pages (hidden, on Projects while it's "Coming soon", or a card that isn't linked yet) stay out of search results
     robots = ('  <meta name="robots" content="noindex">\n'
-              if project.get("hidden") or project.get("category", "work") == "projects" else "")
+              if project.get("hidden") or project.get("soon") or project.get("category", "work") == "projects" else "")
     return f"""<!DOCTYPE html>
 <!-- generated by tools/build-case-studies.py — edit the content there, then re-run it -->
 <html lang="en">
@@ -1204,19 +1328,19 @@ def render(project, nxt, index):
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v={V}">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v={V}">
   <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="case-study.css?v={css_version()}">
   <style>
     body {{ margin: 0; background: #FAFAF8; display: flex; flex-direction: column; min-height: 100vh; }}
     body > .site-footer {{ margin-top: auto; }}
     @view-transition {{ navigation: auto; }}
   </style>
 </head>
-<body data-page="{cat}">
+<body data-page="{color_cat}">
   <nav class="top-nav" aria-label="main">
 {nav}  </nav>
   <a class="corner-link" href="index.html">Home</a>
 
-  <main class="cs" data-cat="{cat}">
+  <main class="cs" data-cat="{color_cat}">
     <div class="cs-layout">
       <nav class="cs-rail" aria-label="Sections">
         <div class="cs-rail-list">
