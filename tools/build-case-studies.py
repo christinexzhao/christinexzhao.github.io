@@ -620,7 +620,27 @@ PROJECTS = [
                       "and subscribers.\u201d"])),
             ("section", dict(
                 label="Feedback",
-                body=["Coming soon."])),
+                body=["After presenting Ladder, we collected 20 written critique sheets. Praise centered on two things: "
+                      "the ladder framing (7 of 20) and the social insight underneath it.",
+                      ("h3", "What resonated"),
+                      ("quotes", ["I think the insight is incredible, noticing the gap of how people want to read the "
+                                  "news, and not actually reading them.",
+                                  "Love the insight centers on isolation \u2014 this doesn\u2019t just help people engage "
+                                  "in journalism, it solves loneliness + connection.",
+                                  "Ladder framing is interesting & great for storytelling & showing the purpose of each "
+                                  "feature.",
+                                  "I like that you make news reading feel genuinely social and get people to not only "
+                                  "read, but actually engage with the news [\u2026] You\u2019re starting valuable "
+                                  "discussions about the news.",
+                                  "I love the rung structure, makes the stakes + the path out of it super clear.",
+                                  "I would be compelled to read what my friends read."]),
+                      ("h3", "What I'd explore next"),
+                      "**Is this just social media?** The most common question (5 of 20) was how Ladder stays different "
+                      "from a feed. I'd test whether keeping circles small and centering the article itself, not posts "
+                      "about it, keeps reading the point.",
+                      "**Privacy and circles.** Four sheets asked about anonymity and belonging to more than one circle. "
+                      "I'd explore what readers are comfortable having friends see, and how to separate family, friends "
+                      "and coworkers."])),
             ("section", dict(
                 label="Reflection",
                 body=["In this deep, end-to-end user research project, the most important skill I learned was extracting "
