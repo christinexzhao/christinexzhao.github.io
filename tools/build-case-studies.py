@@ -1491,3 +1491,4 @@ if __name__ == "__main__":
         print(f"wrote {p['page']}")
     for page, items in todos().items():
         print(f"  {page}: {sum(k == 'PLACEHOLDER' for k, _ in items)} placeholders, {sum(k == 'VERIFY' for k, _ in items)} to verify")
+    import runpy; runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clean-urls.py"), run_name="__main__")   # drop .html from links

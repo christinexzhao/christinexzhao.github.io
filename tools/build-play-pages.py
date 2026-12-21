@@ -302,3 +302,4 @@ if __name__ == "__main__":
     for item in PLAY:
         open(os.path.join(ROOT, item["page"]), "w").write(render(item))
         print(f"wrote {item['page']}")
+    import runpy; runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clean-urls.py"), run_name="__main__")   # drop .html from links

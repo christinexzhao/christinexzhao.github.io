@@ -543,19 +543,19 @@
         <div class="bp-main">
             <p class="bp-label">Selected Work</p>
             <div class="bp-list">
-                <a href="oncall.html" class="bp-item is-current">
+                <a href="oncall" class="bp-item is-current">
                     <span class="bp-name">On Call Café</span>
                     <div class="bp-tags"><span class="bp-tag">Building Stanford&#x27;s living room.</span></div>
                 </a>
-                <a href="beli.html" class="bp-item">
+                <a href="beli" class="bp-item">
                     <span class="bp-name">Beli</span>
                     <div class="bp-tags"><span class="bp-tag">Making restaurant discovery a shared experience.</span></div>
                 </a>
-                <a href="nyt.html" class="bp-item">
+                <a href="nyt" class="bp-item">
                     <span class="bp-name">New York Times</span>
                     <div class="bp-tags"><span class="bp-tag">Bringing your circle into reading the news.</span></div>
                 </a>
-                <a href="social-health.html" class="bp-item">
+                <a href="social-health" class="bp-item">
                     <span class="bp-name">Social Health in Mobile Home Communities</span>
                     <div class="bp-tags"><span class="bp-tag">Making it safe to ask a neighbor for help.</span></div>
                 </a>
@@ -578,13 +578,13 @@
     </div>
     <div class="page-wrapper">
 <nav class="top-nav" aria-label="main">
-      <a data-cat="work" href="selected-work.html" class="active" aria-current="page">Work</a>
-      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="work" href="selected-work" class="active" aria-current="page">Work</a>
+      <a data-cat="projects" href="projects">Projects</a>
       <a data-cat="thought" href="thought.html">Thought</a>
-      <a data-cat="play" href="play.html">Play</a>
+      <a data-cat="play" href="play">Play</a>
     </nav>
 
-    <a class="corner-link" href="index.html">Home</a>
+    <a class="corner-link" href="./">Home</a>
 
     <div class="hero">
         <img src="images/on%20call/oncall.JPG" alt="on call café">
@@ -613,7 +613,7 @@
         <div class="case-study">
 
             <div class="back-link-row">
-                <a href="work.html" class="back-link">← back to projects</a>
+                <a href="work" class="back-link">← back to projects</a>
             </div>
 
             <!-- Sticky sidebar -->
@@ -783,7 +783,7 @@
         // Scroll down at bottom → reveal back panel / go to product page
         window.addEventListener('wheel', (e) => {
             const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 10;
-            if (atBottom && e.deltaY > 0) goTo('selected-work.html#case-oncall');
+            if (atBottom && e.deltaY > 0) goTo('selected-work#case-oncall');
         }, { passive: true });
 
 

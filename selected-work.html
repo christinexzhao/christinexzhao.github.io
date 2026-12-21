@@ -163,16 +163,16 @@
   <div class="back-panel cat-panel" data-cat="work">
     <div class="back-main">
       <nav class="cat-list" aria-label="Explore my work">
-        <a class="cat-item" data-cat="work" href="selected-work.html">
+        <a class="cat-item" data-cat="work" href="selected-work">
           <span class="cat-name">Selected Work</span>
         </a>
-        <a class="cat-item" data-cat="projects" href="projects.html">
+        <a class="cat-item" data-cat="projects" href="projects">
           <span class="cat-name">Projects</span>
         </a>
         <a class="cat-item" data-cat="thought" href="thought.html">
           <span class="cat-name">Thought</span>
         </a>
-        <a class="cat-item" data-cat="play" href="play.html">
+        <a class="cat-item" data-cat="play" href="play">
           <span class="cat-name">Play</span>
         </a>
       </nav>
@@ -196,12 +196,12 @@
 
   <div class="page-wrapper">
     <nav class="top-nav" aria-label="main">
-      <a data-cat="work" href="selected-work.html" class="active" aria-current="page">Work</a>
-      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="work" href="selected-work" class="active" aria-current="page">Work</a>
+      <a data-cat="projects" href="projects">Projects</a>
       <a data-cat="thought" href="thought.html">Thought</a>
-      <a data-cat="play" href="play.html">Play</a>
+      <a data-cat="play" href="play">Play</a>
     </nav>
-    <a class="corner-link" href="index.html">Home</a>
+    <a class="corner-link" href="./">Home</a>
 
     <div class="showcase" id="showcase">
       <header class="showcase-head">
@@ -220,7 +220,7 @@
         <section class="case" id="case-oncall" aria-label="On Call Café">
           <article class="case-card is-live">
             <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="oncall.html" aria-label="Open On Call Café"></a>
+            <a class="case-link" href="oncall" aria-label="Open On Call Café"></a>
             <div class="case-head">
               <h3 class="case-title">On Call Café</h3>
               <span class="case-tagline"><span class="case-tag">Building Stanford&#x27;s living room.</span></span>
@@ -234,7 +234,7 @@
         <section class="case" id="case-beli" aria-label="Beli">
           <article class="case-card is-live">
             <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="beli.html" aria-label="Open Beli"></a>
+            <a class="case-link" href="beli" aria-label="Open Beli"></a>
             <div class="case-head">
               <h3 class="case-title">Beli</h3>
               <span class="case-tagline"><span class="case-tag">Making restaurant discovery a shared experience.</span></span>
@@ -248,7 +248,7 @@
         <section class="case" id="case-nyt" aria-label="New York Times">
           <article class="case-card is-live">
             <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="nyt.html" aria-label="Open New York Times"></a>
+            <a class="case-link" href="nyt" aria-label="Open New York Times"></a>
             <div class="case-head">
               <h3 class="case-title">New York Times</h3>
               <span class="case-tagline"><span class="case-tag">Bringing your circle into reading the news.</span></span>
@@ -262,7 +262,7 @@
         <section class="case" id="case-social-health" aria-label="Social Health in Mobile Home Communities">
           <article class="case-card is-live">
             <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="social-health.html" aria-label="Open Social Health in Mobile Home Communities"></a>
+            <a class="case-link" href="social-health" aria-label="Open Social Health in Mobile Home Communities"></a>
             <div class="case-head">
               <h3 class="case-title">Social Health in Mobile Home Communities</h3>
               <span class="case-tagline"><span class="case-tag">Making it safe to ask a neighbor for help.</span></span>
@@ -287,7 +287,7 @@
         <section class="case" id="case-sync" aria-label="Sync">
           <article class="case-card is-live">
             <span class="case-bg" aria-hidden="true"></span>
-            <a class="case-link" href="sync.html" aria-label="Open Sync"></a>
+            <a class="case-link" href="sync" aria-label="Open Sync"></a>
             <div class="case-head">
               <h3 class="case-title">Sync</h3>
               <span class="case-tagline"><span class="case-tag">Never ask “when are you free?” again.</span></span>
@@ -358,7 +358,7 @@
     /* at the very bottom, one more scroll returns to the home page's category list */
     (function () {
       const ORDER = ["work", "projects", "thought", "play"];   // continue to the next shelf on the home page
-      const HOME = "index.html#" + (ORDER[ORDER.indexOf(document.body.dataset.page) + 1] || "contact");
+      const HOME = "./#" + (ORDER[ORDER.indexOf(document.body.dataset.page) + 1] || "contact");
       const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
       let gone = false;
       const go = () => { if (!gone) { gone = true; window.location.href = HOME; } };

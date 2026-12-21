@@ -1,11 +1,11 @@
 /* ── Shared footer ───────────────────────────────────────────────────────────
    Keeps the footer to one thin line: "Christine Zhao © 2026" on the left, the icons
    on the right. On every page except the home page it also adds a "get in touch →"
-   link that jumps to the contact form at the end of the home page (index.html#contact). */
+   link that jumps to the contact form at the end of the home page (./#contact). */
 (function () {
   const inSubfolder = /\/thought\//.test(location.pathname);
   const onHome = !!document.getElementById("contact");
-  const href = (inSubfolder ? "../" : "") + "index.html#contact";
+  const href = (inSubfolder ? "../" : "") + "./#contact";
 
   // the home page already ends with the contact form, so it doesn't need the link
   document.querySelectorAll("footer.site-footer").forEach((footer) => {

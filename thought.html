@@ -163,16 +163,16 @@
   <div class="back-panel cat-panel" data-cat="thought">
     <div class="back-main">
       <nav class="cat-list" aria-label="Explore my work">
-        <a class="cat-item" data-cat="work" href="selected-work.html">
+        <a class="cat-item" data-cat="work" href="selected-work">
           <span class="cat-name">Selected Work</span>
         </a>
-        <a class="cat-item" data-cat="projects" href="projects.html">
+        <a class="cat-item" data-cat="projects" href="projects">
           <span class="cat-name">Projects</span>
         </a>
         <a class="cat-item" data-cat="thought" href="thought.html">
           <span class="cat-name">Thought</span>
         </a>
-        <a class="cat-item" data-cat="play" href="play.html">
+        <a class="cat-item" data-cat="play" href="play">
           <span class="cat-name">Play</span>
         </a>
       </nav>
@@ -196,12 +196,12 @@
 
   <div class="page-wrapper">
     <nav class="top-nav" aria-label="main">
-      <a data-cat="work" href="selected-work.html">Work</a>
-      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="work" href="selected-work">Work</a>
+      <a data-cat="projects" href="projects">Projects</a>
       <a data-cat="thought" href="thought.html" class="active" aria-current="page">Thought</a>
-      <a data-cat="play" href="play.html">Play</a>
+      <a data-cat="play" href="play">Play</a>
     </nav>
-    <a class="corner-link" href="index.html">Home</a>
+    <a class="corner-link" href="./">Home</a>
 
     <section class="writing showcase-plain">
       <h2 class="writing-title">Thought</h2>
@@ -273,7 +273,7 @@
     /* at the very bottom, one more scroll returns to the home page's category list */
     (function () {
       const ORDER = ["work", "projects", "thought", "play"];   // continue to the next shelf on the home page
-      const HOME = "index.html#" + (ORDER[ORDER.indexOf(document.body.dataset.page) + 1] || "contact");
+      const HOME = "./#" + (ORDER[ORDER.indexOf(document.body.dataset.page) + 1] || "contact");
       const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
       let gone = false;
       const go = () => { if (!gone) { gone = true; window.location.href = HOME; } };

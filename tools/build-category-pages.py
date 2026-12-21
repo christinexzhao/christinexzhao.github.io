@@ -890,3 +890,4 @@ if __name__ == "__main__":
     for page, (key, case_id) in PROJECT_PAGES.items():
         patch_project_page(page, key, case_id)
     build_home_work()
+    import runpy; runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clean-urls.py"), run_name="__main__")   # drop .html from links

@@ -104,23 +104,23 @@
     <div class="back-panel">
         <div class="bp-main">
             <div class="bp-list">
-                <a href="oncallcafe.html" class="bp-item" data-bg="bpbg-oncall">
+                <a href="oncallcafe" class="bp-item" data-bg="bpbg-oncall">
                     <span class="bp-name">on call café</span>
                     <div class="bp-tags"><span class="bp-tag">product management</span><span class="bp-tag">social media</span><span class="bp-tag">physical design</span><span class="bp-tag">event planning</span><span class="bp-tag">product marketing</span></div>
                 </a>
-                <a href="alegiochocolate.html" class="bp-item" data-bg="bpbg-alegio">
+                <a href="alegiochocolate" class="bp-item" data-bg="bpbg-alegio">
                     <span class="bp-name">alegio chocolate</span>
                     <div class="bp-tags"><span class="bp-tag">product marketing</span><span class="bp-tag">branding</span><span class="bp-tag">merch</span><span class="bp-tag">consumer research</span></div>
                 </a>
-                <a href="logapp.html" class="bp-item" data-bg="bpbg-log">
+                <a href="logapp" class="bp-item" data-bg="bpbg-log">
                     <span class="bp-name">log app</span>
                     <div class="bp-tags"><span class="bp-tag">ui/ux</span><span class="bp-tag">social media</span><span class="bp-tag">merch</span></div>
                 </a>
-                <a href="beliapp.html" class="bp-item" data-bg="bpbg-beli">
+                <a href="beliapp" class="bp-item" data-bg="bpbg-beli">
                     <span class="bp-name">beli app</span>
                     <div class="bp-tags"><span class="bp-tag">ui/ux</span><span class="bp-tag">user research</span></div>
                 </a>
-                <a href="sourmilk.html" class="bp-item" data-bg="bpbg-sourmilk">
+                <a href="sourmilk" class="bp-item" data-bg="bpbg-sourmilk">
                     <span class="bp-name">sourmilk</span>
                     <div class="bp-tags"><span class="bp-tag">seo</span><span class="bp-tag">branding</span></div>
                 </a>
@@ -143,12 +143,12 @@
     </div>
     <div class="page-wrapper">
 <nav class="top-nav" aria-label="main">
-      <a data-cat="work" href="selected-work.html" class="active" aria-current="page">Work</a>
-      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="work" href="selected-work" class="active" aria-current="page">Work</a>
+      <a data-cat="projects" href="projects">Projects</a>
       <a data-cat="thought" href="thought.html">Thought</a>
-      <a data-cat="play" href="play.html">Play</a>
+      <a data-cat="play" href="play">Play</a>
     </nav>
-    <a class="corner-link" href="index.html">Home</a>
+    <a class="corner-link" href="./">Home</a>
 
     <div class="hero">
         <img src="images/alegio/alegio.jpg" alt="" class="hero-bg">
@@ -172,7 +172,7 @@
     <main>
         <div class="case-study">
             <div class="back-link-row">
-                <a href="work.html" class="back-link">← back to projects</a>
+                <a href="work" class="back-link">← back to projects</a>
             </div>
             <div class="sidebar">
 
@@ -272,7 +272,7 @@
         // Scroll down at bottom → reveal back panel / go to product page
         window.addEventListener('wheel', (e) => {
             const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 10;
-            if (atBottom && e.deltaY > 0) goTo('work.html?from=alegio');
+            if (atBottom && e.deltaY > 0) goTo('work?from=alegio');
         }, { passive: true });
 
 

@@ -106,23 +106,23 @@
         <div class="bp-main">
             <p class="bp-label">Projects</p>
             <div class="bp-list">
-                <a href="projects.html#case-accord" class="bp-item">
+                <a href="projects#case-accord" class="bp-item">
                     <span class="bp-name">Accord</span>
                     <div class="bp-tags"><span class="bp-tag">PM consensus tool</span></div>
                 </a>
-                <a href="projects.html#case-vouch" class="bp-item">
+                <a href="projects#case-vouch" class="bp-item">
                     <span class="bp-name">Vouch (Log)</span>
                     <div class="bp-tags"><span class="bp-tag">Brand strategist · 2026</span></div>
                 </a>
-                <a href="projects.html#case-sourmilk" class="bp-item is-current">
+                <a href="projects#case-sourmilk" class="bp-item is-current">
                     <span class="bp-name">Sourmilk</span>
                     <div class="bp-tags"><span class="bp-tag">Growth &amp; SEO/GEO · 2026</span></div>
                 </a>
-                <a href="projects.html#case-sonia" class="bp-item">
+                <a href="projects#case-sonia" class="bp-item">
                     <span class="bp-name">Sonia</span>
                     <div class="bp-tags"><span class="bp-tag">Growth</span></div>
                 </a>
-                <a href="projects.html#case-iemote" class="bp-item">
+                <a href="projects#case-iemote" class="bp-item">
                     <span class="bp-name">iEmote</span>
                     <div class="bp-tags"><span class="bp-tag"></span></div>
                 </a>
@@ -145,12 +145,12 @@
     </div>
     <div class="page-wrapper">
 <nav class="top-nav" aria-label="main">
-      <a data-cat="work" href="selected-work.html" class="active" aria-current="page">Work</a>
-      <a data-cat="projects" href="projects.html">Projects</a>
+      <a data-cat="work" href="selected-work" class="active" aria-current="page">Work</a>
+      <a data-cat="projects" href="projects">Projects</a>
       <a data-cat="thought" href="thought.html">Thought</a>
-      <a data-cat="play" href="play.html">Play</a>
+      <a data-cat="play" href="play">Play</a>
     </nav>
-    <a class="corner-link" href="index.html">Home</a>
+    <a class="corner-link" href="./">Home</a>
 
     <div class="hero">
         <img src="images/sourmilk/grocerystore.JPG" alt="" class="hero-bg">
@@ -174,7 +174,7 @@
     <main>
         <div class="case-study">
             <div class="back-link-row">
-                <a href="work.html" class="back-link">← back to projects</a>
+                <a href="work" class="back-link">← back to projects</a>
             </div>
             <div class="sidebar">
 
@@ -245,7 +245,7 @@
         // Scroll down at bottom → reveal back panel / go to product page
         window.addEventListener('wheel', (e) => {
             const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 10;
-            if (atBottom && e.deltaY > 0) goTo('projects.html#case-sourmilk');
+            if (atBottom && e.deltaY > 0) goTo('projects#case-sourmilk');
         }, { passive: true });
 
 
