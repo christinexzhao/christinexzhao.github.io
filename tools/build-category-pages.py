@@ -48,7 +48,7 @@ CONTENT = {
     ],
     "thought": [
         dict(id="apps", name="My Top 5 App Picks of 2026", tag="Essay", href="thought/top-5-app-picks-2026", img=None,
-             desc="Five apps worth downloading, and the design choices that make them stick",
+             desc="5 apps I've loved in the big 2026 and why.",
              meta="Dec 2026 · Essay · 10 min read",
              icons=["splid", "granola", "retro", "rodeo", "latent"]),   # images/thought/icon-*.png, for the home panel
         dict(id="ai-design", name="AI & Design", tag="Essay", href=None, img=None, soon="Coming soon",
