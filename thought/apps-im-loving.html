@@ -75,6 +75,7 @@
         .article-end { margin-top:72px; padding-top:28px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; gap:24px; font-size:12px; letter-spacing:0.06em; }
         .article-end a { color:var(--gray); text-decoration:none; transition:color 0.2s ease; }
         .article-end a:hover { color:var(--black); }
+        .article-end .back { margin-bottom:0; }
         @media (max-width:640px) {
             .article { padding:120px 16px 72px; }
             .prose { font-size:16px; }
@@ -99,14 +100,12 @@
     <a class="corner-link" href="../">Home</a>
 
     <main class="article">
-        <a class="back" href="../thought.html">← All pieces</a>
-
         <p class="article-meta" data-edit="meta"><!--edit:meta-->Dec 2026 · Essay · 10 min read<!--/edit:meta--></p>
         <h1 class="article-title" data-edit="title"><!--edit:title-->My Top 5 App Picks of 2026<!--/edit:title--></h1>
         <p class="article-dek" data-edit="subtitle"><!--edit:subtitle-->5 apps I've loved in the big 2026 and why.<!--/edit:subtitle--></p>
 
         <div class="prose" data-edit="body"><!--edit:body-->
-            <p>If you know me, you know that I will be the first to download a new app. Send me those friend invites. Barely makes a dent in my 1TB of phone storage.</p>
+            <p>If you know me, you know that I will be the first to download a new app. Send me those friend invites. My 1TB of phone storage can handle it.</p>
             <p>That said, I do it for the love of good design. I’m inspired by spectacularly elegant user interfaces and functionality. Even though I have a bajillion apps on my phone, only a few endure the test of time.</p>
             <p>Here are my top 5 apps of 2026. The first three, Splid, Granola, and Retro, I’d recommend to everyone; in fact, download them before the year ends. The last two, Rodeo and Latent, are newer, but they’re the ones I’m most excited to watch in 2027. Here’s how I rated them:</p>
             <ul class="metrics">
@@ -198,7 +197,7 @@
         <!--/edit:body--></div>
 
         <nav class="article-end">
-            <a href="../thought.html">← All pieces</a>
+            <a class="back" href="../thought.html">← All pieces</a>
         </nav>
     </main>
 
@@ -218,6 +217,7 @@
 
   <script src="../corner-link.js"></script>
   <script src="../footer.js"></script>
+  <script src="../reading-progress.js"></script>
   <script src="../edit.js"></script>  <!-- add ?edit to the address on localhost to edit this page -->
   </body>
 </html>
