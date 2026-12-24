@@ -1273,8 +1273,9 @@
       }
     </script>
     <script>
-      /* ── Blurb phrases: letters behave like the name (random palette color per letter,
-         neighbors differ, hold 2s after the cursor leaves, fade back over 0.25s) ── */
+      /* ── Blurb phrases: letters light up like the name (hold 2s after the cursor leaves,
+         fade back over 0.25s), each phrase in its own category color (its data-cat):
+         human connection blue, find community pink, develop taste orange, experience joy green ── */
       (function () {
         const PALETTE = ["#7FFF00", "#FF1493", "#0000FF", "#FF5A36"]; // same as the name
         const HOLD = 2000;
@@ -1302,6 +1303,7 @@
             chars.push({ el, color: null, timer: 0 });
           });
           hl.append(sr, vis);
+          chars.cat = getComputedStyle(hl).getPropertyValue("--cat").trim();   // the phrase's one color
           groups.push(chars);
         });
 
@@ -1318,7 +1320,7 @@
         function touch(chars, i) {
           const c = chars[i];
           if (!c.color) {
-            c.color = pick(chars, i);
+            c.color = chars.cat || pick(chars, i);   // random palette color only if a phrase has no category
             c.el.classList.add("is-hit");
             c.el.style.color = c.color;
           }
