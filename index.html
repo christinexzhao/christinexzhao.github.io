@@ -989,6 +989,8 @@
     /* Latest Thoughts: one screen in Thought orange, the newest piece as a single card */
     .latest { position: relative; background: var(--cat); color: var(--on-cat); text-transform: none; font-family: var(--grotesk);
       display: flex; flex-direction: column; }
+    /* white text on the orange (the rest of the site keeps dark text on Thought orange) */
+    .latest[data-cat] { --on-cat: #FFFFFF; }
     .latest .showcase-head { min-height: 0; padding-top: clamp(96px, 14vh, 160px); }
     .latest .case { flex: 1; min-height: 0; padding-top: clamp(48px, 8vh, 96px); }
     @media (min-width: 761px) { .latest { min-height: 100vh; min-height: 100svh; } }
