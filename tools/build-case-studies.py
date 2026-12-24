@@ -1317,7 +1317,7 @@ def render(project, nxt, index):
       <a class="cs-back" href="{back_page}#case-{project["id"]}" style="{back_style}">\u2190 {back_label}</a>
     </nav>''')
 
-    color_cat = {"building": "work"}.get(cat, cat)   # Currently Building takes Selected Work's color and menu item
+    color_cat = {"building": "projects"}.get(cat, cat)   # Currently Building is a project: pink, like its section on the home page
     nav = "".join(
         f'    <a data-cat="{k}" href="{pg}"' + (' class="active" aria-current="page"' if k == color_cat else "") + f'>{t}</a>\n'
         for k, pg, t in [("work", "selected-work.html", "Work"), ("projects", "projects.html", "Projects"),

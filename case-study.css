@@ -14,6 +14,8 @@
   color: var(--cs-ink);
   text-transform: none;
 }
+/* Projects case studies (e.g. Sync, under Currently Building) use Projects pink instead of Selected Work blue */
+.cs[data-cat="projects"] { --cs-accent: var(--c-projects, #FF1493); }
 .cs *, .cs *::before, .cs *::after { box-sizing: border-box; }
 .cs img { display: block; max-width: 100%; }
 .cs a { color: inherit; }
