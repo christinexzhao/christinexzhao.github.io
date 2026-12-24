@@ -3,7 +3,7 @@
 
 Usage:  python3 tools/serve.py [port]     (default 8765, serves the site folder)
 
-Edit mode: open a page that loads edit.js with ?edit on the end (e.g. /thought/apps-im-loving?edit),
+Edit mode: open a page that loads edit.js with ?edit on the end (e.g. /thought/top-5-app-picks-2026?edit),
 change the text on the page, and press Save (or ⌘S). The browser sends each editable region back here,
 and this server writes it into the page's HTML file between its <!--edit:NAME--> … <!--/edit:NAME-->
 markers. Nothing outside the markers is touched, and the previous version is kept in .edit-backups/.

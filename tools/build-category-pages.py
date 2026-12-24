@@ -47,7 +47,7 @@ CONTENT = {
              desc="Building for social emotional learning"),
     ],
     "thought": [
-        dict(id="apps", name="My Top 5 App Picks of 2026", tag="Essay", href="thought/apps-im-loving", img=None,
+        dict(id="apps", name="My Top 5 App Picks of 2026", tag="Essay", href="thought/top-5-app-picks-2026", img=None,
              desc="Five apps worth downloading, and the design choices that make them stick"),
         dict(id="ai-design", name="AI & Design", tag="Essay", href=None, img=None, soon="Coming soon",
              desc="Essay"),
