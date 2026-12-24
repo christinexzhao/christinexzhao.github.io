@@ -97,6 +97,10 @@ body[data-cat] .post a:hover .post-title {
     body:has(.site-header) .top-nav { top: 52px; }
 }
 
+/* the top menu is switched off for now (the links are still in every page);
+   delete this rule to bring it back */
+.top-nav { display: none; }
+
 /* ── Footer: one thin black line, Host Grotesk ───────────────────────── */
 footer.site-footer {
     background: #111111;
