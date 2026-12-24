@@ -48,7 +48,9 @@ CONTENT = {
     ],
     "thought": [
         dict(id="apps", name="My Top 5 App Picks of 2026", tag="Essay", href="thought/top-5-app-picks-2026", img=None,
-             desc="Five apps worth downloading, and the design choices that make them stick"),
+             desc="Five apps worth downloading, and the design choices that make them stick",
+             meta="Dec 2026 · Essay · 10 min read",
+             icons=["splid", "granola", "retro", "rodeo", "latent"]),   # images/thought/icon-*.png, for the home panel
         dict(id="ai-design", name="AI & Design", tag="Essay", href=None, img=None, soon="Coming soon",
              desc="Essay"),
         dict(id="spotify", name="Product Thinking: Spotify", tag="Teardown", href=None, img=None,
@@ -841,12 +843,77 @@ def explore_more():
       """
 
 
+# What sits between Currently Building and the contact form on the home page:
+#   "latest"    — one orange panel for the newest Thought piece (the first one with a link)
+#   "accordion" — the Projects / Thought / Play accordion ("Explore more"), archived for now; set this to bring it back
+HOME_MORE = "latest"
+LATEST_TITLE = "Latest Thoughts"
+
+LATEST_CSS = """
+    /* Latest Thoughts: one screen in Thought orange, the newest piece as a single card */
+    .latest { position: relative; background: var(--cat); color: var(--on-cat); text-transform: none; font-family: var(--grotesk);
+      display: flex; flex-direction: column; }
+    .latest .showcase-head { min-height: 0; padding-top: clamp(96px, 14vh, 160px); }
+    .latest .case { flex: 1; min-height: 0; padding-top: clamp(48px, 8vh, 96px); }
+    @media (min-width: 761px) { .latest { min-height: 100vh; min-height: 100svh; } }
+    .latest-meta { position: relative; font-family: var(--font-body, 'Inter', sans-serif); font-size: 14px; opacity: 0.75; }
+    .latest .case-title { font-size: clamp(32px, 3.6vw, 56px); letter-spacing: -0.045em; line-height: 1; }
+    .latest .case-head { align-items: flex-start; }
+    .latest .case-arrow { top: 4px; }
+    /* a visible panel (not just on hover): a faint fill that deepens when hovered */
+    .latest .case-card { max-width: 820px; }
+    .latest .case-bg, .latest .case-link { inset: clamp(-44px, -3vw, -24px); border-radius: 18px; }
+    .latest .case-bg { opacity: 1; background: color-mix(in srgb, var(--on-cat) 7%, transparent); transition: background-color 0.3s ease; }
+    .latest .case-card:hover .case-bg, .latest .case-card:has(.case-link:focus-visible) .case-bg { background: color-mix(in srgb, var(--on-cat) 13%, transparent); }
+    .latest-icons { position: relative; display: flex; gap: clamp(10px, 1.4vw, 18px); }
+    .latest-icons img { width: clamp(40px, 4.2vw, 60px); height: auto; aspect-ratio: 1; border-radius: 22.5%; display: block;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-cat) 12%, transparent); }
+    @media (max-width: 760px) {
+      .latest .showcase-head { padding: 72px 24px 0; }
+      .latest .case { padding: 64px 40px 96px; }
+      .latest .case-bg, .latest .case-link { inset: -22px; }
+    }
+"""
+
+
+def latest_section():
+    """the newest Thought piece as one orange panel (HOME_MORE = "latest")"""
+    pieces = [c for c in CONTENT["thought"] if c.get("href")]
+    if not pieces:
+        return ""
+    c, e = pieces[0], html.escape
+    icons = "".join(f'<img src="images/thought/icon-{i}.png" alt="" width="60" height="60" loading="lazy">' for i in c.get("icons", []))
+    icons = f'<div class="latest-icons" aria-hidden="true">{icons}</div>' if icons else ""
+    meta = f'<p class="latest-meta">{e(c["meta"])}</p>' if c.get("meta") else ""
+    return f"""<section class="latest showcase" id="more" data-cat="thought" aria-label="{e(LATEST_TITLE)}">
+        <header class="showcase-head">
+          <h2 class="showcase-title">{e(LATEST_TITLE)}</h2>
+        </header>
+        <section class="case" id="latest-{c["id"]}" aria-label="{e(c["name"])}">
+          <article class="case-card is-live">
+            <span class="case-bg" aria-hidden="true"></span>
+            <a class="case-link" href="{c["href"]}" aria-label="Read {e(c["name"])}"></a>
+            {meta}
+            <div class="case-head">
+              <h3 class="case-title">{e(c["name"])}</h3>
+              <span class="case-arrow">{ARROW}</span>
+            </div>
+            <p class="case-desc">{e(c["desc"])}</p>
+            {icons}
+          </article>
+        </section>
+      </section>
+      """
+
+
 def build_home_work():
     path = os.path.join(ROOT, "index.html")
     s = open(path).read()
     a, b = "<!-- home-work:start", "<!-- home-work:end -->"
     i, j = s.index(a), s.index(b)
-    work, css, js = "", MORE_CSS, MORE_JS
+    accordion = HOME_MORE == "accordion"
+    MORE_CSS_, MORE_JS_ = (MORE_CSS, MORE_JS) if accordion else (LATEST_CSS, "")
+    work, css, js = "", MORE_CSS_, MORE_JS_
     if HOME_WORK:
         cards = cards_for("work")
         rail = "".join(f'          <a class="rail-link" href="#case-{c["id"]}">{html.escape(c["name"])}</a>\n' for c in cards)
@@ -860,10 +927,10 @@ def build_home_work():
                + "      .case-bg, .case-link { inset: -12px; }\n    }\n"
                + "    @media (prefers-reduced-motion: reduce) {\n"
                + "      .rail, .rail-dot, .case-bg, .case-arrow, .case-tag, .case-soon { transition: none; }\n    }\n"
-               + MORE_CSS)
+               + MORE_CSS_)
         css = css.replace("      .home-work .showcase-head { padding: 72px 24px 0; }\n",
                           "      .home-work .showcase-head, .building-section .showcase-head { padding: 72px 24px 0; }\n")
-        js = SCRIPT[SCRIPT.index("    /* side rail"):SCRIPT.index("    /* back panel")] + MORE_JS
+        js = SCRIPT[SCRIPT.index("    /* side rail"):SCRIPT.index("    /* back panel")] + MORE_JS_
         work = f"""<section class="home-work showcase" id="work" data-cat="work" aria-label="Selected Work">
         <header class="showcase-head">
           <h2 class="showcase-title">Selected Work</h2>
@@ -877,7 +944,7 @@ def build_home_work():
 {building_section()}      """
     block = f"""<style>
     {css}  </style>
-      {work}{explore_more()}<script>
+      {work}{explore_more() if accordion else latest_section()}<script>
 {js}      </script>
       """
     s = s[:i] + "<!-- home-work:start (generated by tools/build-category-pages.py) -->\n      " + block + s[j:]
