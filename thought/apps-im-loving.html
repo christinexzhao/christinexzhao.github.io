@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christine Z — My Top 5 App Picks of 2026</title>
+    <meta name="description" content="Five apps worth downloading, and the design choices that make them stick.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --white:#FAFAF8; --navy:#1E2840; --black:#1A1A1A; --gray:#888; --rule:rgba(0,0,0,0.12); --sans:'Host Grotesk',system-ui,sans-serif; --read:'Nanum Myeongjo',Georgia,serif; }
+        body { background:var(--white); color:var(--black); font-family:var(--sans); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+        .site-footer { margin-top:auto; flex-shrink:0; background:var(--navy); color:rgba(255,255,255,0.55); font-size:12px; font-family:'Nanum Myeongjo',Georgia,serif; letter-spacing:0.08em; text-transform:lowercase; padding:20px 60px; display:flex; align-items:center; justify-content:space-between; }
+        .footer-icons { display:flex; gap:16px; align-items:center; }
+        .footer-icons a { color:rgba(255,255,255,0.55); transition:color 0.2s ease; display:flex; }
+        .footer-icons a:hover { color:#fff; }
+        @view-transition { navigation: auto; }
+
+        /* ── ARTICLE ── */
+        .article { width:100%; max-width:800px; margin:0 auto; padding:150px 32px 100px; }
+        .back { font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gray); text-decoration:none; display:inline-block; margin-bottom:56px; transition:color 0.2s ease; }
+        .back:hover { color:var(--black); }
+        .article-meta { font-family:var(--sans); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gray); margin-bottom:16px; }
+        .article-title { font-family:var(--sans); font-size:clamp(36px,4.4vw,60px); line-height:0.98; font-weight:700; letter-spacing:-0.045em; text-wrap:balance; }
+        .article-dek { font-family:var(--font-body,'Inter',system-ui,sans-serif); font-size:clamp(17px,1.4vw,20px); line-height:1.55; color:#444; margin-top:20px; padding-bottom:48px; border-bottom:1px solid var(--rule); margin-bottom:48px; }
+
+        /* text-transform:none so the writing keeps whatever capitalization you type */
+        .prose { font-family:var(--font-body,'Inter',system-ui,sans-serif); font-size:17px; line-height:1.65; text-transform:none; }
+        .prose p { margin-bottom:1.15em; }
+        .prose h2 { font-family:var(--sans); font-weight:600; font-size:24px; letter-spacing:-0.01em; text-transform:none; margin:2.4em 0 0.8em; }
+        .prose h2.app-head { display:flex; align-items:center; gap:16px; font-size:26px; letter-spacing:-0.02em; margin:2.8em 0 0.9em; }
+        .app-icon { width:56px; height:56px; flex:none; border-radius:22.5%; box-shadow:0 0 0 1px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06); }
+        .app-name { display:flex; flex-direction:column; line-height:1.1; }
+        .prose h2 .num { font-size:12px; font-weight:500; letter-spacing:0.06em; color:var(--gray); margin-bottom:4px; }
+        .ratings { align-items:flex-end; }
+        .app-store { margin-left:auto; font-size:13px; letter-spacing:0.02em; color:var(--gray) !important; text-decoration:none !important; transition:color 0.2s ease; }
+        .app-store:hover { color:var(--black) !important; }
+        .prose a { color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+        /* the three metrics in the intro: bold name, then the question, one per line */
+        .prose .metrics { list-style:none; padding:0; margin:0.2em 0 1.15em; }
+        .prose .metrics li { margin:0 0 0.35em; padding:0; }
+        .prose .metrics strong { font-weight:600; }
+        .prose blockquote { margin:1.8em 0; padding-left:24px; border-left:2px solid var(--navy); font-style:italic; font-size:24px; line-height:1.45; }
+
+        /* ratings at the end of each app */
+        .ratings { font-family:var(--sans); display:flex; flex-wrap:wrap; gap:10px 32px; margin:1.6em 0 0; padding:16px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+        .ratings div { display:flex; flex-direction:column; gap:2px; }
+        .ratings dt { font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray); }
+        .ratings dd { font-size:18px; font-weight:600; }
+        .ratings dd small { font-size:13px; font-weight:400; color:var(--gray); }
+
+        .shot { margin:1.6em auto 1.8em; max-width:400px; }
+        /* multiply: the screenshot's white takes on the page color, so it sits on the page with no frame */
+        .shot img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+        .phone-shot { display:flex; align-items:center; justify-content:center; gap:40px; margin:1.6em 0 1.8em; }
+        /* already framed as an iPhone (same frame as the Sync case study, drop shadow removed) */
+        .phone-shot img { width:230px; height:auto; flex:none; }
+        .phone-shot figcaption { max-width:220px; font-family:var(--font-body,'Inter',system-ui,sans-serif); font-size:15px; line-height:1.55; color:#666; }
+        .phone-shot figcaption strong { color:var(--black); font-weight:600; }
+        @media (max-width:640px) { .phone-shot { flex-direction:column; gap:16px; } .phone-shot img { width:210px; } .phone-shot figcaption { text-align:center; } }
+        /* a cut-out UI element (Granola's pop-up): hairline edge, no shadow */
+        .notif { margin:1.4em auto 1.6em; max-width:380px; }
+        .notif img { display:block; width:100%; height:auto; border-radius:20px; box-shadow:0 0 0 1px rgba(0,0,0,0.1); }
+        /* cut-out brand art, flush with the text column (the rider rides in from the left edge) */
+        .brand-art { margin:1.4em 0 1.8em; max-width:520px; }
+        .brand-art img { display:block; width:100%; height:auto; }
+        /* a cut-out card (Latent's time-lapse summary): its own rounded corners, no frame or shadow */
+        .card-cut { margin:1.4em auto 1.8em; max-width:420px; }
+        .card-cut img { display:block; width:100%; height:auto; }
+        .figure-placeholder { font-family:var(--sans); font-size:14px; color:var(--gray); border:1.5px dashed var(--rule); border-radius:6px; padding:40px 24px; text-align:center; margin:1.4em 0; }
+
+        .article-end { margin-top:72px; padding-top:28px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; gap:24px; font-size:12px; letter-spacing:0.06em; }
+        .article-end a { color:var(--gray); text-decoration:none; transition:color 0.2s ease; }
+        .article-end a:hover { color:var(--black); }
+        @media (max-width:640px) {
+            .article { padding:120px 16px 72px; }
+            .prose { font-size:16px; }
+            .article-dek { font-size:17px; }
+            .site-footer { padding:20px 16px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../theme.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=5fade43f">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=5fade43f">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=5fade43f">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5fade43f">
+</head>
+<body data-cat="thought">
+
+<nav class="top-nav" aria-label="main">
+      <a data-cat="work" href="../selected-work">Work</a>
+      <a data-cat="projects" href="../projects">Projects</a>
+      <a data-cat="thought" href="../thought.html" class="active" aria-current="page">Thought</a>
+      <a data-cat="play" href="../play">Play</a>
+    </nav>
+    <a class="corner-link" href="../">Home</a>
+
+    <main class="article">
+        <a class="back" href="../thought.html">← All pieces</a>
+
+        <p class="article-meta" data-edit="meta"><!--edit:meta-->Dec 2026 · Essay · 12 min read<!--/edit:meta--></p>
+        <h1 class="article-title" data-edit="title"><!--edit:title-->My Top 5 App Picks of 2026<!--/edit:title--></h1>
+        <p class="article-dek" data-edit="subtitle"><!--edit:subtitle-->5 apps I've loved in the big 2026 and why.<!--/edit:subtitle--></p>
+
+        <div class="prose" data-edit="body"><!--edit:body-->
+            <p>If you know me, you know that I will be the first to download a new app. Send me those friend invites. Barely makes a dent in my 1TB of phone storage.</p>
+            <p>That said, I do it for the love of good design. I’m inspired by spectacularly elegant user interfaces and functionality. Even though I have a bajillion apps on my phone, only a few endure the test of time.</p>
+            <p>Here are the top 5 apps I believe everyone should have downloaded by the end of 2026. My metrics for evaluating these apps are the following:</p>
+            <ul class="metrics">
+                <li><strong>Usability:</strong> How quickly do you get to the thing the app is for?</li>
+                <li><strong>Worth it:</strong> Would you pay for it, even if you don’t have to?</li>
+                <li><strong>Staying power:</strong> Do you find yourself repeatedly returning to this app?</li>
+            </ul>
+            <p>I should also say that I try to stray away from apps that I see being adopted mainstream already. You won’t see Beli, Spotify, or Partiful on here, even though they are some of my favorite apps. These are all my independent opinions (hell, I wish someone would pay me to write this).</p>
+
+            <h2 class="app-head"><img class="app-icon" src="../images/thought/icon-splid.png" alt="" width="56" height="56"><span class="app-name"><span class="num">01</span>Splid</span></h2>
+            <p>Splid is a hidden gem. My first time discovering it was while I was researching expense-splitters for my senior trip in Summer '24. The obvious choice was Splitwise (30K ratings), but I was so overwhelmed by the UI. Why did I have to connect my Google, Venmo, and contacts for it to work? Worst of all, the ads... I was determined to find something better. Then, I stumbled across Splid. Total game-changer.</p>
+            <p>I was immediately impressed by the ease of sign-up, or should I say, lack of sign-up. You are brought into the interface right away, and members of your group join by a simple code or link. Anyone can set up all of the members of a group, so it still works even if some of your group does not have the app. Tracking a single expense is only a total of 3 taps away from the home screen. At any given point, you can see each person’s account balances, the simplest way to settle up, with an option to export a color-coded balance sheet. The best part is that there are no ads. The first group is always free, and you only need to pay $5 to have multiple groups (i.e. for each trip).</p>
+            <p>There are many smaller design choices that I notice and love. First, when you click “+” to add a new expense, the cursor lives on “Amount” by default, not “Title.” This makes complete sense when you think about the user experience: the datapoint on the user’s mind is first and foremost, $20.57, for example, and not “Coffee.” Put it another way, the number is the hardest thing to remember correctly, but the most important to get right. Tiny details like this make the greatest difference.</p>
+            <figure class="phone-shot">
+                <img src="../images/thought/splid-add-expense-iphone.webp" width="814" height="1652" loading="lazy" alt="Splid’s Add Expense screen: the cursor is already in the Amount field and the number pad is open, while Title sits empty above it.">
+                <figcaption>Tap “+” and the cursor is already in <strong>Amount</strong>, with the number pad up. Title can wait.</figcaption>
+            </figure>
+            <p>I’ve found myself purchasing the $5 lifetime Splid Plus, and returning to this app for every trip thereafter. Not only that, I have successfully converted every friend that I’ve introduced this app to from Splitwise. I loved one specific comment from a fellow Design Major friend, “The interface itself reminds me of a calculator.” So true. For something with such a singular core user experience, the branding does not have to be complicated. It's a principle I try to bring to my own work, too: figure out the one thing an app has to do, and do it perfectly. Simplicity is beauty.</p>
+            <p>I love Splid for many more reasons, but if I divulged them all, this would turn into a love letter. You just have to download and see for yourself. If I were to change one thing about it, it would be adding a scanner that itemizes receipts and calculates tip and tax based on percentage share. Another thing would be improving their SEO/GEO/ASO. They have virtually no advertising or ranking on the App Store, but I truly believe they are one of the best apps out there. Shoutout.</p>
+            <dl class="ratings">
+                <div><dt>Usability</dt><dd>5 <small>/ 5</small></dd></div>
+                <div><dt>Worth it</dt><dd>5 <small>/ 5</small></dd></div>
+                <div><dt>Staying power</dt><dd>4 <small>/ 5</small></dd></div>
+                <a class="app-store" href="https://apps.apple.com/us/app/splid-split-group-bills/id991473495" target="_blank" rel="noopener">App Store ↗</a>
+            </dl>
+
+            <h2 class="app-head"><img class="app-icon" src="../images/thought/icon-granola.png" alt="" width="56" height="56"><span class="app-name"><span class="num">02</span>Granola</span></h2>
+            <p>Granola has been a breakthrough discovery for me. I recall first coming across an ad for it on Instagram. Without knowing what it was, I remember feeling very struck by their visual branding.&nbsp;A few months later, I started my summer internship at an AI startup. I kept hearing about Granola. After our principal investor recommended it, my boss made the switch. I didn't see the point at first; my notes had always been enough. I've never been so glad to be wrong.</p>
+            <p>I didn’t use it again until I had a series of user interviews lined up for my design classes during the school year. I didn’t have a Notion set up, but I did still have Granola from the summer. My “aha” came during in-person interviews with residents of a trailer park. My team of three was knocking on doors and walking the neighborhood, so I used the Granola phone app instead of my laptop. It was able to succinctly split a 1.5 hour-long session of 6 interviews into separate sections, while identifying unique speakers apart. Later, when I needed a quote, I could just ask Granola, “what did the woman say about the voltage?” It found it right away. My original flow for this process was either recording the interview with Voice Memos and transcribing it through Otter, or pasting my raw notes into ChatGPT and asking it questions. Granola did it all for me.</p>
+            <p>Granola uses a freemium model. I haven’t found the need to upgrade to the paid version, as my usage of it is relatively sparse (although I would totally pay for the current product that I’m getting, if that was necessary). But I can imagine that such a tool may be immensely valuable for someone in the corporate world, with meetings scheduled from 9-5.</p>
+            <p>What I love most about Granola is two things. One, its design feels intentionally “invisible.” It detects a meeting right as Zoom or FaceTime is open on the user’s device, and instead of having to click into the app and click “record,” it makes it easy with one tap right on the same screen.</p>
+            <figure class="notif"><img src="../images/thought/granola-meeting-detected.png" width="760" height="128" loading="lazy" alt="Granola’s pop-up: “Meeting detected, Zoom” with a one-tap “Take notes” button."></figure>
+            <p>It doesn’t announce itself in the meeting environment. Its visual interface is incredibly intuitive—the title populates itself if you don’t write one, and the notes infer speaker information if you do give it a title yourself. Second, I must express my admiration of its logo. At first, it appears to be a spiral. Upon second thought, you see the hidden “G” for Granola. And lastly, you realize that the spiral is a depiction of what it does: it takes a sprawling, overwhelming conversation and winds it down into one condensed set of notes. That's my reading, anyway.</p>
+            <dl class="ratings">
+                <div><dt>Usability</dt><dd>5 <small>/ 5</small></dd></div>
+                <div><dt>Worth it</dt><dd>4 <small>/ 5</small></dd></div>
+                <div><dt>Staying power</dt><dd>5 <small>/ 5</small></dd></div>
+                <a class="app-store" href="https://apps.apple.com/us/app/granola-ai-meeting-notes/id6739429409" target="_blank" rel="noopener">App Store ↗</a>
+            </dl>
+
+            <h2 class="app-head"><img class="app-icon" src="../images/thought/icon-retro.png" alt="" width="56" height="56"><span class="app-name"><span class="num">03</span>Retro</span></h2>
+            <p>My first impression of Retro, preserved forever in my iMessages:</p>
+            <figure class="shot"><img src="../images/thought/retro-imessage.png" width="778" height="982" loading="lazy" alt="iMessage thread from February 24: a friend's “Add me on Retro” invite, then my replies: “Lmao what is this,” “I’m so confused by this app interface lol,” “But cute idea.”"></figure>
+            <p>As you can see, I wasn't an immediate fan. I remember the interface being drastically different—too many options to do too many things. I made my account, uploaded two photos, then abandoned it.</p>
+            <p>After exactly 18 weeks, I returned to the app. To my delight, I discovered that the UI had completely changed. The homepage was simpler, and it was obvious where I was supposed to upload my photos. But the redesign wasn't quite enough; I dropped off after a few days again. It wasn't until a month ago, when a notification told me a close friend had posted, that I opened it again. I found that a bunch of my friends had joined the app and started posting. That was the real moment that made this app click for me.</p>
+            <p>Photo sharing has become an integral part of all of our lives. What I have grown accustomed to is routine photo dumps on Instagram—specifically on finstas and close friends stories. However, I think we are all seeing a fatigue around all-encompassing social media apps such as Instagram. You don't just get the photo dumps, you also get ads, reels, influencers... Many of my friends have taken measures to resist this vortex by deactivating or deleting their accounts entirely.</p>
+            <p>I am a sucker for photo dumps; I think it's one of the most beautiful things about having access to a mobile device in the 21st century. Two things I love about it. First, the ability to bring someone into a little slice of your life, even if they are physically far away. Second, there's a self-serving value to it too. I love looking back on my dumps from September 2024, for example, and being transported back to that time in my life. Even if my finsta had no followers, I would still be posting them. Retro is designed around exactly these two needs.</p>
+            <p>The combination of its UI fix and adoption of a critical mass has led me to become obsessed with the app. I open the app, and I just see my friends' photos by week. Likes and comments are very simple, and you can't see your friends' followings. I've also discovered features designed specifically for organizing photos into digital memory books and end-of-year collages. It feels like a more intentionally-built space for what Instagram used to be. Now, my photos that existed only in bi-monthly recap posts on my spam account have a home.</p>
+            <p>I have now been uploading photos to Retro for 5 weeks straight, and I feel it becoming a habit. Only time will tell if this sticks in the new year, but I have a feeling the payoff will only become greater as I use it for longer.</p>
+            <dl class="ratings">
+                <div><dt>Usability</dt><dd>4 <small>/ 5</small></dd></div>
+                <div><dt>Worth it</dt><dd>4 <small>/ 5</small></dd></div>
+                <div><dt>Staying power</dt><dd>4 <small>/ 5</small></dd></div>
+                <a class="app-store" href="https://apps.apple.com/us/app/retro-photos-with-friends/id6443709020" target="_blank" rel="noopener">App Store ↗</a>
+            </dl>
+
+            <h2 class="app-head"><img class="app-icon" src="../images/thought/icon-rodeo.png" alt="" width="56" height="56"><span class="app-name"><span class="num">04</span>Rodeo</span></h2>
+            <p>I won't lie, Rodeo's content growth strategy really worked on me. I downloaded it after seeing one too many of their TikToks—newest wine bars to explore, outdoor movie screenings in the summer—give it all to me.</p>
+            <p>Rodeo is an iOS social-planning app that turns saved posts, screenshots, links, and photos into real-world plans with friends. The problem it's solving is very real: plans get marketed everywhere (Instagram, TikTok, X, Substack), and we screenshot them and never look at them again. I especially resonated with this, as I had maybe about 8,000 of such screenshots. I was excited to try this.</p>
+            <p>The core mechanism is that once you screenshot it, Rodeo appears as one of the apps you can share to in the native iOS menu. I’ve tried it, and it works. However, I have a couple critiques that I think would elevate its value. First, I believe that substantial work needs to be done in terms of following through that user journey—what happens to that information after it has been extracted. For example, I once saved an Oddli pop-up event a few weeks before it happened. But I had forgotten about it by the time it actually happened. A different flow could apply to items that don't have a time constraint, such as hikes or restaurants on one's bucket list. I imagine that reminders, widgets, and a more intuitive addition to the user’s calendar would help with this.</p>
+            <p>Second, Rodeo is inherently social, but almost none of my friends are on it. Out of the 1,000+ contacts in my phone, only 12 have the app. Their TikToks and Reels got me to download it, but that only works on people like me. I know that a lot of the friends I'd want to make plans with probably won't download an app off social media, but they would join if I invited them. I'd love to see a “smart” invite system: share an event straight from Rodeo, and tapping it brings your friend into the app.</p>
+            <p>Lastly, the visual design of the app still feels elementary. From font to logo, a bit of de-Claudifying could help a lot. Improving the look and feel of it would also drastically improve the usability and retention.</p>
+            <figure class="brand-art"><img src="../images/thought/rodeo-brand.png" width="1132" height="743" loading="lazy" alt="Rodeo’s brand art: a cowboy on a galloping horse, swinging a lasso."></figure>
+            <p>Despite all of these critiques, I really believe in the problem that Rodeo is trying to solve, and the way that it’s trying to solve them. I think it just needs a little bit of a design boost before it becomes one of those apps that everyone soon has on their phones. On the watch for this app—especially as I've observed a broader consumer trend towards IRL events and community curation.</p>
+            <dl class="ratings">
+                <div><dt>Usability</dt><dd>3 <small>/ 5</small></dd></div>
+                <div><dt>Worth it</dt><dd>4 <small>/ 5</small></dd></div>
+                <div><dt>Staying power</dt><dd>3 <small>/ 5</small></dd></div>
+                <a class="app-store" href="https://apps.apple.com/us/app/rodeo-save-it-do-it/id6753013160" target="_blank" rel="noopener">App Store ↗</a>
+            </dl>
+
+            <h2 class="app-head"><img class="app-icon" src="../images/thought/icon-latent.png" alt="" width="56" height="56"><span class="app-name"><span class="num">05</span>Latent</span></h2>
+            <p>Latent is perhaps the newest of the bunch: it was launched in October of 2026. I discovered it deep in the trenches of finals week, when I saw a friend post a timelapse of their studying on their spam account.</p>
+            <p>Unlike the others, Latent clicked for me immediately. Its goal is to keep you off your phone, and its trick is making studying "performative." That wouldn't work for everyone, but I knew it would 100% work on me.</p>
+            <p>I downloaded the app, and I only have one follower (besides the two founders). However, I find myself intensely motivated to use the app whenever I study. This app solves a paradox I've never been able to crack. Studying is mostly a solo activity for me. I’ve tried studying with others, and for one reason or another, I always end up distracted. However, without a sense of accountability or urgency from others, I always end up distracted anyways (usually via my phone or another tab). I think Latent does something very clever by faking the presence of others in the room. When I’m recording my study session, it almost feels like someone's watching. But I still get the privacy and peace of studying alone.</p>
+            <p>There are problems, of course. I can still drift to another tab on my computer, or pause the app for 15 minutes to scroll, then flip back for a second before scrolling again. But these feel fixable. At its core, Latent is a shareable time-lapse of your study session. It's simple, but deeply effective for a specific kind of person, which happens to be me.</p>
+            <figure class="card-cut"><img src="../images/thought/latent-card.png" width="748" height="320" loading="lazy" alt="Latent’s time-lapse summary card: 45m 53s, focus “Side project,” started 4:18 PM, Dec 16."></figure>
+            <p>Sharing those time-lapses as little accomplishments on social media is also a clever growth loop: it's exactly how I found the app. I'd love to see more intentional features for studying with a group or a partner. Still, I think the app is well thought-out and has a lot of promise. I hope I'll be using it for a long time. If you identify with any of this, give it a try (and contact me if you need an invite ;).</p>
+            <dl class="ratings">
+                <div><dt>Usability</dt><dd>4 <small>/ 5</small></dd></div>
+                <div><dt>Worth it</dt><dd>3 <small>/ 5</small></dd></div>
+                <div><dt>Staying power</dt><dd>3 <small>/ 5</small></dd></div>
+                <a class="app-store" href="https://apps.apple.com/us/app/latent-focus-timelapse/id6788947658" target="_blank" rel="noopener">App Store ↗</a>
+            </dl>
+        <!--/edit:body--></div>
+
+        <nav class="article-end">
+            <a href="../thought.html">← All pieces</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">Christine Zhao © 2026
+        <div class="footer-icons">
+            <a href="mailto:chrzhao@stanford.edu" title="email" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/christine-zhao/" title="linkedin" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://docs.google.com/document/d/e/2PACX-1vTQKU-YS7dxEbHs5rHO5EJvOMKOC45Jk4Fn0W0msWTnugqCCU1Mi_VJdQi4lpZCD8KsX2klMEfvL2FV/pub" title="resume" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+            </a>
+        </div>
+    </footer>
+
+  <script src="../corner-link.js"></script>
+  <script src="../footer.js"></script>
+  <script src="../edit.js"></script>  <!-- add ?edit to the address on localhost to edit this page -->
+  </body>
+</html>

@@ -47,12 +47,12 @@ CONTENT = {
              desc="Building for social emotional learning"),
     ],
     "thought": [
-        dict(id="apps", name="Apps I'm Loving & Why", tag="Essay", href=None, img=None, soon="Article coming soon",
-             desc="[PLACEHOLDER: one-sentence summary]"),
-        dict(id="ai-design", name="AI & Design", tag="Essay", href=None, img=None, soon="Article coming soon",
-             desc="[PLACEHOLDER: one-sentence summary]"),
+        dict(id="apps", name="My Top 5 App Picks of 2026", tag="Essay", href="thought/apps-im-loving", img=None,
+             desc="Five apps worth downloading, and the design choices that make them stick"),
+        dict(id="ai-design", name="AI & Design", tag="Essay", href=None, img=None, soon="Coming soon",
+             desc="Essay"),
         dict(id="spotify", name="Product Thinking: Spotify", tag="Teardown", href=None, img=None,
-             soon="Article coming soon", desc="[PLACEHOLDER: one-sentence summary]"),
+             soon="Coming soon", desc="Teardown"),
     ],
     # Play: cards come from tools/build-play-pages.py (each item has its own page)
     "play": "from-play-pages",
@@ -60,7 +60,7 @@ CONTENT = {
 
 # Categories still being written: every item shows "Coming soon" with no link, placeholder text is hidden,
 # and the category page is a plain list. Remove a key here when its pages are ready to go live.
-COMING_SOON = {"projects", "thought"}
+COMING_SOON = {"projects"}
 
 
 def clean(text):
@@ -478,7 +478,7 @@ def build(key, page, title):
     if key in COMING_SOON:
         main = writing_section(title, cards, all_link=False)
     elif key == "thought":
-        main = writing_section(title, cards)
+        main = writing_section(title, cards, all_link=False)   # the list here is already every piece
     elif key == "play":
         main = play_grid(title, cards)
     else:
